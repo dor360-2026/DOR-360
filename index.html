@@ -5113,7 +5113,10 @@ async function contagemNuvem(){
 function checarRascunhoNaAbertura(){
   try{
     const est=carregarRascunhoSalvo();
+    const home=document.getElementById('modo-home'),naHome=home&&home.style.display==='flex';
     if(est&&!window._rascunhoAplicado){window._rascunhoAplicado=true;aplicarEstadoCompleto(est);}
+    /* restaurar o rascunho não pode tirar a pessoa da tela inicial: depois do login ela escolhe por onde seguir */
+    if(naHome){home.style.display='flex';window.scrollTo(0,0);}
   }catch(e){}
   setTimeout(()=>{montarBlocos();montarHome();},500);
 }
