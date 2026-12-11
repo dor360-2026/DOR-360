@@ -2789,7 +2789,7 @@ async function aprMontarSlides(pptx,A,M){
   const end=aprCru('endereco');
   if(end)s.addText(end,{x:cm(3.1),y:cm(3.3),w:cm(29),h:cm(0.8),fontFace:F,fontSize:12,bold:true,color:AZ,margin:0,valign:'middle'});
   if(a.mapaLoc)await imagem(s,a.mapaLoc,3.0,4.4,27.8,12.2);else espaco(s,3.0,4.4,26.1,12.2,'INSERIR MAPA DE LOCALIZAÇÃO');
-  const hosp=aprCru('ref-hosp'),dist=aprCru('dist-hosp');
+  const hosp=aprCru('ref-hosp'),dc=aprCru('dist-hosp').trim(),dist=/^\d+([.,]\d+)?$/.test(dc)?dc+' M':dc.replace(/(\d)\s*(km|m)\b/i,'$1 $2');
   if(hosp||dist)s.addText([{text:(hosp?'DISTÂNCIA ATÉ '+hosp.toUpperCase():'DISTÂNCIA DO HOSPITAL DE REFERÊNCIA')+': ',options:{color:AZ}},{text:(dist||'A CONFIRMAR').toUpperCase(),options:{color:'FF0000',bold:true}}],{x:cm(3.0),y:cm(16.9),w:cm(26.5),h:cm(0.9),fontFace:F,fontSize:11,margin:0,valign:'middle'});
 
   /* 3 · resumo */
