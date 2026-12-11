@@ -11,7 +11,7 @@
   - Nuvem (Supabase): nunca passa pelo cache - dados sao sempre ao vivo.
 */
 
-const VERSAO = 'dor360-2026-12-11g';
+const VERSAO = 'dor360-2026-12-11h';
 const ARQUIVOS_BASE = [
   './',
   'index.html',
@@ -19,7 +19,7 @@ const ARQUIVOS_BASE = [
   'icon.png?v=2',
   'logo-full.png',
   'logo-mini.png',
-  'logo-celula.png'
+  'logo-mgia.png'
 ];
 /* Modelo da apresentacao para a diretoria e o gerador de PowerPoint.
    Se algum falhar, a instalacao segue: o app baixa de novo na hora de usar. */

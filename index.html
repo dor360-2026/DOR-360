@@ -504,7 +504,7 @@ input,textarea,select{font-family:var(--f-txt)}
   body{background:#fff!important;background-image:none!important}
   #splash,#tela-mapa{display:none!important}
 }
-.mg-assinatura{display:flex;flex-direction:column;align-items:center;gap:4px;margin:26px auto 8px;opacity:.45}.mg-assinatura img{width:190px;height:auto}.mg-assinatura span{font-family:Montserrat,sans-serif;font-weight:500;font-size:8.5px;letter-spacing:.14em;color:#142736}@media print{.mg-assinatura{display:none}}
+.mg-assinatura{display:flex;flex-direction:column;align-items:center;gap:8px;margin:26px auto 8px;opacity:.55}.mg-assinatura img{width:130px;height:auto}.mg-assinatura span{font-family:Montserrat,sans-serif;font-weight:500;font-size:8.5px;letter-spacing:.14em;color:#142736}@media print{.mg-assinatura{display:none}}
 </style>
 </head>
 <body>
@@ -5159,8 +5159,8 @@ setTimeout(()=>{montarBlocos();atualizarContadores();},900);
 </script>
 <script>
 /* Assinatura MG IA STUDIO - desenvolvido por MG IA STUDIO (Maria Giovanardi) */
-(function(){var L='logo-celula.png';
-var f=window.__mgAssina=function(){document.querySelectorAll('.section').forEach(function(s){if(s.lastElementChild&&s.lastElementChild.classList.contains('mg-assinatura'))return;var o=s.querySelector(':scope>.mg-assinatura');if(o)o.remove();var d=document.createElement('div');d.className='mg-assinatura';d.innerHTML='<img src="'+L+'" alt="Célula de IA · Projetos Especiais">';s.appendChild(d);});};
+(function(){var L='logo-mgia.png';
+var f=window.__mgAssina=function(){document.querySelectorAll('.section').forEach(function(s){if(s.lastElementChild&&s.lastElementChild.classList.contains('mg-assinatura'))return;var o=s.querySelector(':scope>.mg-assinatura');if(o)o.remove();var d=document.createElement('div');d.className='mg-assinatura';d.innerHTML='<span>DESENVOLVIDO POR</span><img src="'+L+'" alt="MG IA Studio">';s.appendChild(d);});};
 f();new MutationObserver(function(){clearTimeout(f.t);f.t=setTimeout(f,150);}).observe(document.body,{childList:true,subtree:true});})();
 </script>
 <script>
