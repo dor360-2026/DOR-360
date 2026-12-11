@@ -741,7 +741,7 @@ input,textarea,select{font-family:var(--f-txt)}
           <div class="chip" data-g="acessibilidade" data-multi="1">PLENA — TÉRREO NÍVEL RUA</div>
           <div class="chip" data-g="acessibilidade" data-multi="1" data-show="obs-rampa">COM RAMPA</div>
           <div class="chip" data-g="acessibilidade" data-multi="1">COM PLATAFORMA / ELEVADOR</div>
-          <div class="chip" data-g="acessibilidade" data-multi="1">SEM ACESSIBILIDADE</div>
+          <div class="chip" data-g="acessibilidade" data-multi="1" data-excl="1">SEM ACESSIBILIDADE</div>
         </div>
         <div class="hint">Selecione todos que se aplicam</div>
         <div class="cond-field" id="obs-rampa" style="display:none;margin-top:10px">
@@ -1252,6 +1252,7 @@ input,textarea,select{font-family:var(--f-txt)}
       <div class="field"><label>Justificativa da intervenção</label><textarea id="just-cx" rows="2" placeholder="EX: P.D. DUPLO EXIGE FIXAÇÃO REFORÇADA..." spellcheck="true" lang="pt-BR"></textarea></div>
       <div class="field"><label>Programa pretendido</label><textarea id="capacidade" rows="3" placeholder="EX: 13 CONSULTÓRIOS, 8 SALAS DE EXAME..." spellcheck="true" lang="pt-BR"></textarea></div>
       <div class="field"><label>Programa viável</label><textarea id="prog-viavel" rows="2" placeholder="O QUE CABE DE FATO NO IMÓVEL. EX: 9 CONSULTÓRIOS" spellcheck="true" lang="pt-BR"></textarea></div>
+      <div class="mrow"><div class="mrow-label">A área comporta o programa pretendido?</div><div class="mchips"><div class="mchip" data-g="area-programa" data-excl="1">SIM</div><div class="mchip" data-g="area-programa" data-excl="1">PARCIALMENTE</div><div class="mchip" data-g="area-programa" data-excl="1">NÃO</div></div></div>
       <div class="field"><label>Parecer final</label><textarea id="parecer-final" rows="3" placeholder="SÍNTESE DA AVALIAÇÃO PARA O RELATÓRIO..." spellcheck="true" lang="pt-BR"></textarea></div>
     </div>
   </div>
@@ -1535,10 +1536,13 @@ function aplicarEstadoCompleto(estado){
       if(estado.camposTexto){
         Object.keys(estado.camposTexto).forEach(id=>{
           const el=document.getElementById(id);
-          if(el&&!id.startsWith('pav-name-')&&!id.startsWith('pd-pav')){
-            el.value=estado.camposTexto[id];
-            if(el.tagName==='TEXTAREA')autoResizeTextarea(el);
-          }
+          if(!el)return;
+          let v=estado.camposTexto[id];
+          if(!v&&/^(pav-name-|pd-pav)/.test(id)&&estado.D&&estado.D[id])v=estado.D[id];   /* rascunho salvo com o campo vazio pela falha antiga */
+          el.value=v;
+          /* nome e pé-direito de cada pavimento: preenchidos de novo aqui porque a lista de pavimentos é remontada logo após marcar a quantidade */
+          if(id.startsWith('pav-name-')||id.startsWith('pd-pav'))el.dispatchEvent(new Event('input',{bubbles:true}));
+          else if(el.tagName==='TEXTAREA')autoResizeTextarea(el);
         });
       }
       if(estado.fotos&&estado.fotos.length){
@@ -1548,6 +1552,7 @@ function aplicarEstadoCompleto(estado){
       }
       Object.assign(D,estado.D||{});
       if(typeof atualizarAlertasNumericosRM==='function')atualizarAlertasNumericosRM();
+      if(typeof atualizarImpedVisita==='function'){atualizarImpedVisita();if(estado.camposTexto)VISITA_IMPED.forEach(a=>{const t=document.getElementById(a.id+'-just');if(t&&estado.camposTexto[a.id+'-just']!=null)t.value=estado.camposTexto[a.id+'-just'];});}
       autoResizeAllTextareas();
     },150);
     return true;
@@ -1631,6 +1636,8 @@ document.addEventListener('click',e=>{
     if(!wasSel)chip.classList.add('sel');
   }else{
     chip.classList.toggle('sel');
+    /* opção exclusiva (ex.: SEM ACESSIBILIDADE) sai quando outra é marcada */
+    document.querySelectorAll(`.chip[data-g="${g}"][data-excl="1"]`).forEach(x=>x.classList.remove('sel'));
   }
   updateOtherGroup(g);
   updateCondGroup(g);
@@ -2253,15 +2260,15 @@ const APR_UFS={AC:'ACRE',AL:'ALAGOAS',AP:'AMAPÁ',AM:'AMAZONAS',BA:'BAHIA',CE:'C
 const APR_CIDADES={'SÃO PAULO':'SP','RIO DE JANEIRO':'RJ','BELO HORIZONTE':'MG','SALVADOR':'BA','BRASÍLIA':'DF','NITERÓI':'RJ','CURITIBA':'PR','PORTO ALEGRE':'RS','RECIFE':'PE','FORTALEZA':'CE','GOIÂNIA':'GO','CAMPINAS':'SP','GUARULHOS':'SP','OSASCO':'SP','SANTO ANDRÉ':'SP','SÃO BERNARDO DO CAMPO':'SP','SÃO CAETANO DO SUL':'SP','BARUERI':'SP','SANTANA DE PARNAÍBA':'SP','TABOÃO DA SERRA':'SP','DUQUE DE CAXIAS':'RJ','NOVA IGUAÇU':'RJ','JOÃO PESSOA':'PB','ARACAJU':'SE','MACEIÓ':'AL','NATAL':'RN','TERESINA':'PI','SÃO LUÍS':'MA','BELÉM':'PA','MANAUS':'AM','VITÓRIA':'ES','FLORIANÓPOLIS':'SC','CAMPO GRANDE':'MS','CUIABÁ':'MT','PALMAS':'TO','PORTO VELHO':'RO','RIO BRANCO':'AC','MACAPÁ':'AP','BOA VISTA':'RR'};
 const APR_SEC_ACESSO=[3,5]; /* seções Acessos e Circulação e Vagas: fotos que vão para o slide de acessibilidade */
 
-function aprDados(){if(!D.apr||typeof D.apr!=='object')D.apr={};return D.apr;}
+function aprDados(){const k=MODO==='rm'?'aprRM':'apr';if(!D[k]||typeof D[k]!=='object')D[k]={};return D[k];}   /* visita e RM guardam a apresentação em separado */
 let _aprSalvaT=null;
 function aprSalvar(){clearTimeout(_aprSalvaT);_aprSalvaT=setTimeout(()=>{try{salvarRascunhoAutomatico();}catch(e){}},600);}
 /* texto como a pessoa digitou (o D guarda cópia em maiúsculas) */
 function aprCru(id){const el=document.getElementById(id);const v=el&&typeof el.value==='string'?el.value.trim():'';return v||String(D[id]||'').trim();}
 const aprMin=s=>String(s||'').toLowerCase();
 const aprLista=v=>[].concat(v||[]).filter(Boolean).map(String);
-function aprPavs(){const n=getPavCount();return n?getPavNames():['PAVIMENTO ÚNICO'];}
-function aprMesAno(){const dv=aprCru('data-visita');const d=dv?new Date(dv+'T12:00:00'):new Date();return d.toLocaleDateString('pt-BR',{month:'long'}).toUpperCase()+' / '+d.getFullYear();}
+function aprPavs(){if(MODO==='rm')return ['SALA DE EXAMES'];const n=getPavCount();return n?getPavNames():['PAVIMENTO ÚNICO'];}
+function aprMesAno(){const dv=aprCru(MODO==='rm'?'rm-data':'data-visita');const d=dv?new Date(dv+'T12:00:00'):new Date();return d.toLocaleDateString('pt-BR',{month:'long'}).toUpperCase()+' / '+d.getFullYear();}
 
 /* Estado do imóvel a partir do endereço: sigla, nome do estado ou cidade conhecida */
 function aprDetectaUF(end){
@@ -2282,11 +2289,12 @@ function aprDetectaUF(end){
 /* ── fotos ── */
 function aprSig(f){const u=f&&f.dataUrl||'';return u.length+'-'+u.slice(-24);}
 function aprFoto(sig){return fotos.find(f=>aprSig(f)===sig);}
-function aprSecaoDe(f){const lb=String(f.label||'').toUpperCase();return LBLS.findIndex(L=>lb===L||lb.startsWith(L+' —'));}
+function aprLbls(){return MODO==='rm'?RM_LBLS:LBLS;}
+function aprSecaoDe(f){const lb=String(f.label||'').toUpperCase();return aprLbls().findIndex(L=>lb===L||lb.startsWith(L+' —'));}
 function aprLegendaPadrao(f){
   if(!f)return '';
   const lb=String(f.label||'').toUpperCase().trim(),s=aprSecaoDe(f);
-  if(s>=0){const resto=lb.slice(LBLS[s].length).replace(/^\s*—\s*/,'').trim();return resto||LBLS[s];}
+  if(s>=0){const L=aprLbls()[s];const resto=lb.slice(L.length).replace(/^\s*—\s*/,'').trim();return resto||L;}
   return lb||'SEM LEGENDA';
 }
 function aprPavDaFoto(f){
@@ -2595,7 +2603,7 @@ function aprEventos(){
     if(rf){
       const k=rf.dataset.refaz;collectText();
       a.ed[k]=false;
-      let v;if(k==='resumo')v=a.resumo=aprRascunhoResumo();else if(k==='acess')v=a.acess=aprRascunhoAcessos();else if(k==='posi')v=a.posi=aprCru('positivos');else if(k==='nega')v=a.nega=aprCru('negativos');else{const p=k.slice(3);v=a.pav[p]=aprRascunhoPav(p);}
+      let v;if(MODO==='rm'&&(k==='resumo'||k==='pontos'))v=a[k]=k==='resumo'?aprRMResumo():aprRMPontos();else if(k==='resumo')v=a.resumo=aprRascunhoResumo();else if(k==='acess')v=a.acess=aprRascunhoAcessos();else if(k==='posi')v=a.posi=aprCru('positivos');else if(k==='nega')v=a.nega=aprCru('negativos');else{const p=k.slice(3);v=a.pav[p]=aprRascunhoPav(p);}
       const ta=rf.parentElement.querySelector('textarea');if(ta){ta.value=v;if(typeof autoResizeTextarea==='function')autoResizeTextarea(ta);}
       aprSalvar();toastApp('Texto refeito a partir do levantamento');return;
     }
@@ -2619,9 +2627,11 @@ function aprEventos(){
   });
 }
 function abrirApresentacao(){
-  aprPreparar();aprRender();aprEventos();
+  if(MODO==='rm'){aprPrepararRM();aprRenderRM();}else{aprPreparar();aprRender();}
+  aprEventos();
   document.getElementById('apr-status').textContent='';
   const ov=document.getElementById('apr-overlay');ov.style.display='block';ov.scrollTop=0;
+  if(typeof autoResizeTextarea==='function')ov.querySelectorAll('textarea').forEach(autoResizeTextarea);   /* só mede a altura com a tela visível */
   document.body.style.overflow='hidden';
   const nv=document.querySelector('.btn-nuvem-float');if(nv)nv.style.display='none';
   aprMapa().then(aprAtualizaMiniMapa).catch(()=>{});
@@ -2658,6 +2668,7 @@ function aprLevantamentoTexto(){
       L.push('- '+nome+': '+vals.join(' / ').replace(/\s*\n+\s*/g,' | '));
     });
     if(id==='s14'&&D['intervencao'])L.push('- Grau de intervenção: '+String(D['intervencao']).toLowerCase());
+    if(id==='s14')impedAtivosVisita().forEach(a=>L.push('- Impedimento potencial: '+a.msg+(a.just?' (justificativa: '+a.just+')':'')));
     if(L.length)blocos.push(LBLS[i]+'\n'+L.join('\n'));
   });
   return blocos.join('\n\n');
@@ -2944,6 +2955,207 @@ async function aprMontarSlides(pptx,A,M){
   /* encerramento */
   novo(A.fim);
 }
+/* ═══ Apresentação da RM para a diretoria ═══
+   Mesmos fundos e regras de texto da visita; slides próprios: capa, resumo, layout da sala, fotos,
+   impedimentos potenciais, pontos de atenção e parecer técnico. */
+function aprRMResumo(){
+  const R=D,L=[];
+  const ctx=contextoRM(R);if(ctx)L.push('Tipologia: '+ctx);
+  if(R['rm-equip-desc'])L.push('Equipamento: '+R['rm-equip-desc']+({'USADO COMO REFERÊNCIA':' (modelo de referência)','JÁ DEFINIDO':' (definido)'}[R['rm-equip-status']]||''));
+  if(R['rm-esp-pav'])L.push('Pavimento previsto: '+R['rm-esp-pav']);
+  const pd=R['rm-esp-pd-viga']||R['rm-esp-pd-laje'];
+  if(pd)L.push('Pé-direito da sala: '+pdfDecimal(pd)+' m ('+(R['rm-esp-pd-viga']?'piso a fundo de viga':'piso a fundo de laje')+')');
+  if(R['rm-esp-melhor-local']==='NÃO')L.push('O local escolhido não é o melhor'+(R['rm-esp-outro-local']?'; alternativa indicada: '+R['rm-esp-outro-local']:''));
+  if(R['rm-lic-permite']==='NÃO')L.push('O licenciamento da área não permite exame de imagem'+(R['rm-lic-restricao']?': '+R['rm-lic-restricao']:''));
+  if(R['rm-tq-viavel'])L.push('Tubo quench: '+(R['rm-tq-viavel']==='SIM'?'há trajeto viável'+(R['rm-tq-distancia']?' ('+R['rm-tq-distancia']+' até a saída externa)':''):'sem trajeto viável identificado'));
+  if(R['rm-ent-facil'])L.push('Entrada do equipamento: '+(R['rm-ent-facil']==='SIM'?'acesso favorável':'acesso desfavorável'));
+  if(R['rm-fase']==='SIM')L.push('Obra com faseamento');
+  if(R['rm-custo-estimativa'])L.push('Estimativa de custo: '+(R['rm-custo-estimativa']==='SIM'?'relatório técnico elaborado':'ainda não elaborada'));
+  return L.join('\n');
+}
+/* desfavoráveis e "a confirmar" do levantamento, com a mesma regra do PDF */
+function aprRMPontos(){
+  collectText();
+  const desfav=[],pend=[];
+  RM_DEF.forEach(sec=>{const ctx={secRot:sec.titulo,desfav,pend,ax:[],ocultos:0};sec.cards.forEach(c=>pdfLinhasRM(c.itens,D,ctx,0));});
+  const limpa=h=>String(h).replace(/<span class="li-v">/,' — ').replace(/<[^>]+>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+  const raio=/menos de [\d,]+ ?m\b/i;   /* distâncias ao isocentro já saem como impedimento potencial */
+  return desfav.filter(x=>!raio.test(limpa(x.html))).map(x=>x.sec+': '+limpa(x.html)).concat(pend.map(x=>x.sec+': '+limpa(x.html)+' (a confirmar)')).join('\n');
+}
+function aprRMParecer(){
+  const v=D['rm-veredito']||'';
+  return CHIP_ANTIGO['rm-veredito'][v]||(['VIÁVEL','VIÁVEL COM RESSALVAS','INVIÁVEL'].includes(v)?v:'');
+}
+function aprPrepararRM(){
+  collectText();
+  const a=aprDados();
+  if(!a.ed||typeof a.ed!=='object')a.ed={};
+  const ed=a.ed;
+  if(!ed.titulo||!a.titulo)a.titulo=aprCru('rm-nome').toUpperCase();
+  if(!ed.uf||!a.uf)a.uf=aprDetectaUF(aprCru('rm-endereco'))||aprDetectaUF(D['rm-ctx-hospital']||'');
+  if(!ed.mesano||!a.mesano)a.mesano=aprMesAno();
+  if(!ed.resumo)a.resumo=aprRMResumo();
+  if(!ed.pontos)a.pontos=aprRMPontos();
+  if(!a.plantas||typeof a.plantas!=='object')a.plantas={};
+  const existe=new Set(fotos.map(aprSig));
+  if(a.fachada&&!existe.has(a.fachada))a.fachada='';
+  if(!ed.fachada||!a.fachada){const i=fotos.findIndex(f=>aprSecaoDe(f)===2);a.fachada=fotos.length?aprSig(fotos[i>=0?i:0]):'';}   /* de preferência uma foto do Espaço Físico */
+  if(!ed.fotos||!Array.isArray(a.fotos))a.fotos=fotos.filter(f=>aprSig(f)!==a.fachada).slice(0,8).map(f=>({sig:aprSig(f),leg:aprLegendaPadrao(f),pav:1}));
+  a.fotos=a.fotos.filter(x=>x&&existe.has(x.sig));
+}
+function aprRenderRM(){
+  const a=aprDados(),E=pdfEsc;
+  const campo=(rot,html,dica)=>`<div class="field"><label>${rot}</label>${html}${dica?`<div class="apr-hint">${dica}</div>`:''}</div>`;
+  const inp=(attr,v,ph)=>`<input type="text" ${attr} value="${E(v||'')}" placeholder="${ph||''}" autocomplete="dor360-sem-preenchimento">`;
+  const txt=(attr,v,linhas,ph)=>`<textarea ${attr} rows="${linhas}" placeholder="${ph||''}" class="apr-livre" spellcheck="true" lang="pt-BR">${E(v||'')}</textarea>`;
+  const refaz=k=>`<button type="button" class="apr-b leve apr-refaz" data-refaz="${k}">Refazer a partir do levantamento</button>`;
+  const card=(tit,onde,corpo)=>`<section class="apr-card"><div class="apr-card-h">${tit}<span>${onde}</span></div><div class="apr-card-b">${corpo}</div></section>`;
+  const anexo=(chave,img,rot)=>`<div class="apr-anexo">${img?`<img src="${img}" alt="">`:''}<button type="button" class="apr-b" data-anexo="${chave}">${img?'Trocar imagem':rot}</button>${img?`<button type="button" class="apr-b leve" data-tira="${chave}">Remover</button>`:''}</div>`;
+  const ufs='<option value="">Escolha o estado</option>'+Object.keys(APR_UFS).sort((x,y)=>APR_UFS[x].localeCompare(APR_UFS[y],'pt-BR')).map(k=>`<option value="${k}"${a.uf===k?' selected':''}>${APR_UFS[k]} (${k})</option>`).join('');
+  const al=alertasAtivosRM(),par=aprRMParecer(),grau=['BAIXO','MÉDIO','ALTO'].includes(D['rm-criticidade'])?D['rm-criticidade']:'';
+  let h=`<p class="apr-intro">Confira o que vai em cada slide. Os textos já vêm do estudo; ajuste o que quiser. Tudo fica salvo neste rascunho e pode ser gerado de novo depois.</p>`;
+  h+=card('Capa','Slide 1',
+    campo('Título',inp('data-k="titulo"',a.titulo,'EX: 2ª RM HOSPITAL BRASIL'))+
+    `<div class="apr-mapa-uf"><div id="apr-minimapa" aria-hidden="true"></div><div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:14px">`+
+    campo('Estado destacado no mapa',`<select data-k="uf">${ufs}</select>`,a.uf?'Lido do endereço. Troque se estiver errado.':'<b style="color:#B3261E">O endereço não diz o estado. Escolha na lista.</b>')+
+    campo('Mês / ano',inp('data-k="mesano"',a.mesano))+`</div></div>`);
+  h+=card('Resumo','Slide 2',
+    campo('Resumo do estudo · uma linha por item',txt('data-k="resumo"',a.resumo,7)+refaz('resumo'))+
+    campo('Foto principal',fotos.length?`<div class="apr-grade apr-fachada">${aprGradeFachada()}</div>`:'<div class="apr-hint">Nenhuma foto no estudo. O slide sai com o espaço para inserir a foto.</div>'));
+  h+=card('Layout da sala','Slide 3',
+    campo('Planta ou layout da sala de exames',anexo('planta1',a.plantas[1],'Anexar layout'),'Print ou foto do layout com a RM posicionada. Sem imagem, o slide sai com o espaço "INSERIR LAYOUT".'));
+  h+=card('Fotos','Slides de fotos',
+    `<div class="apr-linha" style="align-items:center;justify-content:space-between"><div class="apr-cont" id="apr-cont"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="apr-b leve" data-acao="limpar">Limpar escolha</button></div></div>`+
+    `<div class="apr-hint">Toque nas fotos que vão para a diretoria. A ordem do toque é a ordem nos slides, 4 por slide. A foto principal já está no resumo.</div>`+
+    (fotos.length?`<div class="apr-grade" id="apr-grade">${aprGradeFotos()}</div>`:'<div class="apr-hint">Nenhuma foto no estudo.</div>'));
+  h+=card('Impedimentos potenciais','Análise técnica',
+    (al.length?al.map(x=>`<div class="apr-hint"><b>${E(x.msg)}</b>${x.origem?' · '+E(x.origem):''}<br>${x.just?E(x.just):'<b style="color:#B3261E">Sem justificativa. Preencha no item da seção.</b>'}</div>`).join(''):'<div class="apr-hint">Nenhum impedimento potencial sinalizado. O slide informa isso à diretoria.</div>')+
+    `<div class="apr-hint">Esta lista vem dos alertas do estudo. A justificativa é escrita no próprio item, dentro da seção.</div>`);
+  h+=card('Pontos de atenção','Análise técnica',
+    campo('Pontos desfavoráveis e a confirmar · uma linha por item',txt('data-k="pontos"',a.pontos,8)+refaz('pontos'),'Vem do levantamento. Para a diretoria, deixe só o que pesa na decisão.'));
+  h+=card('Parecer técnico','Último slide',
+    `<div class="apr-hint">Parecer: <b>${par||'não marcado'}</b> · Grau de intervenção: <b>${grau||'não marcado'}</b>. Os dois são marcados na seção Resultado.</div>`+
+    campo('Parecer final',txt('data-campo="rm-parecer"',aprCru('rm-parecer'),4,'SÍNTESE DA AVALIAÇÃO')));
+  const corpo=document.getElementById('apr-corpo');
+  corpo.innerHTML=h;
+  corpo.querySelectorAll('textarea').forEach(t=>{if(typeof autoResizeTextarea==='function')autoResizeTextarea(t);});
+  aprContador();aprAtualizaMiniMapa();
+}
+async function aprMontarSlidesRM(pptx,A,M){
+  const a=aprDados(),R=D;
+  const cm=v=>v/2.54,dat=u=>String(u).replace(/^data:/,'');
+  const F='Verdana',AZ='003BA5',TX='262626';
+  const titulo=(s,t)=>{
+    s.addImage({data:dat(A.icone),x:cm(1.6),y:cm(1.0),w:cm(1.5),h:cm(1.5)});
+    s.addText(t,{x:cm(3.1),y:cm(2.15),w:cm(28),h:cm(1.2),fontFace:F,fontSize:20,bold:true,color:AZ,margin:0,valign:'middle'});
+  };
+  const espaco=(s,x,y,w,h,t)=>{
+    s.addShape(pptx.ShapeType.rect,{x:cm(x),y:cm(y),w:cm(w),h:cm(h),fill:{color:'F4F6FA'},line:{color:'BFC8D6',width:1,dashType:'dash'}});
+    s.addText(t,{x:cm(x),y:cm(y),w:cm(w),h:cm(h),fontFace:F,fontSize:12,color:'FF0000',align:'center',valign:'middle',margin:4});
+  };
+  const imagem=async(s,url,x,y,w,h)=>{const r=await aprCaber(url,cm(x),cm(y),cm(w),cm(h));s.addImage({data:dat(url),x:r.x,y:r.y,w:r.w,h:r.h});};
+  const linhas=v=>String(v||'').split(/\n+/).map(t=>t.replace(/^[\s•\-–·*]+/,'').trim()).filter(Boolean).map(t=>t.charAt(0).toUpperCase()+t.slice(1));
+  const novo=bg=>{const s=pptx.addSlide();s.background={data:dat(bg)};return s;};
+  const paginas=(itens,cpl,max,extra)=>{const pg=[[]];let u=0;itens.forEach(t=>{const c=Math.ceil(String(t).length/cpl)+extra;if(u+c>max&&pg[pg.length-1].length){pg.push([]);u=0;}pg[pg.length-1].push(t);u+=c;});return pg;};
+  const bala=(itens,fs)=>{const r=[];itens.forEach((t,k)=>r.push({text:t,options:{fontSize:fs,bullet:{indent:14},breakLine:k<itens.length-1}}));return r;};
+  let s;
+
+  /* 1 · capa */
+  s=novo(A.capa);
+  const tt=(a.titulo||aprCru('rm-nome')||'RESSONÂNCIA MAGNÉTICA').toUpperCase();
+  s.addText(tt,{x:cm(2.6),y:cm(1.9),w:cm(29.5),h:cm(3.2),fontFace:F,fontSize:tt.length<=24?40:tt.length<=34?32:26,bold:true,color:'FFFFFF',valign:'bottom',margin:0});
+  s.addText([{text:'ESTUDO DE VIABILIDADE',options:{breakLine:true}},{text:'RESSONÂNCIA MAGNÉTICA',options:{breakLine:true}},{text:(a.mesano||aprMesAno()).toUpperCase()}],{x:cm(2.6),y:cm(5.6),w:cm(20),h:cm(3.0),fontFace:F,fontSize:20,color:'6AC3E7',valign:'top',margin:0});
+  const mapaPng=await aprSvgParaPng(aprSvgMapa(M,a.uf,true),5);
+  s.addImage({data:dat(mapaPng),x:cm(2.963),y:cm(8.855),w:cm(7.549),h:cm(7.408)});
+
+  /* 2 · resumo: itens do estudo, grau e parecer, foto principal */
+  s=novo(A.padrao);titulo(s,'RESUMO');
+  const end=aprCru('rm-endereco');
+  if(end)s.addText(end,{x:cm(3.1),y:cm(3.3),w:cm(29),h:cm(0.8),fontFace:F,fontSize:12,bold:true,color:AZ,margin:0,valign:'middle'});
+  const rl=linhas(a.resumo),tam=rl.join(' ').length,fr=tam<=420?11:tam<=650?10:9;
+  s.addText([{text:'RESUMO DO ESTUDO',options:{bold:true,fontSize:12,breakLine:true}},{text:' ',options:{fontSize:5,breakLine:true}}].concat(rl.length?bala(rl,fr):[{text:'—',options:{fontSize:fr}}]),{x:cm(3.0),y:cm(4.6),w:cm(13.4),h:cm(7.6),fontFace:F,color:TX,valign:'top',margin:0,paraSpaceBefore:2});
+  const par=aprRMParecer(),grau=['BAIXO','MÉDIO','ALTO'].includes(R['rm-criticidade'])?R['rm-criticidade']:'';
+  const bloco=(x,w,t,v,cor)=>s.addText([{text:t,options:{bold:true,fontSize:10.5,breakLine:true}},{text:v||'A DEFINIR',options:{fontSize:12,bold:true,color:cor||TX}}],{x:cm(x),y:cm(12.6),w:cm(w),h:cm(2.2),fontFace:F,color:TX,align:'center',valign:'top',margin:0});
+  const corPar={'VIÁVEL':'1A7C40','VIÁVEL COM RESSALVAS':'B26B00','INVIÁVEL':'C00000'}[par];
+  bloco(3.0,6.4,'GRAU DE INTERVENÇÃO',grau);
+  bloco(9.8,6.6,'PARECER TÉCNICO',par,corPar);
+  s.addShape(pptx.ShapeType.rect,{x:cm(16.85),y:cm(4.6),w:cm(0.17),h:cm(9.9),fill:{color:'003DA5'},line:{type:'none'}});
+  const fp=aprFoto(a.fachada);
+  if(fp){
+    const im=await aprImg(fp.dataUrl);
+    if(im.naturalWidth/im.naturalHeight>=1.2)s.addImage({data:dat(await aprRecortar(fp.dataUrl,14.6/9.0)),x:cm(17.15),y:cm(4.6),w:cm(14.6),h:cm(9.0)});
+    else{const r=await aprCaber(fp.dataUrl,cm(17.15),cm(4.6),cm(14.6),cm(9.0));s.addImage({data:dat(fp.dataUrl),x:cm(17.15),y:cm(4.6),w:r.w,h:r.h});}
+  }else espaco(s,17.15,4.6,14.6,9.0,'INSERIR FOTO DA ÁREA PROPOSTA');
+  s.addText(fp?aprLegendaPadrao(fp):'ÁREA PROPOSTA',{x:cm(17.15),y:cm(13.75),w:cm(14.6),h:cm(0.7),fontFace:F,fontSize:10.5,color:AZ,align:'right',margin:0});
+
+  /* 3 · layout da sala */
+  s=novo(A.padrao);titulo(s,'LAYOUT DA SALA DE EXAMES');
+  if(a.plantas&&a.plantas[1])await imagem(s,a.plantas[1],3.0,3.8,28.6,13.0);else espaco(s,3.0,3.8,28.6,13.0,'INSERIR LAYOUT DA SALA DE EXAMES');
+
+  /* 4+ · fotos, 4 por slide */
+  const sel=a.fotos.map(x=>Object.assign({},x,{f:aprFoto(x.sig)})).filter(x=>x.f);
+  const QUAD=[[3.1,3.7],[17.9,3.7],[3.1,11.2],[17.9,11.2]];
+  for(let i=0;i<sel.length;i+=4){
+    s=novo(A.padrao);titulo(s,'FOTOS');
+    const grupo=sel.slice(i,i+4);
+    for(let j=0;j<grupo.length;j++){
+      const [x,y]=QUAD[j],g=grupo[j];
+      s.addShape(pptx.ShapeType.rect,{x:cm(x),y:cm(y),w:cm(13.9),h:cm(6.1),fill:{color:'FFFFFF'},line:{color:'D9D9D9',width:0.75}});
+      s.addShape(pptx.ShapeType.rect,{x:cm(x-0.1),y:cm(y),w:cm(0.17),h:cm(6.1),fill:{color:'003DA5'},line:{type:'none'}});
+      await imagem(s,g.f.dataUrl,x+0.25,y+0.12,13.5,5.86);
+      const leg=`FOTO ${i+j+1} – ${(g.leg||aprLegendaPadrao(g.f)).toUpperCase()}`;
+      s.addText(leg,{x:cm(x),y:cm(y+6.15),w:cm(13.9),h:cm(0.75),fontFace:F,fontSize:leg.length>70?8:leg.length>50?9:10,color:AZ,align:'center',valign:'top',margin:0});
+    }
+  }
+
+  /* análise técnica · impedimentos potenciais (4 por slide) */
+  const al=alertasAtivosRM();
+  if(!al.length){
+    s=novo(A.padrao);titulo(s,'ANÁLISE TÉCNICA');
+    s.addText([{text:'IMPEDIMENTOS POTENCIAIS',options:{bold:true,fontSize:12,color:TX,breakLine:true}},{text:' ',options:{fontSize:6,breakLine:true}},{text:'Nenhum impedimento potencial sinalizado nesta avaliação.',options:{fontSize:12,color:'1A7C40',bold:true}}],{x:cm(3.0),y:cm(3.8),w:cm(28.6),h:cm(3.0),fontFace:F,valign:'top',margin:0});
+  }else{
+    for(let i=0;i<al.length;i+=4){
+      s=novo(A.padrao);titulo(s,'ANÁLISE TÉCNICA');
+      s.addText(`IMPEDIMENTOS POTENCIAIS (${al.length})`+(i?' · CONTINUAÇÃO':''),{x:cm(3.0),y:cm(3.5),w:cm(28.6),h:cm(0.8),fontFace:F,fontSize:12,bold:true,color:TX,margin:0,valign:'middle'});
+      al.slice(i,i+4).forEach((x,k)=>{
+        const y=4.6+k*3.15;
+        s.addShape(pptx.ShapeType.rect,{x:cm(3.0),y:cm(y),w:cm(28.6),h:cm(2.85),fill:{color:'FBF3EC'},line:{type:'none'}});
+        s.addShape(pptx.ShapeType.rect,{x:cm(3.0),y:cm(y),w:cm(0.17),h:cm(2.85),fill:{color:'B3541E'},line:{type:'none'}});
+        const r=[];
+        if(x.origem)r.push({text:x.origem,options:{fontSize:8,color:'8F6F3F',bold:true,breakLine:true}});
+        r.push({text:x.msg,options:{fontSize:11.5,bold:true,color:'9A4518',breakLine:true}});
+        r.push(x.just?{text:x.just,options:{fontSize:10,color:TX}}:{text:'Sem justificativa registrada',options:{fontSize:10,color:'C00000',italic:true}});
+        s.addText(r,{x:cm(3.6),y:cm(y+0.15),w:cm(27.6),h:cm(2.55),fontFace:F,valign:'middle',margin:0,paraSpaceAfter:2});
+      });
+    }
+  }
+
+  /* análise técnica · pontos de atenção */
+  const pts=linhas(a.pontos);
+  if(pts.length){
+    const pgs=paginas(pts,120,20,0.25);
+    pgs.forEach((pg,pi)=>{
+      s=novo(A.padrao);titulo(s,'ANÁLISE TÉCNICA');
+      s.addText([{text:'PONTOS DE ATENÇÃO'+(pi?' (CONTINUAÇÃO)':''),options:{bold:true,fontSize:12,breakLine:true}},{text:' ',options:{fontSize:5,breakLine:true}}].concat(bala(pg,pts.length>14?10:11)),{x:cm(3.0),y:cm(3.6),w:cm(28.6),h:cm(13.4),fontFace:F,color:TX,valign:'top',margin:0,paraSpaceBefore:3});
+    });
+  }
+
+  /* parecer técnico */
+  s=novo(A.padrao);titulo(s,'PARECER TÉCNICO');
+  s.addShape(pptx.ShapeType.rect,{x:cm(3.0),y:cm(3.8),w:cm(28.6),h:cm(2.6),fill:{color:'0A2240'},line:{type:'none'}});
+  s.addShape(pptx.ShapeType.rect,{x:cm(3.9),y:cm(4.85),w:cm(0.5),h:cm(0.5),fill:{color:corPar||'9AA5B8'},line:{type:'none'}});
+  s.addText(par||'PARECER NÃO MARCADO',{x:cm(4.9),y:cm(3.8),w:cm(18),h:cm(2.6),fontFace:F,fontSize:24,bold:true,color:'FFFFFF',valign:'middle',margin:0});
+  if(grau)s.addText([{text:'GRAU DE INTERVENÇÃO',options:{fontSize:9,color:'C6A27C',bold:true,breakLine:true}},{text:grau,options:{fontSize:16,bold:true,color:'FFFFFF'}}],{x:cm(23.0),y:cm(3.8),w:cm(8.0),h:cm(2.6),fontFace:F,align:'right',valign:'middle',margin:0});
+  const tx=[];
+  const just=par==='VIÁVEL COM RESSALVAS'?aprCru('rm-just-ress'):par==='INVIÁVEL'?aprCru('rm-just-nao'):'';
+  if(just)tx.push({text:par==='INVIÁVEL'?'JUSTIFICATIVA DA NEGATIVA':'JUSTIFICATIVA DAS RESSALVAS',options:{bold:true,fontSize:11,breakLine:true}},{text:just,options:{fontSize:11,breakLine:true}},{text:' ',options:{fontSize:8,breakLine:true}});
+  const pf=aprCru('rm-parecer');
+  if(pf)tx.push({text:'PARECER FINAL',options:{bold:true,fontSize:11,breakLine:true}},{text:pf,options:{fontSize:11}});
+  if(tx.length)s.addText(tx,{x:cm(3.0),y:cm(7.2),w:cm(28.6),h:cm(9.6),fontFace:F,color:TX,align:'justify',valign:'top',margin:0,paraSpaceBefore:2});
+
+  /* encerramento */
+  novo(A.fim);
+}
 async function aprEntregar(blob,nome){
   const cel=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   if(cel&&navigator.canShare){
@@ -2963,7 +3175,7 @@ async function gerarApresentacao(){
   btn.disabled=true;btn.textContent='Montando os slides…';st.textContent='';
   try{
     collectText();
-    if(!a.uf){const u=document.querySelector('#apr-corpo [data-k="uf"]');if(u){u.scrollIntoView({block:'center'});u.focus();}throw new Error('Escolha o estado do imóvel no cartão da capa. Ele é o estado colorido no mapa.');}
+    if(!a.uf){const u=document.querySelector('#apr-corpo [data-k="uf"]');if(u){u.scrollIntoView({block:'center'});u.focus();}throw new Error('Escolha o estado no cartão da capa. Ele é o estado colorido no mapa.');}
     try{await aprCarregarLib();}catch(e){throw new Error('Para gerar a primeira apresentação neste aparelho é preciso internet (o gerador de PowerPoint é baixado uma vez e depois funciona offline).');}
     const nomes={capa:'capa.jpg',loc:'fundo-localizacao.jpg',padrao:'fundo-padrao.png',analise:'fundo-analise.png',fim:'encerramento.jpg',icone:'icone-titulo.png'};
     const A={};for(const k of Object.keys(nomes))A[k]=await aprArquivo(nomes[k]);
@@ -2971,12 +3183,13 @@ async function gerarApresentacao(){
     const pptx=new PptxGenJS();
     pptx.layout='LAYOUT_WIDE';
     pptx.author="Projetos Especiais · Rede D'Or";pptx.company="Rede D'Or";
-    pptx.title='Relatório de visita técnica · '+(a.titulo||aprCru('nome')||'Imóvel');
-    await aprMontarSlides(pptx,A,M);
+    const rm=MODO==='rm',nomeCampo=rm?'rm-nome':'nome';
+    pptx.title=(rm?'Estudo de viabilidade de RM · ':'Relatório de visita técnica · ')+(a.titulo||aprCru(nomeCampo)||(rm?'RM':'Imóvel'));
+    if(rm)await aprMontarSlidesRM(pptx,A,M);else await aprMontarSlides(pptx,A,M);
     st.textContent='Preparando o arquivo…';
     const blob=await pptx.write({outputType:'blob'});
-    const base=(a.titulo||aprCru('nome')||'IMOVEL').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'');
-    const nome='APRESENTACAO_'+(base||'IMOVEL')+'.pptx';
+    const base=(a.titulo||aprCru(nomeCampo)||(rm?'RM':'IMOVEL')).normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'');
+    const nome='APRESENTACAO_'+(base||(rm?'RM':'IMOVEL'))+'.pptx';
     const como=await aprEntregar(blob,nome);
     st.textContent=como==='cancelado'?'Envio cancelado. Toque em Gerar PowerPoint para tentar de novo.':'Pronto: '+nome+'. Abra no PowerPoint para os ajustes finais.';
   }catch(err){
@@ -3073,6 +3286,7 @@ function pdfCamposRestantes(sid,usados){
   const sec=document.getElementById(sid);if(!sec)return [];
   const txt=e=>e.textContent.replace(/\s+/g,' ').trim().replace(/[?:]$/,'');
   const oculto=el=>{for(let x=el;x&&x!==sec;x=x.parentElement){
+    if(x.classList.contains('rm-alerta'))return true;   /* justificativa de impedimento sai no próprio alerta */
     if(x.classList.contains('cond-field')&&x.style.display==='none')return true;
     if(x.classList.contains('other-input')&&!x.classList.contains('show'))return true;}return false;};
   const rotuloDe=el=>{
@@ -3112,6 +3326,56 @@ function pdfCamposRestantes(sid,usados){
   return [...itens].map(([rotulo,vals])=>({rotulo,valor:vals.join(' — ')}));
 }
 
+/* ═══ Impedimentos potenciais da visita ═══
+   Aparecem na tela logo abaixo da resposta, com campo de justificativa, e vão para a capa e a síntese do PDF (como na RM). */
+const VISITA_PD_MIN=2.5;   /* pé-direito mínimo usado no alerta (o mesmo da RM) */
+const visSel=g=>[...document.querySelectorAll(`[data-g="${g}"].sel`)].map(c=>c.textContent.trim());
+function visPdBaixos(){
+  const n=getPavCount()||1,nm=getPavNames(),r=[];
+  for(let i=1;i<=n;i++){
+    const el=document.getElementById('pd-pav'+i);
+    const v=parseFloat(String((el&&el.value)||D['pd-pav'+i]||'').replace(',','.'));
+    if(!isNaN(v)&&v>0&&v<VISITA_PD_MIN)r.push((nm[i-1]||('PAVIMENTO '+i))+': '+v.toFixed(2).replace('.',',')+' m');
+  }
+  return r;
+}
+const VISITA_IMPED=[
+  {id:'vi-al-pd',sid:'s3',apos:()=>document.getElementById('pav-names-section'),
+   msg:()=>'Pé-direito abaixo de 2,50 m'+(visPdBaixos().length?' — '+visPdBaixos().join(' · '):''),ativo:()=>visPdBaixos().length>0},
+  {id:'vi-al-acess',sid:'s4',apos:()=>{const g=document.getElementById('g-acessibilidade');return g&&g.closest('.field');},
+   msg:()=>'Imóvel sem acessibilidade',ativo:()=>visSel('acessibilidade').includes('SEM ACESSIBILIDADE')},
+  {id:'vi-al-zon',sid:'s13',apos:()=>{const c=document.querySelector('[data-g="zon-perm"]');return c&&c.closest('.mrow');},
+   msg:()=>'Uso de saúde não permitido pelo zoneamento',ativo:()=>visSel('zon-perm').includes('NÃO')},
+  {id:'vi-al-area',sid:'s14',apos:()=>{const c=document.querySelector('[data-g="area-programa"]');return c&&c.closest('.mrow');},
+   msg:()=>'Área muito menor que o programa pretendido',ativo:()=>visSel('area-programa').includes('NÃO')},
+];
+function montarImpedVisita(){
+  VISITA_IMPED.forEach(a=>{
+    if(document.getElementById(a.id))return;
+    const ref=a.apos();if(!ref)return;
+    const d=document.createElement('div');
+    d.className='cond-field rm-alerta';d.id=a.id;d.style.display='none';
+    d.innerHTML=`<div class="rm-alerta-box"><div class="rm-alerta-tit"></div><textarea id="${a.id}-just" rows="2" placeholder="JUSTIFICATIVA / TRATATIVA..." spellcheck="true" lang="pt-BR"></textarea></div>`;
+    ref.insertAdjacentElement('afterend',d);
+  });
+}
+function atualizarImpedVisita(){
+  montarImpedVisita();
+  VISITA_IMPED.forEach(a=>{
+    const el=document.getElementById(a.id);if(!el)return;
+    const on=a.ativo();
+    el.style.display=on?'block':'none';
+    if(on){const m=a.msg();el.dataset.msg=m;el.querySelector('.rm-alerta-tit').textContent='⚠ Impedimento potencial — '+m;}
+  });
+}
+function impedAtivosVisita(){
+  atualizarImpedVisita();
+  return VISITA_IMPED.filter(a=>a.ativo()).map(a=>({id:a.id,sid:a.sid,msg:a.msg(),just:((document.getElementById(a.id+'-just')||{}).value||'').trim().toUpperCase()}));
+}
+document.addEventListener('click',e=>{if(e.target.closest('.chip,.mchip'))setTimeout(atualizarImpedVisita,0);});
+document.addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('pd-pav'))atualizarImpedVisita();});
+document.addEventListener('DOMContentLoaded',()=>setTimeout(atualizarImpedVisita,300));
+
 /* ═══ PDF — Relatório de Visita Técnica ═══ */
 function gerarPDF(){
   collectText();
@@ -3129,15 +3393,22 @@ function gerarPDF(){
     const junta=(...p)=>p.filter(Boolean).join(' — ');
     const desfav=[],pend=[],naoAval=[];
     const ft=pdfFotos(LBLS);
-    let secAtual='',numPdf=0;
+    let secAtual='',numPdf=0,secAx=[],secOcultos=0;
+    const anexo=[],secRot={};
+    const imped=impedAtivosVisita();
 
     /* pol: 'N' = o NÃO é desfavorável (padrão) · 'S' = o SIM é desfavorável · '' = neutro */
     function row(l,v,pol){
       if(v===undefined||v===null||v===''||v==='—'||(Array.isArray(v)&&!v.length))return '';
       const vs=Array.isArray(v)?v.join(' / '):String(v);
-      const mk=pdfMarca(vs,pol===undefined?'N':pol);
+      const p=pol===undefined?'N':pol;
+      const mk=pdfMarca(vs,p);
       if(mk==='ruim')desfav.push({sec:secAtual,html:`${pdfEsc(l)}<span class="li-v">${pdfValor(vs,'ruim')}</span>`});
       if(mk==='pend')pend.push({sec:secAtual,html:`${pdfEsc(l)}<span class="li-v">${pdfValor(vs,'pend')}</span>`});
+      /* como na RM: SIM/NÃO/N/A sem ressalva vão só para o anexo (checklist completo) */
+      const simples=['SIM','NÃO','N/A'].includes(vs.trim().toUpperCase());
+      if(p!==''||simples)secAx.push({l:pdfEsc(l),v:vs,mk});
+      if(simples&&!mk){secOcultos++;return '';}
       return `<tr><td class="lbl">${l}</td><td class="val">${pdfValor(vs,mk)}</td></tr>`;
     }
     function obsR(t,id){
@@ -3152,14 +3423,18 @@ function gerarPDF(){
     const selG=(sid,g)=>{usados.add('g:'+g);return [...document.querySelectorAll(`#${sid} [data-g="${g}"].sel`)].map(c=>c.textContent.trim()).join(' / ');};
     function secV(sid,titulo,fn){
       const num=String(numPdf+1).padStart(2,'0');
-      secAtual='Seção '+num+' · '+titulo;
+      secAtual='Seção '+num+' · '+titulo;secRot[sid]=secAtual;secAx=[];secOcultos=0;
       const partes=fn();
-      partes.splice(Math.max(partes.length-1,0),0,pdfCamposRestantes(sid,usados).map(c=>row(c.rotulo,c.valor,'')).join(''));
-      const corpo=partes.filter(Boolean).join('');
-      if(!corpo){naoAval.push(titulo);return '';}
+      const alertas=imped.filter(a=>a.sid===sid).map(a=>pdfAlertaRM(a.msg,pdfEsc(a.just))).join('');
+      partes.splice(Math.max(partes.length-1,0),0,pdfCamposRestantes(sid,usados).map(c=>row(c.rotulo,c.valor,'')).join('')+alertas);
+      let corpo=partes.filter(Boolean).join('');
+      if(!corpo&&!secOcultos){naoAval.push(titulo);return '';}
+      if(secAx.length)anexo.push({num,titulo,itens:secAx});
+      if(!corpo)corpo=`<tr class="r-mais"><td colspan="2">Todos os itens desta seção conferidos sem ressalva — ver checklist completo no anexo</td></tr>`;
       numPdf++;
       const fs=ft.porSec[parseInt(sid.slice(1),10)-1];
-      return pdfSecTabela(num,titulo,corpo,fs?'Fotos '+fs.join(', '):'');
+      const meta=[fs?'Fotos '+fs.join(', '):'',secOcultos?`${secOcultos} ${secOcultos>1?'itens':'item'} sem ressalva no anexo`:''].filter(Boolean).join('  ·  ');
+      return pdfSecTabela(num,titulo,corpo,meta);
     }
 
     let pdStr=[];for(let i=1;i<=n;i++){const v=R[`pd-pav${i}`];if(v)pdStr.push(`${names[i-1]}: ${pdfDecimal(v)} m`);}
@@ -3235,6 +3510,8 @@ function gerarPDF(){
 
     const fotosH=ft.html?`<div class="quebra"><div class="sec-h"><div class="sec-eyebrow">Seção ${String(numPdf+1).padStart(2,'0')}</div><div class="sec-tit">Registro Fotográfico</div></div><div class="fg">${ft.html}</div></div>`:'';
     if(!ft.html)naoAval.push('Registro Fotográfico');
+    const anexoH=anexo.length?`<div class="quebra"><div class="sec-h"><div class="sec-eyebrow">Anexo</div><div class="sec-tit">Checklist completo</div></div><div class="anexo-cols">${anexo.map(s=>`<div class="ax-h">Seção ${s.num} · ${pdfEsc(s.titulo)}</div>${s.itens.map(x=>`<div class="ax-i"><span class="ax-l">${x.l}</span><span class="ax-v">${pdfValor(x.v,x.mk)}</span></div>`).join('')}`).join('')}</div></div>`:'';
+    const impLista=imped.map(a=>({sec:secRot[a.sid]||'Análise técnica',html:`${pdfEsc(a.msg)}${a.just?`<div class="li-j">${pdfEsc(a.just)}</div>`:''}`}));
 
     const pontos=id=>pdfPar(id,R).split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>`<div class="ponto-i">${s}</div>`).join('');
     const posi=pontos('positivos'),nega=pontos('negativos');
@@ -3243,11 +3520,13 @@ function gerarPDF(){
     const sintese=`<div class="sintese"><div class="sint-tit">Síntese</div>
       ${pdfParecer(parecer)}
       ${pdfEscala('Grau de intervenção',['BAIXO','MÉDIO','ALTO'],inter)||(parecer?'<div style="height:26px"></div>':'')}
+      ${pdfLista('Impedimentos potenciais',impLista,'Nenhum impedimento potencial sinalizado nesta avaliação.',true)}
       ${(posi||nega)?`<div class="pontos">${posi?`<div><div class="ponto-t pos">Pontos positivos</div>${posi}</div>`:'<div></div>'}${nega?`<div><div class="ponto-t neg">Pontos de atenção</div>${nega}</div>`:''}</div>`:''}
       ${pdfTexto('Justificativa da intervenção',pdfPar('just-cx',R))}
       ${pdfTexto('Parecer final',pdfPar('parecer-final',R))}
       ${pdfTexto('Programa pretendido',pdfPar('capacidade',R))}
       ${pdfTexto('Programa viável',pdfPar('prog-viavel',R))}
+      ${R['area-programa']?pdfTexto('A área comporta o programa pretendido?',pdfEsc(R['area-programa'])):''}
       ${pdfLista('Pendências a confirmar',pend)}
       ${pdfLista('Pontos desfavoráveis no levantamento',desfav)}
       ${naoAval.length?pdfTexto('Seções não avaliadas',pdfEsc(naoAval.join(' · '))):''}
@@ -3264,11 +3543,11 @@ function gerarPDF(){
   <div class="cap-sub">${pdfEsc(R['endereco']||'Endereço não informado')}</div>
   <div class="cap-ledger">
     ${capRow('Data da visita',dataCurta)}${capRow('Responsável',R['responsavel'])}${capRow('Tipo de EAS',fmt(R['tipo-eas']))}
-    ${capRow('Área total',R['area']?pdfMilhar(R['area'])+' m²':'')}${capRow('Grau de intervenção',inter)}${capRow('Parecer técnico',parecer)}
+    ${capRow('Área total',R['area']?pdfMilhar(R['area'])+' m²':'')}${capRow('Impedimentos potenciais',imped.length?imped.length+(imped.length>1?' sinalizados':' sinalizado'):'Nenhum')}${capRow('Grau de intervenção',inter)}${capRow('Parecer técnico',parecer)}
   </div>
   <div class="cap-meta">Documento interno · Projetos Especiais · Rede D'Or · Gerado em ${pdfHoje()}</div></div>
 <div class="lomb-fixa"></div>
-<div class="miolo">${sintese}${miolo}${fotosH}</div>`;
+<div class="miolo">${sintese}${miolo}${fotosH}${anexoH}</div>`;
     pdfAplicar(html,rodape,'visita');
   }catch(err){
     console.error('Erro ao gerar o relatório:',err);
@@ -4409,6 +4688,7 @@ function montarModuloRM(){
         </div>
         <div class="field"><label>Parecer final</label><textarea id="rm-parecer" rows="3" placeholder="SÍNTESE DA AVALIAÇÃO PARA O RELATÓRIO..." spellcheck="true" lang="pt-BR"></textarea></div>
         <button class="btn-export-inline" onclick="gerarPDFRM()">Gerar PDF — Viabilidade de RM</button>
+        <button class="btn-export-inline apr-gerar" style="margin-top:8px" onclick="abrirApresentacao()">Gerar apresentação para a diretoria</button>
       </div>
     </div>
   </div>`;
@@ -4737,6 +5017,8 @@ function pdfLinhasRM(itens,R,ctx,nivel){
 function gerarPDFRM(){
   try{
     collectText();
+    const vazias=RM_SECS.slice(0,13).filter(id=>id==='rm-s13'?!fotos.length:progressoSecao(id).resp===0).map(id=>RM_LBLS[RM_SECS.indexOf(id)]);
+    if(vazias.length&&!confirm('Estas seções ainda estão vazias:\n\n• '+vazias.join('\n• ')+'\n\nGerar o PDF mesmo assim?'))return;
     const R=D;
     const dataCurta=R['rm-data']?new Date(R['rm-data']+'T12:00:00').toLocaleDateString('pt-BR'):'';
     const ver=R['rm-veredito']||'';
