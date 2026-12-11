@@ -2646,47 +2646,68 @@ function aprLevantamentoTexto(){
       const meu=sel=>[...f.querySelectorAll(sel)].filter(e=>e.closest(CAND)===f);
       const rot=meu('label,.mrow-label,.ac-row-lbl')[0];
       const vals=meu('.chip.sel,.mchip.sel').map(c=>c.textContent.trim()).filter(v=>v!=='OUTRO')
-        .concat(meu('input[type=text],input[type=number],input[type=date],textarea').filter(e=>!oculto(e)).map(e=>e.value.trim()).filter(Boolean)).filter(v=>v!=='N/A');
+        .concat(meu('input[type=text],input[type=number],input[type=date],textarea').filter(e=>!oculto(e)).map(e=>{const v=e.value.trim();return v&&e.type==='number'?pdfMilhar(v):v;}).filter(Boolean)).filter(v=>v!=='N/A');
       if(!rot||!vals.length)return;
       let nome=rot.textContent.trim();
       if(f.classList.contains('ac-row')){const sub=f.parentElement&&f.parentElement.querySelector('.ac-sub-lbl');if(sub)nome=sub.textContent.trim()+' · '+nome;}
       const pb=f.closest('.pav-block');if(pb){const hd=pb.querySelector('.pav-hdr');if(hd)nome=hd.textContent.trim()+' · '+nome;}
       L.push('- '+nome+': '+vals.join(' / ').replace(/\s*\n+\s*/g,' | '));
     });
-    if(id==='s14'&&D['intervencao'])L.push('- Intervenção estimada: '+D['intervencao']);
+    if(id==='s14'&&D['intervencao'])L.push('- Intervenção estimada: '+String(D['intervencao']).toLowerCase());
     if(L.length)blocos.push(LBLS[i]+'\n'+L.join('\n'));
   });
   return blocos.join('\n\n');
 }
 function aprPromptCopilot(){
   const a=aprDados(),pavs=aprPavs();
-  const marcasPav=pavs.map(nm=>`[PAVIMENTO: ${nm}]\n(o que importa deste pavimento: pé-direito, área, acabamentos e restrições; um item por linha, até 5 linhas)`).join('\n');
-  return `Você é arquiteto da equipe de Projetos Especiais da Rede D'Or. Vou te passar o levantamento de uma visita técnica a um imóvel. Escreva os textos da apresentação desse imóvel para a diretoria.
+  const marcasPav=pavs.map(nm=>`[PAVIMENTO: ${nm}]`).join('\n');
+  return `Você vai escrever os textos de uma apresentação para a diretoria da Rede D'Or sobre um imóvel visitado pela equipe de Projetos Especiais. A diretoria lê em poucos minutos e decide se o imóvel segue para estudo. Seu papel é organizar e resumir os fatos da visita com precisão. Quem decide é a diretoria.
 
-REGRAS
-- Use somente os dados do levantamento abaixo. Não invente números, áreas, distâncias, normas, custos ou conclusões.
-- Repita os números exatamente como estão no levantamento.
-- Português do Brasil, frases curtas, tom técnico e objetivo, sem adjetivos de propaganda.
-- Não dê parecer de viabilidade (viável, inviável, recomendado). Apresente fatos, pontos positivos e pontos de atenção; quem decide é a diretoria.
-- Se faltar um dado, deixe de fora. Não escreva "não informado".
-- Responda somente no formato abaixo, com os marcadores entre colchetes exatamente como estão, sem nada antes do primeiro marcador nem depois de [FIM]. Não use negrito, tabelas nem emojis.
+FONTE
+- Use somente o levantamento que está no fim desta mensagem. Não consulte e-mails, arquivos, reuniões, internet nem conversas anteriores.
+- Não invente nada: número, área, distância, norma, custo, prazo, causa ou conclusão. Se um dado não está no levantamento, deixe de fora, sem escrever "não informado".
+- Os pontos positivos e negativos anotados na seção 14 são a fonte principal dos blocos de pontos. As observações das outras seções completam.
+
+ESTILO
+- Português do Brasil, tom técnico e direto, frases curtas.
+- Corte rodeios como "foi identificado que", "verificou-se", "vale ressaltar", "cabe destacar".
+- Sem adjetivo de propaganda (excelente, privilegiado, amplo) e sem parecer de viabilidade (viável, inviável, recomendado, ideal).
+- Números exatamente como estão no levantamento, no padrão brasileiro e com espaço antes da unidade: 1.245,28 m²; 2,92 m; 950 m; 8,33%.
+- O levantamento vem em CAIXA ALTA porque o aplicativo grava assim. Escreva em letra normal; só siglas em maiúscula (AVCB, EVTL, NBR 9050).
+- Dentro de um mesmo bloco, cada fato aparece uma vez só. Junte itens parecidos numa linha.
+
+EXEMPLO DE REESCRITA (mostra só o jeito de escrever; não copie o conteúdo)
+Anotação: "FOI IDENTIFICADO QUE A RAMPA DE ACESSO POSSUI INCLINAÇÃO SUPERIOR A 8,33%, SENDO NECESSÁRIA A REVISÃO PARA ATENDIMENTO À NBR 9050."
+Linha: Rampa de acesso com inclinação acima de 8,33%; exige adequação à NBR 9050.
+
+O QUE VAI EM CADA BLOCO
+[RESUMO]: um parágrafo de 3 a 5 frases, até 600 caracteres, nesta ordem: o que é o imóvel (ocupação, área total, número de pavimentos) e a distância do hospital de referência; estado de conservação; uso pretendido e programa; nível de intervenção estimado, em letra minúscula.
+[ACESSIBILIDADE E VAGAS]: de 3 a 6 linhas, até 25 palavras cada, nesta ordem: acesso principal e acessibilidade; elevador; escadas e rota de fuga; vagas existentes comparadas às exigidas; embarque, desembarque e ambulância.
+[PAVIMENTO: nome]: um bloco para cada pavimento do formato abaixo, com o nome exatamente igual. A primeira linha é sempre "Área: X m². Pé-direito: Y m." (só com os dados que existirem). Depois, até 4 linhas de até 20 palavras: acabamentos e se dá para aproveitar, restrições físicas e o que precisa ser feito.
+[PONTOS POSITIVOS]: de 3 a 6 linhas, até 12 palavras cada, da vantagem mais forte para a mais fraca. Só vantagens reais do imóvel para o uso pretendido; área, endereço ou programa sozinhos não são vantagem.
+[PONTOS NEGATIVOS]: de 3 a 6 linhas, até 12 palavras cada, do mais grave para o menos grave. Primeiro o que pode impedir a implantação (licenciamento, desapropriação ou alargamento viário, estrutura, documentação), depois o que aumenta obra e custo, por último os ajustes.
+
+ANTES DE RESPONDER, CONFIRA
+- Todo número da resposta está no levantamento, com o mesmo valor.
+- Nenhuma linha passa do limite de palavras do bloco.
+- Não há parecer de viabilidade nem fato que não esteja no levantamento.
+- Os marcadores estão exatamente como no formato.
 
 FORMATO DA RESPOSTA
+Responda só com os blocos abaixo, com os marcadores entre colchetes exatamente como estão e um item por linha. Nada antes do primeiro marcador nem depois de [FIM]. Sem negrito, tabela, título ou emoji.
+
 [RESUMO]
-(um parágrafo de 3 a 5 frases, até 600 caracteres: o que é o imóvel, tamanho, localização em relação ao hospital de referência, estado de conservação, uso pretendido e intervenção estimada)
 [ACESSIBILIDADE E VAGAS]
-(acesso, acessibilidade, elevador, escadas, vagas, embarque e ambulância; um item por linha, até 6 linhas)
 ${marcasPav}
 [PONTOS POSITIVOS]
-(um por linha, até 6, cada um com até 12 palavras)
 [PONTOS NEGATIVOS]
-(um por linha, até 6, cada um com até 12 palavras)
 [FIM]
 
-IMÓVEL: ${a.titulo||aprCru('nome')||'—'}
-ENDEREÇO: ${aprCru('endereco')||'—'}
-PROGRAMA PROPOSTO: ${aprCru('capacidade')||'—'}
-PROGRAMA VIÁVEL: ${aprCru('prog-viavel')||'—'}
+DADOS DO IMÓVEL
+Imóvel: ${a.titulo||aprCru('nome')||'—'}
+Endereço: ${aprCru('endereco')||'—'}
+Programa proposto: ${aprCru('capacidade')||'—'}
+Programa viável: ${aprCru('prog-viavel')||'—'}
 
 LEVANTAMENTO DA VISITA
 ${aprLevantamentoTexto()}`;
@@ -2704,8 +2725,13 @@ function aprLerResposta(txt){
   });
   return blocos;
 }
+function aprNumBR(s){
+  return String(s||'')
+    .replace(/(\d+)\.(\d{1,2})(?=\s?(?:m²|m|km|metros|%)(?![A-Za-zÀ-ú0-9]))/g,(x,i,d)=>i.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+d)
+    .replace(/(\d)(km|m²|m)(?![A-Za-zÀ-ú0-9²])/g,'$1 $2');
+}
 function aprAplicarResposta(txt){
-  const a=aprDados(),b=aprLerResposta(txt),feitos=[];
+  const a=aprDados(),b=aprLerResposta(aprNumBR(txt).replace(/\b(POUCA|BAIXA|MÉDIA|MEDIA|ALTA) INTERVENÇÃO\b/g,m=>m.toLowerCase())),feitos=[];
   if(b['RESUMO']&&b['RESUMO'].length){a.resumo=b['RESUMO'].join(' ');a.ed.resumo=true;feitos.push('resumo');}
   if(b['ACESSIBILIDADE E VAGAS']&&b['ACESSIBILIDADE E VAGAS'].length){a.acess=b['ACESSIBILIDADE E VAGAS'].join('\n');a.ed.acess=true;feitos.push('acessibilidade');}
   aprPavs().forEach((nm,i)=>{const k='PAVIMENTO: '+aprSemAcento(nm);if(b[k]&&b[k].length){a.pav[i+1]=b[k].join('\n');a.ed['pav'+(i+1)]=true;feitos.push(nm.toLowerCase());}});
@@ -2861,20 +2887,26 @@ async function aprMontarSlides(pptx,A,M){
   /* análise técnica · por pavimento (o pavimento que não cabe continua no slide seguinte) */
   const blocos=pavs.map((nm,i)=>({nm,l:linhas(a.pav[i+1])})).filter(b=>b.l.length);
   if(blocos.length){
-    const CPL=128,MAX=24,pgs=[[]];let u=0;
-    const cabe=c=>u+c<=MAX||!pgs[pgs.length-1].length;
-    const nova=()=>{pgs.push([]);u=0;};
-    blocos.forEach(b=>{
-      const c1=b.l.length?Math.ceil(b.l[0].length/CPL)+0.15:0;
-      if(!cabe(1.5+c1))nova();
-      pgs[pgs.length-1].push({h:b.nm});u+=1.5;
-      b.l.forEach(t=>{
-        const c=Math.ceil(t.length/CPL)+0.15;
-        if(!cabe(c)){nova();pgs[pgs.length-1].push({h:b.nm+' (CONTINUAÇÃO)'});u+=1.5;}
-        pgs[pgs.length-1].push({t});u+=c;
+    const paginar=(CPL,MAX)=>{
+      const pgs=[[]];let u=0;
+      const cabe=c=>u+c<=MAX||!pgs[pgs.length-1].length;
+      const nova=()=>{pgs.push([]);u=0;};
+      blocos.forEach(b=>{
+        const c1=b.l.length?Math.ceil(b.l[0].length/CPL)+0.15:0;
+        if(!cabe(1.5+c1))nova();
+        pgs[pgs.length-1].push({h:b.nm});u+=1.5;
+        b.l.forEach(t=>{
+          const c=Math.ceil(t.length/CPL)+0.15;
+          if(!cabe(c)){nova();pgs[pgs.length-1].push({h:b.nm+' (CONTINUAÇÃO)'});u+=1.5;}
+          pgs[pgs.length-1].push({t});u+=c;
+        });
       });
-    });
-    const tot=blocos.reduce((n,b)=>n+b.l.join(' ').length,0),fp=pgs.length===1&&tot<=500?12:11;
+      return pgs;
+    };
+    let pgs=paginar(128,24),fp=11;
+    const tot=blocos.reduce((n,b)=>n+b.l.join(' ').length,0);
+    if(pgs.length===1&&tot<=500)fp=12;
+    else if(pgs.length>1){const p10=paginar(140,29);if(p10.length<pgs.length){pgs=p10;fp=10;}}
     pgs.forEach(pg=>{
       s=novo(A.padrao);titulo(s,'ANÁLISE TÉCNICA');
       const r=[];
