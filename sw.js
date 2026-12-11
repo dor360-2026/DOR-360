@@ -11,14 +11,15 @@
   - Nuvem (Supabase): nunca passa pelo cache - dados sao sempre ao vivo.
 */
 
-const VERSAO = 'dor360-2026-12-11a';
+const VERSAO = 'dor360-2026-12-11b';
 const ARQUIVOS_BASE = [
   './',
   'index.html',
   'manifest.json?v=2',
   'icon.png?v=2',
   'logo-full.png',
-  'logo-mini.png'
+  'logo-mini.png',
+  'logo-celula.png'
 ];
 
 /* Instalacao: baixa e guarda a base do app */
