@@ -11,7 +11,7 @@
   - Nuvem (Supabase): nunca passa pelo cache - dados sao sempre ao vivo.
 */
 
-const VERSAO = 'dor360-2026-12-11b';
+const VERSAO = 'dor360-2026-12-11c';
 const ARQUIVOS_BASE = [
   './',
   'index.html',

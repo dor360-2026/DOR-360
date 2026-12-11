@@ -1201,6 +1201,7 @@ input,textarea,select{font-family:var(--f-txt)}
           </div>
         </div>
       </div>
+      <div class="mrow"><div class="mrow-label">Parecer técnico</div><div class="mchips"><div class="mchip" data-g="parecer-visita" data-excl="1">VIÁVEL</div><div class="mchip" data-g="parecer-visita" data-excl="1">VIÁVEL COM RESSALVAS</div><div class="mchip" data-g="parecer-visita" data-excl="1">INVIÁVEL</div></div></div>
       <div class="field"><label>Justificativa da intervenção</label><textarea id="just-cx" rows="2" placeholder="EX: P.D. DUPLO EXIGE FIXAÇÃO REFORÇADA..." spellcheck="true" lang="pt-BR"></textarea></div>
       <div class="field"><label>Programa pretendido</label><textarea id="capacidade" rows="3" placeholder="EX: 13 CONSULTÓRIOS, 8 SALAS DE EXAME..." spellcheck="true" lang="pt-BR"></textarea></div>
     </div>
@@ -2049,75 +2050,109 @@ body{font-family:'Montserrat','Segoe UI',Arial,sans-serif;-webkit-print-color-ad
 .cap-emblema{position:absolute;top:52px;right:64px;width:112px}
 .cap-eyebrow{font-size:11.5px;font-weight:700;color:#C6A27C;text-transform:uppercase;letter-spacing:.3em;margin-bottom:16px}
 .cap-titulo{font-size:48px;font-weight:800;color:#fff;line-height:1.05;letter-spacing:-.025em;max-width:15ch;text-transform:uppercase}
-.cap-sub{font-size:14px;font-weight:500;color:rgba(255,255,255,.65);margin-top:14px;text-transform:uppercase}
+.cap-sub{font-size:14px;font-weight:500;color:rgba(255,255,255,.7);margin-top:14px;text-transform:uppercase}
 .cap-ledger{margin-top:44px}
-.cap-row{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-top:1px solid rgba(198,162,124,.32)}
+.cap-row{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:10px 0;border-top:1px solid rgba(198,162,124,.32)}
 .cap-row:last-child{border-bottom:1px solid rgba(198,162,124,.32)}
-.cap-k{font-size:8.5px;font-weight:700;color:#C6A27C;text-transform:uppercase;letter-spacing:.22em}
+.cap-k{font-size:8.5px;font-weight:700;color:#C6A27C;text-transform:uppercase;letter-spacing:.22em;white-space:nowrap}
 .cap-v{font-size:12.5px;font-weight:600;color:#fff;text-transform:uppercase;letter-spacing:.04em;text-align:right}
-.cap-meta{margin-top:26px;font-size:8px;font-weight:600;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.22em}
+.cap-meta{margin-top:26px;font-size:8px;font-weight:600;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.22em}
 /* ── miolo em fluxo; a lombada é o único elemento fixo confiável no print do Chrome.
-   O rodapé corrente (projeto + data) repete em cada página via tfoot da tabela .doc. ── */
+   Rodapé corrente e numeração vêm do @page (montado junto com o relatório). ── */
 .lomb-fixa{position:fixed;left:52px;top:-40px;bottom:-26px;width:1px;background:#C6A27C;opacity:.65}
-.doc{width:100%;border-collapse:collapse}
-.doc>tbody>tr>td,.doc>tfoot>tr>td{padding:0;border:none}
-.pe-txt{text-align:center;font-size:6.8px;font-weight:700;letter-spacing:.24em;color:#A9875A;text-transform:uppercase;padding-top:16px}
 .miolo{padding:10px 60px 20px 112px;max-width:210mm;width:100%;margin:0 auto}
-.sec{margin-bottom:34px}
-.sec-h{margin-bottom:16px;break-after:avoid;break-inside:avoid}
+.quebra{page-break-before:always}
 .sec-eyebrow{font-size:8.5px;font-weight:700;color:#8F6F3F;text-transform:uppercase;letter-spacing:.26em;white-space:nowrap}
 .sec-tit{font-size:18px;font-weight:800;color:#0A2240;letter-spacing:-.015em;margin-top:5px;padding-bottom:9px;border-bottom:1.5px solid #0A2240;position:relative}
-.sec-tit::after{content:"";position:absolute;left:0;bottom:-4px;width:46px;height:1.5px;background:#C6A27C}
-.quebra{page-break-before:always}
-.bloco{margin-bottom:22px}
-.bloco-t{display:flex;align-items:center;gap:8px;font-size:9px;font-weight:700;color:#0A2240;text-transform:uppercase;letter-spacing:.2em;margin-bottom:9px;break-after:avoid;break-inside:avoid}
-.bloco-t::before{content:"";width:6px;height:6px;background:#C6A27C;flex:none}
-.bloco table{width:100%;border-collapse:collapse}
-.bloco td{padding:6.5px 0;vertical-align:baseline;border-bottom:1px solid #E3E7EE;font-size:10.5px}
-.bloco tr:last-child td{border-bottom:none}
-.lbl{font-weight:600;color:#8A93A6;text-transform:uppercase;font-size:8.5px;letter-spacing:.12em;width:38%;padding-right:14px}
-.val{color:#16233B;font-weight:500;text-transform:uppercase;letter-spacing:.02em;white-space:pre-wrap;word-break:break-word}
-.m-sim::before{content:"● ";color:#1a7c40}
-.m-nao::before{content:"● ";color:#c0392b}
-.m-av::before{content:"● ";color:#8F6F3F}
-.m-sim,.m-nao,.m-av{font-weight:700;font-size:9.5px;letter-spacing:.08em}
-.obs{margin-top:9px;padding:2px 0 2px 16px;border-left:2px solid #C6A27C;font-size:10.5px;line-height:1.75;font-weight:500;text-transform:uppercase;letter-spacing:.02em;break-inside:avoid;white-space:pre-wrap}
-.alerta{margin:12px 0;padding:10px 16px;border-left:3px solid #B3541E;background:#FBF3EC;break-inside:avoid}
-.alerta-t{font-size:8.5px;font-weight:700;color:#B3541E;text-transform:uppercase;letter-spacing:.18em;margin-bottom:4px}
-.alerta-x{font-size:10.5px;line-height:1.65;font-weight:600;text-transform:uppercase}
-.alerta-j{font-size:10px;line-height:1.6;font-weight:500;text-transform:uppercase;color:#5a6478;margin-top:5px;white-space:pre-wrap}
-.inter,.parecer{display:flex;align-items:stretch;margin-bottom:24px;break-inside:avoid}
-.inter-rotulo{background:#0A2240;color:#C6A27C;padding:18px 22px;font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;display:flex;align-items:center}
-.inter-grau{background:#0A2240;color:#fff;padding:18px 26px 18px 0;font-size:24px;font-weight:800;text-transform:uppercase;display:flex;align-items:center;flex:1}
-.parecer-rotulo{padding:18px 22px;font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;display:flex;align-items:center;color:rgba(255,255,255,.75)}
-.parecer-grau{padding:18px 26px 18px 0;font-size:21px;font-weight:800;text-transform:uppercase;display:flex;align-items:center;flex:1;color:#fff}
-.p-viavel .parecer-rotulo,.p-viavel .parecer-grau{background:#1a7c40}
-.p-ressalvas .parecer-rotulo,.p-ressalvas .parecer-grau{background:#9A6B14}
-.p-inviavel .parecer-rotulo,.p-inviavel .parecer-grau{background:#c0392b}
+.sec-tit::after{content:"";position:absolute;left:0;bottom:-1.5px;width:46px;height:1.5px;background:#C6A27C}
+.sec-h{margin-bottom:16px;break-after:avoid;break-inside:avoid}
+.sec-linha{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.sec-meta{font-size:8px;font-weight:700;letter-spacing:.14em;color:#8F6F3F;text-transform:uppercase;white-space:nowrap}
+.li-v{margin-left:12px;white-space:nowrap}
+/* ── síntese: a conclusão logo depois da capa ── */
+.sintese{page-break-after:always}
+.sint-tit{font-size:22px;font-weight:800;color:#0A2240;letter-spacing:-.015em;padding-bottom:10px;border-bottom:1.5px solid #0A2240;position:relative;margin-bottom:22px}
+.sint-tit::after{content:"";position:absolute;left:0;bottom:-1.5px;width:46px;height:1.5px;background:#C6A27C}
+.parecer-faixa{display:flex;align-items:center;gap:24px;background:#0A2240;padding:18px 24px;break-inside:avoid}
+.pf-rot{font-size:8.5px;font-weight:700;letter-spacing:.2em;color:#C6A27C;text-transform:uppercase;line-height:1.5;flex:none}
+.pf-val{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:.01em}
+.pf-val::before{content:"";width:11px;height:11px;background:var(--st);flex:none}
+.st-viavel{--st:#5BBE8A}.st-ressalvas{--st:#E7A06A}.st-inviavel{--st:#EC6F63}
+.escala{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0 26px}
+.esc-rot{font-size:8.5px;font-weight:700;letter-spacing:.18em;color:#5E6880;text-transform:uppercase;margin-right:10px}
+.esc-i{font-size:8.5px;font-weight:700;letter-spacing:.14em;padding:5px 11px;border:1px solid #C9D0DC;color:#8A93A6;text-transform:uppercase}
+.esc-i.on{background:#0A2240;border-color:#0A2240;color:#fff}
+.sint-bloco{margin-bottom:22px}
+.sb-t{display:flex;align-items:center;gap:8px;font-size:9px;font-weight:700;color:#0A2240;text-transform:uppercase;letter-spacing:.2em;margin-bottom:9px;break-after:avoid}
+.sb-t::before{content:"";width:6px;height:6px;background:#C6A27C;flex:none}
+.sb-t .qt{color:#8F6F3F;letter-spacing:.1em}
 .pontos{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:22px}
 .ponto-t{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.2em;margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid #E3E7EE}
-.ponto-t.pos{color:#1a7c40}.ponto-t.neg{color:#c0392b}
-.ponto-i{font-size:10.5px;line-height:1.65;font-weight:500;text-transform:uppercase;letter-spacing:.02em;padding:6.5px 0;border-bottom:1px solid #E3E7EE}
+.ponto-t.pos{color:#2E7D4F}.ponto-t.neg{color:#9A4518}
+.ponto-i{font-size:10.5px;line-height:1.6;font-weight:500;padding:6.5px 0;border-bottom:1px solid #E3E7EE;break-inside:avoid}
 .ponto-i:last-child{border-bottom:none}
+table.lista{width:100%;border-collapse:collapse}
+table.lista td{padding:6.5px 0;border-bottom:1px solid #E3E7EE;font-size:10px;vertical-align:baseline;line-height:1.5}
+table.lista tr{break-inside:avoid}
+table.lista>thead{display:table-header-group}
+table.lista>thead th{text-align:left;font-weight:inherit;padding:0}
+table.lista td.ls{width:34%;font-size:8.5px;font-weight:700;color:#8F6F3F;letter-spacing:.1em;text-transform:uppercase;padding-right:16px}
+table.lista td.li{text-transform:uppercase;letter-spacing:.02em}
+table.lista.misto td.li{text-transform:none;letter-spacing:0;font-weight:600}
+.li-j{font-weight:500;color:#4A5468;margin-top:3px}
+.nada{font-size:10px;color:#5E6880;padding:4px 0}
+.legenda{display:flex;flex-wrap:wrap;gap:20px;font-size:8.5px;color:#5E6880;letter-spacing:.06em;text-transform:uppercase;margin-top:20px;padding-top:10px;border-top:1px solid #E3E7EE}
+/* ── seções: uma tabela por seção; o cabeçalho se repete nas páginas de continuação ── */
+table.sec{width:100%;border-collapse:collapse;margin-bottom:30px}
+table.sec>thead{display:table-header-group}
+table.sec>thead th{text-align:left;font-weight:inherit;padding:0 0 14px}
+table.sec tr{break-inside:avoid}
+table.sec td{padding:7px 0;vertical-align:baseline;border-bottom:1px solid #E3E7EE;font-size:10.5px}
+table.sec td.lbl{font-weight:600;color:#5E6880;text-transform:uppercase;font-size:9px;letter-spacing:.06em;width:38%;padding-right:18px;line-height:1.45}
+.miolo.rm table.sec td.lbl{width:44%}
+table.sec td.val{color:#16233B;font-weight:500;text-transform:uppercase;letter-spacing:.02em;white-space:pre-wrap;word-break:break-word;line-height:1.45}
+tr.r-filho td.lbl{padding-left:16px}
+tr.r-pai{break-after:avoid}
+tr.r-filho,tr.r-alerta{break-before:avoid}
+tr.r-sub{break-after:avoid}
+tr.r-sub td{padding:18px 0 6px;border-bottom:none}
+.sub-h{display:flex;align-items:center;gap:8px;font-size:9px;font-weight:700;color:#0A2240;text-transform:uppercase;letter-spacing:.2em}
+.sub-h::before{content:"";width:6px;height:6px;background:#C6A27C;flex:none}
+tr.r-obs td{border-bottom:none;padding:8px 0 10px}
+.obs-t{font-size:8.5px;font-weight:700;color:#5E6880;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.obs{padding:1px 0 1px 16px;border-left:1px solid #C6A27C;font-size:10.5px;line-height:1.7;font-weight:500;white-space:pre-wrap;max-width:68ch}
+tr.r-alerta td{border-bottom:none;padding:6px 0 12px}
+.alerta{background:#FBF3EC;border:1px solid #EDD3BE;padding:10px 14px;break-inside:avoid}
+.alerta-t{display:flex;align-items:center;gap:8px;font-size:8.5px;font-weight:700;color:#9A4518;text-transform:uppercase;letter-spacing:.18em;margin-bottom:5px}
+.alerta-t::before{content:"";width:7px;height:7px;background:#B3541E;flex:none}
+.alerta-x{font-size:10.5px;line-height:1.6;font-weight:600;color:#16233B}
+.alerta-j{font-size:10px;line-height:1.6;font-weight:500;color:#4A5468;margin-top:4px;white-space:pre-wrap}
+tr.r-mais td,tr.r-fotos td{border-bottom:none;padding:10px 0 0;font-size:8.5px;letter-spacing:.12em;color:#8F6F3F;text-transform:uppercase;font-weight:700}
+/* ── marcas: só o desfavorável e o que falta confirmar ganham sinal ── */
+.m-ruim{font-weight:700;color:#8C3A12}
+.m-ruim::before{content:"";display:inline-block;width:7px;height:7px;background:#B3541E;margin-right:8px;vertical-align:1px}
+.m-pend{font-weight:700;color:#6E5530}
+.m-pend::before{content:"";display:inline-block;width:5px;height:5px;border:1.5px solid #8F6F3F;margin-right:8px;vertical-align:1px}
+/* ── fotos ── */
 .fg{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 16px;margin-top:4px}
 .fi{break-inside:avoid}
 .fp{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
 .fl{display:flex;gap:10px;align-items:baseline;margin-top:7px;padding-top:6px;border-top:1px solid #E3E7EE}
-.fl b{font-size:8.5px;font-weight:700;color:#8F6F3F;letter-spacing:.12em}
-.fl span{font-size:8.5px;font-weight:600;color:#8A93A6;text-transform:uppercase;letter-spacing:.1em;min-width:0}
+.fl b{font-size:8.5px;font-weight:700;color:#8F6F3F;letter-spacing:.12em;flex:none}
+.fl span{font-size:8.5px;font-weight:600;color:#5E6880;text-transform:uppercase;letter-spacing:.08em;min-width:0}
+/* ── anexo: checklist completo em duas colunas ── */
+.anexo-cols{column-count:2;column-gap:30px}
+.ax-h{font-size:8px;font-weight:700;color:#8F6F3F;letter-spacing:.2em;text-transform:uppercase;padding:12px 0 5px;break-after:avoid;break-inside:avoid}
+.ax-i{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4.5px 0;border-bottom:1px solid #EEF1F5;font-size:8.5px;break-inside:avoid}
+.ax-l{color:#5E6880;text-transform:uppercase;letter-spacing:.04em;line-height:1.4}
+.ax-v{font-weight:700;text-transform:uppercase;white-space:nowrap;color:#16233B}
+.ax-v .m-ruim::before,.ax-v .m-pend::before{margin-right:5px}
 @media print{
-  @page{margin:58px 0 54px}
-  @page:first{margin:0}
   html,body{height:auto!important;overflow:visible!important}
   #pdf-overlay{position:static!important;inset:auto!important;width:auto!important;height:auto!important;overflow:visible!important;display:block!important}
   #pdf-overlay-content{position:static!important;overflow:visible!important}
   .capa{page-break-after:always;position:static!important}
-  .fi,.inter,.parecer,.alerta,.obs{break-inside:avoid}
-  .bloco tr{break-inside:avoid}
-  .bloco-t{break-after:avoid;break-inside:avoid}
-  .sec-h{break-after:avoid;break-inside:avoid}
-  .quebra{page-break-before:always}
-  .print-btn,.close-btn,.print-hint,.pdf-actions{display:none}
+  .print-btn,.close-btn,.print-hint,.pdf-actions,.aviso-pdf-cel{display:none!important}
   .btn-nuvem-float{display:none!important}
 }
 /* controles do overlay — somente na tela */
@@ -2134,14 +2169,94 @@ body{font-family:'Montserrat','Segoe UI',Arial,sans-serif;-webkit-print-color-ad
   .cap-sub{font-size:12px}
   .miolo{padding:10px 20px 30px 48px}
   .lomb-fixa{left:30px}
-  .pontos{grid-template-columns:1fr}
+  .pontos,.anexo-cols{grid-template-columns:1fr;column-count:1}
   .pdf-actions{top:auto;bottom:16px;right:16px}
   .print-btn{font-size:11px;padding:10px 14px}
   .print-hint{top:auto;bottom:120px;right:16px;font-size:9px;max-width:160px}
   .close-btn{top:16px;left:16px;font-size:11px;padding:10px 14px}
 }`;
 
+/* ═══ PDF — base comum aos dois relatórios ═══ */
+function pdfEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+/* texto corrido como a pessoa digitou (o app guarda uma cópia em maiúsculas para os campos curtos) */
+function pdfPar(id,R){
+  const el=document.getElementById(id);
+  const cru=el&&typeof el.value==='string'?el.value.trim():'';
+  return pdfEsc(cru||((R&&R[id])||''));
+}
+/* a cor de cada resposta segue o significado, não a palavra: só o desfavorável e o que falta confirmar recebem sinal */
+const PDF_VAL_RUIM=new Set(['DEGRADADO','DESGASTADO','SEM ACESSIBILIDADE','SEM VAGAS','ALTA INTERVENÇÃO','INVIÁVEL']);
+function pdfMarca(valor,pol){
+  const v=String(valor).trim().toUpperCase();
+  const cab=(v.match(/^(A VERIFICAR|EM ANDAMENTO|SIM|NÃO)(?=$|\s[—·-]\s)/)||[])[1]||'';
+  if(cab==='A VERIFICAR'||cab==='EM ANDAMENTO')return 'pend';
+  if(PDF_VAL_RUIM.has(v))return 'ruim';
+  if((cab==='SIM'&&pol==='S')||(cab==='NÃO'&&pol==='N'))return 'ruim';
+  return '';
+}
+function pdfValor(valor,marca){const t=pdfEsc(valor);return marca?`<span class="m-${marca}">${t}</span>`:t;}
+function pdfDecimal(v){return String(v).trim().replace(/^(\d+)\.(\d+)$/,'$1,$2');}
+function pdfMilhar(v){const x=parseFloat(String(v).replace(/\./g,'').replace(',','.'));return isNaN(x)?String(v):x.toLocaleString('pt-BR');}
+function pdfHoje(){return new Date().toLocaleDateString('pt-BR');}
+/* rodapé corrente com numeração: margem do @page (a capa fica limpa) */
+function pdfCssPagina(rodape){
+  const t=String(rodape).replace(/["\\\n\r]/g,' ');
+  return `@media print{@page{margin:58px 0 54px;@bottom-center{content:"${t}  ·  " counter(page) " / " counter(pages);font-family:Montserrat,'Segoe UI',Arial,sans-serif;font-size:7.5pt;font-weight:700;letter-spacing:.16em;color:#8F6F3F}}@page:first{margin:0;@bottom-center{content:none}}}`;
+}
+function pdfSecTabela(num,titulo,corpo,meta){
+  return `<table class="sec"><thead><tr><th colspan="2"><div class="sec-linha"><span class="sec-eyebrow">Seção ${num}</span>${meta?`<span class="sec-meta">${meta}</span>`:''}</div><div class="sec-tit">${titulo}</div></th></tr></thead><tbody>${corpo}</tbody></table>`;
+}
+/* fotos em ordem de seção, numeradas; devolve também quais números pertencem a cada seção */
+function pdfFotos(rotulosSecoes){
+  const itens=fotos.map((f,i)=>{
+    const lb=String(f.label||'').toUpperCase();
+    const s=rotulosSecoes.findIndex(L=>lb===L||lb.startsWith(L+' —'));
+    return {f,i,s:s<0?999:s};
+  });
+  itens.sort((a,b)=>a.s-b.s||a.i-b.i);
+  const porSec={};
+  const html=itens.map((x,k)=>{
+    const n='F.'+String(k+1).padStart(2,'0');
+    if(x.s<999)(porSec[x.s]=porSec[x.s]||[]).push(n);
+    return `<div class="fi"><img src="${x.f.dataUrl}" class="fp"><div class="fl"><b>${n}</b><span>${pdfEsc(x.f.label||'SEM LEGENDA')}</span></div></div>`;
+  }).join('');
+  return {html,porSec};
+}
+function pdfEscala(rotulo,opcoes,atual){
+  if(!atual)return '';
+  return `<div class="escala"><span class="esc-rot">${rotulo}</span>${opcoes.map(o=>`<span class="esc-i${o===atual?' on':''}">${o}</span>`).join('')}</div>`;
+}
+function pdfParecer(valor){
+  const st={'VIÁVEL':'st-viavel','VIÁVEL COM RESSALVAS':'st-ressalvas','INVIÁVEL':'st-inviavel'}[valor];
+  if(!st)return '';
+  return `<div class="parecer-faixa ${st}"><div class="pf-rot">Parecer<br>técnico</div><div class="pf-val">${valor}</div></div>`;
+}
+function pdfLista(titulo,itens,vazio,misto){
+  if(!itens.length)return vazio?`<div class="sint-bloco"><div class="sb-t">${titulo}</div><div class="nada">${vazio}</div></div>`:'';
+  return `<div class="sint-bloco"><table class="lista${misto?' misto':''}"><thead><tr><th colspan="2"><div class="sb-t">${titulo} <span class="qt">(${itens.length})</span></div></th></tr></thead><tbody>${itens.map(x=>`<tr><td class="ls">${pdfEsc(x.sec)}</td><td class="li">${x.html}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function pdfTexto(titulo,html){
+  if(!html)return '';
+  return `<div class="sint-bloco"><div class="sb-t">${titulo}</div><div class="obs">${html}</div></div>`;
+}
+const PDF_LEGENDA=`<div class="legenda"><span class="m-ruim">Desfavorável</span><span class="m-pend">A confirmar</span><span>Demais respostas sem marcação</span></div>`;
+function pdfControles(){
+  return `<button class="close-btn" onclick="document.getElementById('pdf-overlay').style.display='none';var n=document.querySelector('.btn-nuvem-float');if(n)n.style.display='';">← Voltar</button><div class="pdf-actions"><button class="print-btn" id="btn-salvar-pdf" onclick="salvarPDF()">Salvar PDF</button></div><div class="print-hint">Antes de salvar: nas configurações de impressão, desmarque "Cabeçalhos e rodapés" e escolha destino "Salvar como PDF".</div><div class="aviso-pdf-cel">Para o PDF final, prefira gerar no computador — no celular a impressão pode sair desconfigurada.</div>`;
+}
+function pdfAplicar(html,rodape,tipo){
+  let st=document.getElementById('pdf-report-style');
+  if(!st){st=document.createElement('style');st.id='pdf-report-style';document.head.appendChild(st);}
+  st.textContent=PCSS_PDF+pdfCssPagina(rodape);
+  document.getElementById('pdf-overlay-content').innerHTML=html;
+  const ov=document.getElementById('pdf-overlay');
+  ov.dataset.tipo=tipo;
+  ov.style.display='block';
+  const nv=document.querySelector('.btn-nuvem-float');
+  if(nv)nv.style.display='none';
+  window.scrollTo(0,0);
+}
 
+/* ═══ PDF — Relatório de Visita Técnica ═══ */
 function gerarPDF(){
   collectText();
   const faltando=validarCamposObrigatorios();
@@ -2149,119 +2264,145 @@ function gerarPDF(){
     alert('Antes de gerar o PDF, preencha pelo menos um campo nestas seções:\n\n• '+faltando.join('\n• '));
     return;
   }
-  const R=D,n=getPavCount()||1,names=getPavNames();
-  let pdStr='';for(let i=1;i<=n;i++){const v=R[`pd-pav${i}`];if(v)pdStr+=`${names[i-1]}: ${v}m  `;}
-  const dataf=R['data-visita']?new Date(R['data-visita']+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'}):'';
-  const dataCurta=R['data-visita']?new Date(R['data-visita']+'T12:00:00').toLocaleDateString('pt-BR'):'';
-  function fmt(v){if(!v||(Array.isArray(v)&&!v.length))return'';return Array.isArray(v)?v.join(' / '):v;}
-  const MARCAS={'SIM':'m-sim','NÃO':'m-nao','A VERIFICAR':'m-av','POUCA INTERVENÇÃO':'m-sim','MÉDIA INTERVENÇÃO':'m-av','ALTA INTERVENÇÃO':'m-nao'};
-  function row(l,v){
-    if(v===undefined||v===null||v===''||v==='—'||(Array.isArray(v)&&!v.length))return'';
-    const vs=Array.isArray(v)?v.join(' / '):String(v);
-    const m=MARCAS[vs.trim().toUpperCase()];
-    return `<tr><td class="lbl">${l}</td><td class="val">${m?`<span class="${m}">${vs}</span>`:vs}</td></tr>`;
-  }
-  function bloco(t,rows){const r=(rows||[]).filter(Boolean).join('');if(!r)return'';return `<div class="bloco">${t?`<div class="bloco-t">${t}</div>`:''}<table><tbody>${r}</tbody></table></div>`;}
-  function obsB(t,texto){if(!texto)return'';return `<div class="bloco"><div class="bloco-t">${t}</div><div class="obs">${texto}</div></div>`;}
-  function secV(num,titulo,inner,quebra){if(!inner||!inner.trim())return'';return `<div class="sec${quebra?' quebra':''}"><div class="sec-h"><div class="sec-eyebrow">Seção ${num}</div><div class="sec-tit">${titulo}</div></div>${inner}</div>`;}
+  try{
+    const R=D,n=getPavCount()||1,names=getPavNames();
+    const dataCurta=R['data-visita']?new Date(R['data-visita']+'T12:00:00').toLocaleDateString('pt-BR'):'';
+    const fmt=v=>(!v||(Array.isArray(v)&&!v.length))?'':(Array.isArray(v)?v.join(' / '):v);
+    const junta=(...p)=>p.filter(Boolean).join(' — ');
+    const desfav=[],pend=[],naoAval=[];
+    const ft=pdfFotos(LBLS);
+    let secAtual='';
 
-  let acab='';
-  for(let p=1;p<=n;p++){const nm=names[p-1];const tipos=['piso','parede','forro'];const tnm=['Piso','Parede','Forro'];
-    const rows=tipos.map((t,ti)=>{const tipo=R[`ac-p${p}-${t}-tipo`];const cond=R[`ac-p${p}-${t}-cond`];const aprov=R[`ac-p${p}-${t}-aprov`];if(!tipo&&!cond)return'';return row(tnm[ti],[tipo,cond?'Condição: '+cond:'',aprov?'Aproveitamento: '+aprov:''].filter(Boolean).join(' · '));}).filter(Boolean);
-    const obs=R[`obs-ac-p${p}`];
-    if(rows.length||obs||R[`area-pav${p}`]||R[`pd-pav${p}`]){
-      acab+=`<div class="bloco"><div class="bloco-t">${nm}</div><table><tbody>${row('Área',R[`area-pav${p}`]?R[`area-pav${p}`]+' m²':'')}${row('Pé-direito',R[`pd-pav${p}`]?R[`pd-pav${p}`]+' m':'')}${rows.join('')}</tbody></table>${obs?`<div class="obs">${obs}</div>`:''}</div>`;
+    /* pol: 'N' = o NÃO é desfavorável (padrão) · 'S' = o SIM é desfavorável · '' = neutro */
+    function row(l,v,pol){
+      if(v===undefined||v===null||v===''||v==='—'||(Array.isArray(v)&&!v.length))return '';
+      const vs=Array.isArray(v)?v.join(' / '):String(v);
+      const mk=pdfMarca(vs,pol===undefined?'N':pol);
+      if(mk==='ruim')desfav.push({sec:secAtual,html:`${pdfEsc(l)}<span class="li-v">${pdfValor(vs,'ruim')}</span>`});
+      if(mk==='pend')pend.push({sec:secAtual,html:`${pdfEsc(l)}<span class="li-v">${pdfValor(vs,'pend')}</span>`});
+      return `<tr><td class="lbl">${l}</td><td class="val">${pdfValor(vs,mk)}</td></tr>`;
     }
-  }
-  let fotosH='';fotos.forEach((f,i)=>{fotosH+=`<div class="fi"><img src="${f.dataUrl}" class="fp"><div class="fl"><b>F.${String(i+1).padStart(2,'0')}</b><span>${f.label||'SEM LEGENDA'}</span></div></div>`;});
+    function obsR(t,id){
+      const x=pdfPar(id,R);
+      if(!x)return '';
+      return `<tr class="r-obs"><td colspan="2">${t?`<div class="obs-t">${t}</div>`:''}<div class="obs">${x}</div></td></tr>`;
+    }
+    const subH=t=>`<tr class="r-sub"><td colspan="2"><div class="sub-h">${pdfEsc(t)}</div></td></tr>`;
+    function secV(num,titulo,fn){
+      secAtual='Seção '+num+' · '+titulo;
+      const corpo=fn().filter(Boolean).join('');
+      if(!corpo){naoAval.push(titulo);return '';}
+      const fs=ft.porSec[parseInt(num,10)-1];
+      return pdfSecTabela(num,titulo,corpo,fs?'Fotos '+fs.join(', '):'');
+    }
 
-  const pontosLinhas=t=>(t||'').split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>`<div class="ponto-i">${s}</div>`).join('');
-  const posi=pontosLinhas(R['positivos']),nega=pontosLinhas(R['negativos']);
-  const rodape=[(R['nome']||'').toUpperCase(),dataCurta?('VISITA DE '+dataCurta):''].filter(Boolean).join(' · ')||"D'OR 360";
+    let pdStr=[];for(let i=1;i<=n;i++){const v=R[`pd-pav${i}`];if(v)pdStr.push(`${names[i-1]}: ${pdfDecimal(v)} m`);}
+    const pavimentos=()=>{
+      let h='';
+      for(let p=1;p<=n;p++){
+        const linhas=['piso','parede','forro'].map((t,ti)=>{
+          const tipo=R[`ac-p${p}-${t}-tipo`],cond=R[`ac-p${p}-${t}-cond`],aprov=R[`ac-p${p}-${t}-aprov`];
+          if(!tipo&&!cond)return '';
+          return row(['Piso','Parede','Forro'][ti],[tipo,cond?'condição '+cond:'',aprov?'aproveitamento '+aprov:''].filter(Boolean).join(' · '),'');
+        }).join('');
+        const a=R[`area-pav${p}`],pd=R[`pd-pav${p}`],obs=obsR('',`obs-ac-p${p}`);
+        if(linhas||obs||a||pd)h+=subH(names[p-1])+row('Área',a?pdfMilhar(a)+' m²':'','')+row('Pé-direito',pd?pdfDecimal(pd)+' m':'','')+linhas+obs;
+      }
+      return h;
+    };
 
-  let miolo='';
-  miolo+=secV('01','Dados Gerais',
-    bloco('',[row('Nome do projeto',R['nome']),row('Endereço',R['endereco']),row('Tipo de EAS',fmt(R['tipo-eas'])),row('Data da visita',dataf),row('Responsável',R['responsavel'])]));
-  miolo+=secV('02','Localização',
-    bloco('',[row('Via',[R['tipo-via'],R['via']].filter(Boolean).join(' — ')),row('Contexto',R['contexto']),row('Referência hospitalar',[R['ref-hosp'],R['dist-hosp']].filter(Boolean).join(' · '))]));
-  miolo+=secV('03','Características Físicas',
-    bloco('',[row('Estado geral',R['estado']),row('Área total',R['area']?R['area']+' m²':''),row('Pavimentos',names.join(' / ')),row('Pé-direito',pdStr.trim()),row('Convenção de condomínio',R['convencao'])])
-    +obsB('Recuos',R['recuos'])+obsB('Área permeável',R['area-permeavel'])+obsB('Cobertura',R['cobertura'])+obsB('Piso externo / fachada',R['piso-externo'])
-    +acab
-    +obsB('Observações',R['obs-fisico']));
-  miolo+=secV('04','Acessos e Circulação',
-    bloco('',[row('Acessos existentes',fmt(R['acessos'])),row('Acessibilidade',fmt(R['acessibilidade'])),row('Rampa de veículos',R['rampa-veiculos-tem']),row('Detalhes da rampa',R['rampa-veiculos']),row('Escadas',R['escadas']),row('Escada pressurizada',R['esc-pressurizada']),row('Largura / degrau / corrimão',R['escada-dims']),row('Elevadores',R['elevador']),row('Aproveitamento dos elevadores',R['elevador-aprov']),row('Detalhes dos elevadores',R['elevador-info'])])
-    +obsB('Rampa — conformidade normativa',R['rampa-norma'])+obsB('Observações',R['obs-acessos']));
-  miolo+=secV('05','Áreas de Apoio',
-    bloco('',[row('Abrigo de resíduos',[R['ap-residuos'],R['ap-residuos-info']].filter(Boolean).join(' — ')),row('DML',[R['ap-dml'],R['ap-dml-local']].filter(Boolean).join(' — ')),row('Copa',[R['ap-copa'],R['ap-copa-local']].filter(Boolean).join(' — ')),row('Vestiários',[R['ap-vestiario'],R['ap-vestiario-local']].filter(Boolean).join(' — ')),row('Área técnica',[R['ap-tecnica'],R['ap-tecnica-info']].filter(Boolean).join(' — '))])
-    +obsB('Observações',R['obs-apoio']));
-  miolo+=secV('06','Vagas de Estacionamento',
-    bloco('',[row('Tipo',R['tipo-vaga']),row('Demarcadas',R['vagas-info']),row('Embarque / desembarque',R['embarque']),row('Parada de ambulância',R['vaga-amb'])])
-    +obsB('Percurso da ambulância',R['percurso-amb'])+obsB('Ambulância — sem local definido',R['amb-nao-info'])+obsB('Observações',R['obs-vagas']));
-  miolo+=secV('07','Estrutura',
-    bloco('',[row('Pilares',R['pilares']),row('Vigas',R['vigas']),row('Vedações internas',R['vedacao-int']),row('Vedações externas',R['vedacao-ext']),row('Estrutura do piso',R['estrutura-piso']),row('Conservação de vigas e pilares',R['est-vigas-pilares']),row('Piso elevado',[R['piso-elevado'],R['piso-elevado-info']].filter(Boolean).join(' — '))])
-    +obsB('Observações',R['obs-estrutura']));
-  miolo+=secV('08','Elétrica',
-    bloco('',[row('Entrada de energia',R['el-entrada']),row('Medidores',R['el-medidores']),row('Bitola',R['el-bitola']),row('Proteção geral',R['el-protecao']),row('Tensão',R['el-tensao']),row('Gerador',[R['el-gerador'],R['el-gerador-pot']].filter(Boolean).join(' · ')),row('Aproveitamento do gerador',R['el-gerador-aprov']),row('Tanque de diesel',R['el-tanque-diesel']),row('SPDA',R['el-spda']),row('Aproveitamento do SPDA',R['el-aprov'])])
-    +obsB('Observações',R['obs-eletrica']));
-  miolo+=secV('09','Hidráulica',
-    bloco('',[row('Reservatório',[R['hi-reserv'],R['hi-reserv-info']].filter(Boolean).join(' · ')),row('Aproveitamento do reservatório',R['hi-reserv-aprov']),row('Hidrômetro',[R['hi-hidrometro'],R['hi-hidrometro-num']?'nº '+R['hi-hidrometro-num']:''].filter(Boolean).join(' ')),row('Aproveitamento do hidrômetro',R['hi-hidrometro-aprov']),row('Captação pluvial',R['hi-pluvial']),row('Aproveitamento da captação',R['hi-pluvial-aprov']),row('Caixa de esgoto e gordura',R['hi-esgoto']),row('Aproveitamento esgoto / gordura',R['hi-esgoto-aprov'])])
-    +obsB('Observações',R['obs-hidro']));
-  miolo+=secV('10','Gases Medicinais',
-    bloco('',[row('Rede de gases',R['gas-rede']),row('Tipos',R['gas-tipos']),row('Aproveitamento da rede',R['gas-aprov']),row('Central de gases',[R['gas-central'],R['gas-central-local']].filter(Boolean).join(' · ')),row('Aproveitamento da central',R['gas-central-aprov'])])
-    +obsB('Observações',R['obs-gases']));
-  miolo+=secV('11','HVAC e Exaustão',
-    bloco('',[row('Sistema existente',R['hv-existe']),row('Tipo',fmt(R['hv-tipo'])),row('Aproveitamento do sistema',R['hv-aprov']),row('Exaustão fachada / cobertura',R['hv-exaust']),row('Aproveitamento da exaustão',R['hv-exaust-aprov-v']),row('Renovação de ar',R['hv-renovacao']),row('Aproveitamento da renovação',R['hv-renovacao-aprov-v']),row('Sistema de exaustão',R['hv-sist-exaust']),row('Aproveitamento do sist. de exaustão',R['hv-sist-exaust-aprov-v'])])
-    +obsB('Observações',R['obs-hvac']));
-  miolo+=secV('12','Combate a Incêndio',
-    bloco('',[row('Situação no Corpo de Bombeiros',R['ci-regular']),row('Instalações de combate',R['ci-existe']),row('Tipos de instalação',fmt(R['ci-tipo'])),row('Aproveitamento das instalações',R['ci-tipo-aprov']),row('Sinalização de emergência',R['ci-sinalizacao']),row('Rota de fuga',R['ci-rota-fuga']),row('Portas no sentido da rota',R['ci-portas']),row('Vão das portas',R['ci-portas-dim']),row('Corrimão',R['ci-corrimao-tem']),row('Material do corrimão',fmt(R['ci-corrimao'])),row('Aproveitamento do corrimão',R['ci-corrimao-aprov']),row('Guarda-corpo',R['ci-guardacorpo-tem']),row('Material do guarda-corpo',fmt(R['ci-guardacorpo'])),row('Aproveitamento do guarda-corpo',R['ci-guardacorpo-aprov']),row('Largura da escada ≥ 1,10 m',R['ci-larg-esc'])])
-    +obsB('Observações',R['obs-incendio']));
-  miolo+=secV('13','Aspectos Legais',
-    bloco('',[row('Tombamento / patrimônio histórico',R['tombamento']),row('Zoneamento verificado',R['zon-verif']),row('Uso de saúde permitido',R['zon-perm']),row('Alvará de funcionamento',R['lic-alvara']),row('Habite-se',R['lic-hab'])])
-    +obsB('Pendências normativas',R['obs-norm'])+obsB('Restrições de condomínio',R['obs-cond']));
-  let analise='';
-  if(R['intervencao'])analise+=`<div class="inter"><div class="inter-rotulo">Intervenção<br>estimada</div><div class="inter-grau">${String(R['intervencao']).replace(' INTERVENÇÃO','')}</div></div>`;
-  if(posi||nega)analise+=`<div class="pontos">${posi?`<div><div class="ponto-t pos">Pontos positivos</div>${posi}</div>`:''}${nega?`<div><div class="ponto-t neg">Pontos de atenção</div>${nega}</div>`:''}</div>`;
-  analise+=obsB('Justificativa',R['just-cx'])+obsB('Programa pretendido',R['capacidade']);
-  miolo+=secV('14','Análise Técnica',analise,true);
-  if(fotosH)miolo+=secV('15','Registro Fotográfico',`<div class="fg">${fotosH}</div>`,true);
+    let miolo='';
+    miolo+=secV('02','Localização',()=>[
+      row('Via',junta(R['tipo-via'],R['via']),''),row('Contexto',R['contexto'],''),
+      row('Referência hospitalar',[R['ref-hosp'],R['dist-hosp']?'distância '+R['dist-hosp']:''].filter(Boolean).join(' · '),'')]);
+    miolo+=secV('03','Características Físicas',()=>[
+      row('Estado geral',R['estado'],''),row('Área total',R['area']?pdfMilhar(R['area'])+' m²':'',''),row('Pavimentos',names.join(' / '),''),
+      row('Pé-direito',pdStr.join('  ·  '),''),row('Convenção de condomínio',R['convencao'],''),
+      obsR('Recuos','recuos'),obsR('Área permeável','area-permeavel'),obsR('Cobertura','cobertura'),obsR('Piso externo / fachada','piso-externo'),
+      pavimentos(),obsR('Observações','obs-fisico')]);
+    miolo+=secV('04','Acessos e Circulação',()=>[
+      row('Acessos existentes',fmt(R['acessos']),''),row('Acessibilidade',fmt(R['acessibilidade']),''),
+      row('Rampa de veículos',R['rampa-veiculos-tem'],''),row('Detalhes da rampa',R['rampa-veiculos'],''),
+      row('Escadas',R['escadas'],''),row('Escada pressurizada',R['esc-pressurizada'],''),row('Largura / degrau / corrimão',R['escada-dims'],''),
+      row('Elevadores',R['elevador']),row('Aproveitamento dos elevadores',R['elevador-aprov']),row('Detalhes dos elevadores',R['elevador-info'],''),
+      obsR('Rampa — conformidade normativa','rampa-norma'),obsR('Observações','obs-acessos')]);
+    miolo+=secV('05','Áreas de Apoio',()=>[
+      row('Abrigo de resíduos',junta(R['ap-residuos'],R['ap-residuos-info'])),row('DML',junta(R['ap-dml'],R['ap-dml-local'])),
+      row('Copa',junta(R['ap-copa'],R['ap-copa-local'])),row('Vestiários',junta(R['ap-vestiario'],R['ap-vestiario-local'])),
+      row('Área técnica',junta(R['ap-tecnica'],R['ap-tecnica-info'])),obsR('Observações','obs-apoio')]);
+    miolo+=secV('06','Vagas de Estacionamento',()=>[
+      row('Tipo',R['tipo-vaga'],''),row('Demarcadas',R['vagas-info'],''),row('Embarque / desembarque',R['embarque']),row('Parada de ambulância',R['vaga-amb']),
+      obsR('Percurso da ambulância','percurso-amb'),obsR('Ambulância — sem local definido','amb-nao-info'),obsR('Observações','obs-vagas')]);
+    miolo+=secV('07','Estrutura',()=>[
+      row('Pilares',R['pilares'],''),row('Vigas',R['vigas'],''),row('Vedações internas',R['vedacao-int'],''),row('Vedações externas',R['vedacao-ext'],''),
+      row('Estrutura do piso',R['estrutura-piso'],''),row('Conservação de vigas e pilares',R['est-vigas-pilares']),
+      row('Piso elevado',junta(R['piso-elevado'],R['piso-elevado-info']),''),obsR('Observações','obs-estrutura')]);
+    miolo+=secV('08','Elétrica',()=>[
+      row('Entrada de energia',R['el-entrada'],''),row('Medidores',R['el-medidores'],''),row('Bitola',R['el-bitola'],''),row('Proteção geral',R['el-protecao'],''),
+      row('Tensão',R['el-tensao'],''),row('Gerador',[R['el-gerador'],R['el-gerador-pot']].filter(Boolean).join(' · ')),row('Aproveitamento do gerador',R['el-gerador-aprov']),
+      row('Tanque de diesel',R['el-tanque-diesel'],''),row('SPDA',R['el-spda']),row('Aproveitamento do SPDA',R['el-aprov']),obsR('Observações','obs-eletrica')]);
+    miolo+=secV('09','Hidráulica',()=>[
+      row('Reservatório',[R['hi-reserv'],R['hi-reserv-info']].filter(Boolean).join(' · ')),row('Aproveitamento do reservatório',R['hi-reserv-aprov']),
+      row('Hidrômetro',[R['hi-hidrometro'],R['hi-hidrometro-num']?'nº '+R['hi-hidrometro-num']:''].filter(Boolean).join(' ')),row('Aproveitamento do hidrômetro',R['hi-hidrometro-aprov']),
+      row('Captação pluvial',R['hi-pluvial'],''),row('Aproveitamento da captação',R['hi-pluvial-aprov'],''),
+      row('Caixa de esgoto e gordura',R['hi-esgoto']),row('Aproveitamento esgoto / gordura',R['hi-esgoto-aprov']),obsR('Observações','obs-hidro')]);
+    miolo+=secV('10','Gases Medicinais',()=>[
+      row('Rede de gases',R['gas-rede']),row('Tipos',R['gas-tipos'],''),row('Aproveitamento da rede',R['gas-aprov']),
+      row('Central de gases',[R['gas-central'],R['gas-central-local']].filter(Boolean).join(' · ')),row('Aproveitamento da central',R['gas-central-aprov']),obsR('Observações','obs-gases')]);
+    miolo+=secV('11','HVAC e Exaustão',()=>[
+      row('Sistema existente',R['hv-existe']),row('Tipo',fmt(R['hv-tipo']),''),row('Aproveitamento do sistema',R['hv-aprov']),
+      row('Exaustão fachada / cobertura',R['hv-exaust']),row('Aproveitamento da exaustão',R['hv-exaust-aprov-v']),
+      row('Renovação de ar',R['hv-renovacao']),row('Aproveitamento da renovação',R['hv-renovacao-aprov-v']),
+      row('Sistema de exaustão',R['hv-sist-exaust']),row('Aproveitamento do sist. de exaustão',R['hv-sist-exaust-aprov-v']),obsR('Observações','obs-hvac')]);
+    miolo+=secV('12','Combate a Incêndio',()=>[
+      row('Situação no Corpo de Bombeiros',R['ci-regular']),row('Instalações de combate',R['ci-existe']),row('Tipos de instalação',fmt(R['ci-tipo']),''),
+      row('Aproveitamento das instalações',R['ci-tipo-aprov']),row('Sinalização de emergência',R['ci-sinalizacao']),row('Rota de fuga',R['ci-rota-fuga']),
+      row('Portas no sentido da rota',R['ci-portas']),row('Vão das portas',R['ci-portas-dim'],''),
+      row('Corrimão',R['ci-corrimao-tem']),row('Material do corrimão',fmt(R['ci-corrimao']),''),row('Aproveitamento do corrimão',R['ci-corrimao-aprov']),
+      row('Guarda-corpo',R['ci-guardacorpo-tem']),row('Material do guarda-corpo',fmt(R['ci-guardacorpo']),''),row('Aproveitamento do guarda-corpo',R['ci-guardacorpo-aprov']),
+      row('Largura da escada ≥ 1,10 m',R['ci-larg-esc']),obsR('Observações','obs-incendio')]);
+    miolo+=secV('13','Aspectos Legais',()=>[
+      row('Tombamento / patrimônio histórico',R['tombamento'],'S'),row('Zoneamento verificado',R['zon-verif']),row('Uso de saúde permitido',R['zon-perm']),
+      row('Alvará de funcionamento',R['lic-alvara']),row('Habite-se',R['lic-hab']),
+      obsR('Pendências normativas','obs-norm'),obsR('Restrições de condomínio','obs-cond')]);
 
-  const html2=`<div class="capa"><button class="close-btn" onclick="document.getElementById('pdf-overlay').style.display='none';var n=document.querySelector('.btn-nuvem-float');if(n)n.style.display='';">← Voltar</button><div class="pdf-actions"><button class="print-btn" id="btn-salvar-pdf" onclick="salvarPDF()">Salvar PDF</button></div><div class="print-hint">Antes de salvar: nas configurações de impressão, desmarque "Cabeçalhos e rodapés" e escolha destino "Salvar como PDF".</div><div class="aviso-pdf-cel">Para o PDF final, prefira gerar no computador — no celular a impressão pode sair desconfigurada.</div>
+    const fotosH=ft.html?`<div class="quebra"><div class="sec-h"><div class="sec-eyebrow">Seção 15</div><div class="sec-tit">Registro Fotográfico</div></div><div class="fg">${ft.html}</div></div>`:'';
+    if(!ft.html)naoAval.push('Registro Fotográfico');
+
+    const pontos=id=>pdfPar(id,R).split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>`<div class="ponto-i">${s}</div>`).join('');
+    const posi=pontos('positivos'),nega=pontos('negativos');
+    const inter=R['intervencao']?String(R['intervencao']).replace(' INTERVENÇÃO',''):'';
+    const parecer=R['parecer-visita']||'';
+    const sintese=`<div class="sintese"><div class="sint-tit">Síntese</div>
+      ${pdfParecer(parecer)}
+      ${pdfEscala('Intervenção estimada',['POUCA','MÉDIA','ALTA'],inter)||(parecer?'<div style="height:26px"></div>':'')}
+      ${(posi||nega)?`<div class="pontos">${posi?`<div><div class="ponto-t pos">Pontos positivos</div>${posi}</div>`:'<div></div>'}${nega?`<div><div class="ponto-t neg">Pontos de atenção</div>${nega}</div>`:''}</div>`:''}
+      ${pdfTexto('Justificativa',pdfPar('just-cx',R))}
+      ${pdfTexto('Programa pretendido',pdfPar('capacidade',R))}
+      ${pdfLista('Pendências a confirmar',pend)}
+      ${pdfLista('Pontos desfavoráveis no levantamento',desfav)}
+      ${naoAval.length?pdfTexto('Seções não avaliadas',pdfEsc(naoAval.join(' · '))):''}
+      ${PDF_LEGENDA}</div>`;
+
+    const capRow=(k,v)=>v?`<div class="cap-row"><span class="cap-k">${k}</span><span class="cap-v">${pdfEsc(v)}</span></div>`:'';
+    const rodape=[(R['nome']||'').toUpperCase(),dataCurta?('VISITA DE '+dataCurta):''].filter(Boolean).join(' · ')||"D'OR 360";
+    const html=`${pdfControles()}<div class="capa">
   <div class="lombada"></div>
   <div class="lombada-txt">D'OR 360 · RELATÓRIO DE VISITA TÉCNICA · PROJETOS ESPECIAIS · REDE D'OR</div>
   <img class="cap-emblema" src="logo-mini.png" alt="">
   <div class="cap-eyebrow">Relatório de Visita Técnica</div>
-  <div class="cap-titulo">${(R['nome']||'IMÓVEL').toUpperCase()}</div>
-  <div class="cap-sub">${R['endereco']||'Endereço não informado'}</div>
+  <div class="cap-titulo">${pdfEsc((R['nome']||'IMÓVEL').toUpperCase())}</div>
+  <div class="cap-sub">${pdfEsc(R['endereco']||'Endereço não informado')}</div>
   <div class="cap-ledger">
-    ${dataCurta?`<div class="cap-row"><span class="cap-k">Data da visita</span><span class="cap-v">${dataCurta}</span></div>`:''}
-    ${R['responsavel']?`<div class="cap-row"><span class="cap-k">Responsável</span><span class="cap-v">${R['responsavel']}</span></div>`:''}
-    ${fmt(R['tipo-eas'])?`<div class="cap-row"><span class="cap-k">Tipo de EAS</span><span class="cap-v">${fmt(R['tipo-eas'])}</span></div>`:''}
-    ${R['area']?`<div class="cap-row"><span class="cap-k">Área total</span><span class="cap-v">${R['area']} m²</span></div>`:''}
-    ${R['intervencao']?`<div class="cap-row"><span class="cap-k">Intervenção estimada</span><span class="cap-v">${String(R['intervencao']).replace(' INTERVENÇÃO','')}</span></div>`:''}
+    ${capRow('Data da visita',dataCurta)}${capRow('Responsável',R['responsavel'])}${capRow('Tipo de EAS',fmt(R['tipo-eas']))}
+    ${capRow('Área total',R['area']?pdfMilhar(R['area'])+' m²':'')}${capRow('Intervenção estimada',inter)}${capRow('Parecer técnico',parecer)}
   </div>
-  <div class="cap-meta">Documento interno · Projetos Especiais · Rede D'Or</div></div>
+  <div class="cap-meta">Documento interno · Projetos Especiais · Rede D'Or · Gerado em ${pdfHoje()}</div></div>
 <div class="lomb-fixa"></div>
-<table class="doc"><tfoot><tr><td><div class="pe-txt">${rodape}</div></td></tr></tfoot><tbody><tr><td>
-<div class="miolo">${miolo}</div>
-</td></tr></tbody></table>`;
-
-  try{
-    let styleTag=document.getElementById('pdf-report-style');
-    if(!styleTag){
-      styleTag=document.createElement('style');
-      styleTag.id='pdf-report-style';
-      document.head.appendChild(styleTag);
-    }
-    styleTag.textContent=PCSS_PDF;
-    document.getElementById('pdf-overlay-content').innerHTML=html2;
-    const ov=document.getElementById('pdf-overlay');
-    ov.dataset.tipo='visita';
-    ov.style.display='block';
-    var nuvemBtn=document.querySelector('.btn-nuvem-float');
-    if(nuvemBtn)nuvemBtn.style.display='none';
-    window.scrollTo(0,0);
+<div class="miolo">${sintese}${miolo}${fotosH}</div>`;
+    pdfAplicar(html,rodape,'visita');
   }catch(err){
+    console.error('Erro ao gerar o relatório:',err);
     alert('Erro ao gerar o relatório. Tente novamente.');
   }
 }
@@ -3462,124 +3603,336 @@ function contextoRM(R){
   return tip||'—';
 }
 
-/* ── PDF do Estudo de Viabilidade de RM — dossiê navy/champanhe ── */
-function linhasPdfRM(itens,R){
-  const MARCAS={'SIM':'m-sim','NÃO':'m-nao','A VERIFICAR':'m-av','EM ANDAMENTO':'m-av'};
-  let html='',subPend='';
-  const soltaSub=()=>{if(subPend){html+=subPend;subPend='';}};
+/* ═══ PDF — Estudo de Viabilidade de RM ═══
+   Para cada pergunta: [qual resposta é desfavorável, rótulo curto do relatório].
+   'S' = o SIM é desfavorável · 'N' = o NÃO é desfavorável · '' = neutro */
+const PDF_RM={
+  'rm-lic-permite':['N','Licenciamento permite exame de imagem'],
+  'rm-lic-restricao':['','Restrição do licenciamento'],
+  'rm-lic-altera':['S','Altera fluxos ou áreas aprovadas'],
+  'rm-lic-altera-desc':['','O que será alterado'],
+  'rm-lic-visa':['S','Nova aprovação na Vigilância Sanitária'],
+  'rm-lic-visa-escopo':['','Escopo da aprovação na Vigilância'],
+  'rm-lic-alvara':['S','Alvará de reforma'],
+  'rm-lic-bombeiros':['S','Nova aprovação no Corpo de Bombeiros'],
+  'rm-esp-levantamento':['S','Atualizar o levantamento arquitetônico'],
+  'rm-esp-plano':['','Plano Diretor em andamento'],
+  'rm-esp-pav':['','Pavimento da instalação'],
+  'rm-esp-pd-viga':['','Pé-direito · piso a fundo de viga'],
+  'rm-esp-pd-laje':['','Pé-direito · piso a fundo de laje'],
+  'rm-esp-pd-forro':['','Pé-direito · piso a forro'],
+  'rm-esp-vedacao':['','Vedação existente'],
+  'rm-esp-vedacao-outra':['','Vedação'],
+  'rm-esp-vedacao-mantida':['N','Vedação existente mantida'],
+  'rm-esp-reforco-madeira':['S','Reforço em madeira nas paredes'],
+  'rm-esp-contrapiso':['','Contrapiso existente'],
+  'rm-esp-melhor-local':['N','Local adequado ao equipamento'],
+  'rm-esp-outro-local':['','Local alternativo'],
+  'rm-ap-dml':['N','Área de apoio · DML'],
+  'rm-ap-vest':['N','Área de apoio · vestiários'],
+  'rm-ap-expurgo':['N','Área de apoio · expurgo'],
+  'rm-ap-espera':['N','Área de apoio · esperas'],
+  'rm-ap-rpa':['N','Área de apoio · RPA'],
+  'rm-ap-preparo':['N','Área de apoio · preparo'],
+  'rm-ap-demais':['N','Demais áreas de apoio'],
+  'rm-esp-vigas':['S','Vigas na posição da sala'],
+  'rm-esp-vigas-desc':['','Posição das vigas'],
+  'rm-esp-nova-laje':['S','Construção de nova laje'],
+  'rm-int-reforco':['S','Ferragem a menos de 1,25 m do magneto'],
+  'rm-laje-inf-tem':['','Pavimento inferior à sala'],
+  'rm-laje-inf-ocup':['','Ocupação do pavimento inferior'],
+  'rm-laje-inf-pd':['','Pé-direito do pavimento inferior'],
+  'rm-laje-inf-remoto':['S','Piso remoto'],
+  'rm-laje-inf-reforco':['S','Reforço estrutural'],
+  'rm-laje-inf-tipo':['','Tipo da laje inferior'],
+  'rm-laje-inf-tipo-outra':['','Tipo da laje'],
+  'rm-laje-inf-esp':['','Espessura da laje inferior'],
+  'rm-laje-sup-tem':['','Ocupação acima da sala'],
+  'rm-laje-sup-ocup':['','Ocupação do pavimento superior'],
+  'rm-laje-sup-tipo':['','Tipo da laje superior'],
+  'rm-laje-sup-tipo-outra':['','Tipo da laje'],
+  'rm-laje-sup-esp':['','Espessura da laje superior'],
+  'rm-int-elev-tem':['','Elevador ou plataforma próximo'],
+  'rm-int-elev-8m':['S','A menos de 8 m do isocentro'],
+  'rm-int-carro-tem':['','Passagem de carros (≈ 900 kg)'],
+  'rm-int-carro-55':['S','A menos de 5,5 m do isocentro'],
+  'rm-int-caminhao-tem':['','Passagem de caminhões (≈ 4.500 kg)'],
+  'rm-int-caminhao-65':['S','A menos de 6,5 m do isocentro'],
+  'rm-int-metro-tem':['','Trem ou metrô próximo'],
+  'rm-int-metro-dist':['','Distância até o isocentro'],
+  'rm-int-metro-40':['S','A menos de 40 m'],
+  'rm-int-evap-tem':['','Evaporador de HVAC próximo'],
+  'rm-int-evap-6m':['S','A menos de 6 m do isocentro'],
+  'rm-int-chiller-tem':['','Chiller de criogenia próximo'],
+  'rm-int-chiller-4m':['S','A menos de 4 m do isocentro'],
+  'rm-int-cond-tem':['','Condensadoras próximas'],
+  'rm-int-cond-8m':['S','A menos de 8 m do isocentro'],
+  'rm-int-sub-tem':['','Subestação ou linha de transmissão'],
+  'rm-int-sub-20m':['S','A menos de 20 m do isocentro'],
+  'rm-int-outra-rm-tem':['','Outra ressonância magnética próxima'],
+  'rm-int-outra-rm-6m':['S','A menos de 6 m do isocentro'],
+  'rm-int-imagem-tem':['','Outro equipamento de imagem próximo'],
+  'rm-int-imagem-6m':['S','A menos de 6 m do isocentro'],
+  'rm-el-demanda-contratada':['','Demanda contratada'],
+  'rm-el-maior-demanda':['','Maior demanda (12 meses)'],
+  'rm-el-trafo-oper':['','Transformadores operacionais'],
+  'rm-el-trafo-res':['','Transformadores reserva'],
+  'rm-el-trafo-pot':['','Potência dos transformadores'],
+  'rm-el-trafo-tensao':['','Tensão dos transformadores'],
+  'rm-el-trafo-disp':['','Demanda disponível nos transformadores'],
+  'rm-el-tensao-unidade':['','Tensão da unidade'],
+  'rm-el-tensao-outra':['','Tensão'],
+  'rm-el-trafo-elevador':['S','Transformador elevador de tensão'],
+  'rm-el-trafo-elevador-espaco':['N','Espaço para transformador elevador'],
+  'rm-el-ger-oper':['','Geradores operacionais'],
+  'rm-el-ger-res':['','Geradores reserva'],
+  'rm-el-ger-pot':['','Potência dos geradores'],
+  'rm-el-ger-tensao':['','Tensão dos geradores'],
+  'rm-el-ger-disp':['','Demanda disponível nos geradores'],
+  'rm-el-outra-rm-ger':['S','Outra RM no mesmo gerador'],
+  'rm-el-outra-rm-desc':['','RM e painel de alimentação'],
+  'rm-el-rm-exist-nobreak':['','RM existente com nobreak exclusivo'],
+  'rm-el-nobreak-sala-espaco':['N','Espaço na sala do nobreak existente'],
+  'rm-el-nova-nobreak':['','Nova RM com nobreak exclusivo'],
+  'rm-el-paineis-transf':['','Painéis de transferência'],
+  'rm-el-paineis-bt':['','Painéis de baixa tensão no gerador'],
+  'rm-el-paineis-disp':['','Demanda disponível nos painéis'],
+  'rm-el-painel-condicoes':['N','Condições do painel adequadas'],
+  'rm-el-painel-cond-desc':['','Condições encontradas no painel'],
+  'rm-el-painel-norma':['','Norma do painel'],
+  'rm-el-esp-disj-rm':['N','Espaço para disjuntor · RM'],
+  'rm-el-esp-disj-chiller':['N','Espaço para disjuntor · chiller'],
+  'rm-el-esp-disj-clima':['N','Espaço para disjuntor · climatização'],
+  'rm-el-disj-rm':['N','Disjuntor disponível · RM'],
+  'rm-el-disj-chiller':['N','Disjuntor disponível · chiller'],
+  'rm-el-disj-clima':['N','Disjuntor disponível · climatização'],
+  'rm-el-eletrocalhas-circ':['','Eletrocalhas nas circulações'],
+  'rm-el-eletrocalhas-sala':['S','Eletrocalhas na sala proposta'],
+  'rm-el-redes-principais':['S','Redes elétricas principais na sala'],
+  'rm-el-eletrocalha-espaco':['N','Espaço na eletrocalha para os cabos'],
+  'rm-el-alim-qtd':['','Cabos alimentadores'],
+  'rm-el-alim-bitola':['','Bitola dos alimentadores'],
+  'rm-el-medicao-demanda':['S','Medição de demanda a contratar'],
+  'rm-el-medicao-aterramento':['S','Medição de aterramento a contratar'],
+  'rm-el-qualidade-energia':['S','Medição de qualidade de energia a contratar'],
+  'rm-cl-cag':['','Central de Água Gelada (CAG)'],
+  'rm-cl-cag-qtd':['','Equipamentos da CAG'],
+  'rm-cl-cag-taxa':['','Taxa de operação da CAG'],
+  'rm-cl-cag-redund':['N','Redundância na CAG'],
+  'rm-cl-oper':['','Equipamentos operacionais'],
+  'rm-cl-res':['','Equipamentos reserva'],
+  'rm-cl-cag-carga':['N','Carga da CAG para a nova RM'],
+  'rm-cl-carga-disp':['','Carga disponível'],
+  'rm-cl-prumada-temp':['','Temperatura da água gelada na prumada'],
+  'rm-cl-condensacao':['S','Histórico de condensação'],
+  'rm-cl-condensacao-desc':['','Histórico de condensação'],
+  'rm-cl-rede-frig':['N','Rede frigorígena em boas condições'],
+  'rm-cl-rede-frig-desc':['','Condição da rede frigorígena'],
+  'rm-cl-rm-exist':['','RM existentes na unidade'],
+  'rm-cl-rm-qtd':['','Quantidade de RM existentes'],
+  'rm-cl-chiller-criogenia':['','Chiller de criogenia existente'],
+  'rm-cl-chiller-fab':['','Fabricante do chiller'],
+  'rm-cl-rm-integrado':['','Climatização integrada na RM existente'],
+  'rm-cl-cag-papel':['','Papel da CAG para a RM existente'],
+  'rm-cl-prog-energia':['','Programa de eficiência energética'],
+  'rm-cl-rede-sobre-sala':['S','Água gelada ou dutos sobre a sala'],
+  'rm-cl-rede-principal':['S','Rede de água gelada principal'],
+  'rm-cl-rede-desvio':['N','Desvio da água gelada possível'],
+  'rm-cl-chiller-espaco':['N','Espaço para chiller dedicado'],
+  'rm-cl-integrado-espaco':['N','Espaço para sistema integrado'],
+  'rm-cl-hvac-upgrade':['N','HVAC atende o novo equipamento'],
+  'rm-cl-casa-maq':['N','Espaço para nova casa de máquinas'],
+  'rm-cl-entreforro':['N','Espaço no entreforro'],
+  'rm-tq-viavel':['N','Local viável para o tubo quench'],
+  'rm-tq-distancia':['','Distância até a saída externa'],
+  'rm-tq-trajeto':['','Trajeto previsto'],
+  'rm-tq-reuso':['','Reuso do trajeto existente'],
+  'rm-tq-espaco':['N','Espaço disponível no trajeto'],
+  'rm-tq-alternativa':['','Alternativa sem tubo quench'],
+  'rm-gas-redes':['S','Redes de gases na área da sala'],
+  'rm-gas-principal':['S','Rede de gases principal'],
+  'rm-gas-desvio-nec':['S','Desvio das redes de gases'],
+  'rm-gas-desvio-pos':['N','Desvio das redes de gases possível'],
+  'rm-gas-quais':['','Gases medicinais na área'],
+  'rm-ci-vesda':['','VESDA com derivação para a sala'],
+  'rm-ci-spk-projeto':['','SPK exigido pelo projeto de bombeiros'],
+  'rm-ci-nivel':['','Nível de exigência de segurança'],
+  'rm-ci-spk-nivel':['','SPK exigido pelo nível de segurança'],
+  'rm-ci-derivacao':['N','Derivação para pré-ação possível'],
+  'rm-ci-preacao':['','Pré-ação existente'],
+  'rm-ci-redes':['S','Redes de combate na área da sala'],
+  'rm-ci-principal':['S','Rede de combate principal'],
+  'rm-ci-desvio-nec':['S','Desvio das redes de combate'],
+  'rm-ci-desvio-pos':['N','Desvio das redes de combate possível'],
+  'rm-hi-redes':['S','Redes hidráulicas na área da sala'],
+  'rm-hi-desvio':['S','Desvio das redes hidráulicas'],
+  'rm-ent-facil':['N','Acesso favorável à entrada'],
+  'rm-ent-rm-exist':['','RM existente na unidade'],
+  'rm-ent-caminho':['','Caminho usado pela RM existente'],
+  'rm-ent-avaliado':['N','Melhor caminho avaliado'],
+  'rm-ent-escoramento':['S','Escoramento no pavimento inferior'],
+  'rm-ent-escoramento-pos':['N','Escoramento executável'],
+  'rm-ent-pd':['','Pé-direito do trajeto'],
+  'rm-ent-forro':['S','Remover forro no trajeto'],
+  'rm-ent-larg':['','Largura do trajeto'],
+  'rm-ent-paredes':['S','Demolir paredes'],
+  'rm-ent-desmontar':['S','Desmontar portas, catracas ou marcenarias'],
+  'rm-ent-desmontar-desc':['','O que será desmontado'],
+  'rm-ent-icamento':['S','Içamento do equipamento'],
+  'rm-ent-rua':['S','Fechamento de rua'],
+  'rm-ent-fds':['S','Execução em fins de semana'],
+  'rm-ent-noturno':['S','Execução em horário noturno'],
+  'rm-ent-fachada':['S','Abertura de fachada'],
+  'rm-ent-ancoragem':['S','Pontos de ancoragem'],
+  'rm-ent-desmont-equip':['S','Desmontar equipamentos para a passagem'],
+  'rm-ent-desmont-equip-desc':['','Equipamentos a desmontar'],
+  'rm-ent-salas':['','Salas com intervenção na passagem'],
+  'rm-laje-inf-reman':['S','Remanejamento no pavimento inferior'],
+  'rm-laje-inf-reman-desc':['','O que será remanejado'],
+  'rm-laje-sup-reman':['S','Remanejamento no pavimento superior'],
+  'rm-laje-sup-reman-desc':['','O que será remanejado'],
+  'rm-aprov':['','Elementos reaproveitáveis'],
+  'rm-aprov-desc':['','Elementos e destino'],
+  'rm-fase':['S','Faseamento da obra'],
+  'rm-fase-desc':['','Faseamento previsto'],
+  'rm-custo-estimativa':['N','Relatório Técnico de Estimativa'],
+  'rm-custo-extras':['N','Intervenções do estudo na estimativa']
+};
+/* os dados de identificação já estão na capa */
+const PDF_RM_PULA=new Set(['rm-nome','rm-endereco','rm-data','rm-tipologia','rm-ctx-hospital','rm-ctx-situacao','rm-ctx-uso-atual','rm-ctx-imovel-nome','rm-ctx-nova-nome','rm-equip-status','rm-equip-desc']);
+const PDF_UNIDADE={'KVA':'kVA','V':'V','%':'%','TR':'TR','°C':'°C','CM':'cm'};
+function pdfAlertaRM(msg,just){
+  return `<tr class="r-alerta"><td colspan="2"><div class="alerta"><div class="alerta-t">Impedimento potencial</div><div class="alerta-x">${pdfEsc(msg)}</div>${just?`<div class="alerta-j">${just}</div>`:''}</div></td></tr>`;
+}
+/* Corpo da seção = destaques: dados, medidas, textos, o desfavorável e o que falta confirmar.
+   Os SIM/NÃO sem ressalva ficam no anexo (checklist completo). */
+function pdfLinhasRM(itens,R,ctx,nivel){
+  const ent=[];
   itens.forEach(item=>{
-    // subtítulo só entra no PDF se algum item depois dele tiver resposta
-    if(item.t==='sub'){subPend=`</tbody></table><div class="bloco-t" style="margin-top:14px">${item.lbl}</div><table><tbody>`;return;}
-    if(item.t==='aviso')return;
-    if(item.t==='cond'){const inner=linhasPdfRM(item.itens,R);if(inner){soltaSub();html+=inner;}return;}
+    if(item.t==='sub'||item.t==='aviso'||PDF_RM_PULA.has(item.id))return;
+    if(item.t==='cond'){
+      const filho=pdfLinhasRM(item.itens,R,ctx,nivel+1);
+      if(!filho)return;
+      const pai=ent[ent.length-1];
+      if(pai){
+        if(pai.chip&&!pai.mostrar){pai.mostrar=true;ctx.ocultos--;}
+        pai.html=pai.html.replace(/^<tr(?: class="([^"]*)")?/,(m,c)=>`<tr class="${c?c+' ':''}r-pai"`);
+      }
+      ent.push({html:filho,mostrar:true});
+      return;
+    }
     if(item.t==='alerta'){
       const el=document.getElementById(item.id);
-      if(el&&el.style.display==='block'){
-        const just=R[item.id+'-just']||'';
-        soltaSub();
-        html+=`</tbody></table><div class="alerta"><div class="alerta-t">⚠︎ Impedimento potencial</div><div class="alerta-x">${item.msg}</div>${just?`<div class="alerta-j">Justificativa: ${just}</div>`:''}</div><table><tbody>`;
-      }
+      if(el&&el.style.display==='block')ent.push({html:pdfAlertaRM(item.msg,pdfPar(item.id+'-just',R)),mostrar:true});
+      return;
+    }
+    const cfg=PDF_RM[item.id]||[];
+    const rot=pdfEsc(cfg[1]||String(item.lbl).replace(/\?$/,'').replace(/\s*\((m|mm²|TR)\)\s*$/,''));
+    const trAttr=nivel?' class="r-filho"':'';
+    if(item.t==='area'){
+      const x=pdfPar(item.id,R);
+      if(x)ent.push({html:`<tr class="r-obs"><td colspan="2"><div class="obs-t">${rot}</div><div class="obs">${x}</div></td></tr>`,mostrar:true});
       return;
     }
     const v=R[item.id];
-    const vazio=v===undefined||v===''||(Array.isArray(v)&&!v.length);
-    if(vazio)return;
+    if(v===undefined||v===null||v===''||(Array.isArray(v)&&!v.length))return;
     let vs=Array.isArray(v)?v.join(' / '):String(v);
-    if(item.t==='data'&&/^\d{4}-\d{2}-\d{2}$/.test(vs))vs=new Date(vs+'T12:00:00').toLocaleDateString('pt-BR');
-    const m=MARCAS[vs.trim().toUpperCase()];
-    const lbl=(item.num?item.num+' · ':'')+item.lbl;
-    soltaSub();
-    if(item.t==='area'){
-      html+=`</tbody></table><div class="bloco-t" style="margin-top:12px">${item.lbl}</div><div class="obs">${vs}</div><table><tbody>`;
-    }else{
-      html+=`<tr><td class="lbl">${lbl}</td><td class="val">${m?`<span class="${m}">${vs}</span>`:vs}</td></tr>`;
+    if(item.t==='chips'){
+      const mk=pdfMarca(vs,cfg[0]||'');
+      ctx.ax.push({l:rot,v:vs,mk});
+      if(mk==='ruim')ctx.desfav.push({sec:ctx.secRot,html:`${rot}<span class="li-v">${pdfValor(vs,'ruim')}</span>`});
+      if(mk==='pend')ctx.pend.push({sec:ctx.secRot,html:`${rot}<span class="li-v">${pdfValor(vs,'pend')}</span>`});
+      const simples=['SIM','NÃO','N/A'].includes(vs.trim().toUpperCase());
+      const mostrar=!simples||!!mk;
+      if(!mostrar)ctx.ocultos++;
+      ent.push({html:`<tr${trAttr}><td class="lbl">${rot}</td><td class="val">${pdfValor(vs,mk)}</td></tr>`,mostrar,chip:true});
+      return;
     }
+    if(item.t==='data'&&/^\d{4}-\d{2}-\d{2}$/.test(vs))vs=new Date(vs+'T12:00:00').toLocaleDateString('pt-BR');
+    let un='';
+    if(/\(m\)\s*$/.test(item.lbl))un='m';
+    else if(/\(TR\)\s*$/.test(item.lbl))un='TR';
+    else un=PDF_UNIDADE[String(item.ph||'').trim().toUpperCase()]||'';
+    if(item.t==='num'){vs=pdfDecimal(vs);if(un)vs+=' '+un;}
+    else if(un&&/^\d{1,3}(\.\d{3})*(,\d+)?$|^\d+(,\d+)?$/.test(vs.trim()))vs=vs.trim()+' '+un;
+    let h=`<tr${trAttr}><td class="lbl">${rot}</td><td class="val">${pdfEsc(vs)}</td></tr>`;
     if(item.alerta){
       const el=document.getElementById(item.alerta.id);
-      if(el&&el.style.display==='block'){
-        const just=R[item.alerta.id+'-just']||'';
-        html+=`</tbody></table><div class="alerta"><div class="alerta-t">⚠︎ Impedimento potencial</div><div class="alerta-x">${item.alerta.msg}</div>${just?`<div class="alerta-j">Justificativa: ${just}</div>`:''}</div><table><tbody>`;
-      }
+      if(el&&el.style.display==='block')h+=pdfAlertaRM(item.alerta.msg,pdfPar(item.alerta.id+'-just',R));
     }
+    ent.push({html:h,mostrar:true});
   });
-  return html;
+  return ent.filter(e=>e.mostrar).map(e=>e.html).join('');
 }
 function gerarPDFRM(){
   try{
     collectText();
     const R=D;
     const dataCurta=R['rm-data']?new Date(R['rm-data']+'T12:00:00').toLocaleDateString('pt-BR'):'';
-    const veredito=R['rm-veredito']||'';
-    const crit=R['rm-criticidade']||'';
-    const MAPA_PARECER={'SIM':['p-viavel','VIÁVEL'],'SIM COM RESSALVAS':['p-ressalvas','VIÁVEL COM RESSALVAS'],'NÃO':['p-inviavel','INVIÁVEL']};
-    const par=MAPA_PARECER[veredito]||null;
+    const parecer={'SIM':'VIÁVEL','SIM COM RESSALVAS':'VIÁVEL COM RESSALVAS','NÃO':'INVIÁVEL'}[R['rm-veredito']]||'';
+    const crit={'BAIXO':'BAIXA','MÉDIO':'MÉDIA','ALTO':'ALTA'}[R['rm-criticidade']]||'';
     const alertas=alertasAtivosRM();
-    let fotosH='';fotos.forEach((f,i)=>{fotosH+=`<div class="fi"><img src="${f.dataUrl}" class="fp"><div class="fl"><b>F.${String(i+1).padStart(2,'0')}</b><span>${f.label||'SEM LEGENDA'}</span></div></div>`;});
-    const rodape=[(R['rm-nome']||'').toUpperCase(),dataCurta?('AVALIAÇÃO DE '+dataCurta):''].filter(Boolean).join(' · ')||"D'OR 360";
+    const ft=pdfFotos(RM_LBLS);
+    const desfav=[],pend=[],naoAval=[],anexo=[];
 
-    let html2=`<div class="capa"><button class="close-btn" onclick="document.getElementById('pdf-overlay').style.display='none';var n=document.querySelector('.btn-nuvem-float');if(n)n.style.display='';">← Voltar</button><div class="pdf-actions"><button class="print-btn" id="btn-salvar-pdf" onclick="salvarPDF()">Salvar PDF</button></div><div class="print-hint">Antes de salvar: nas configurações de impressão, desmarque "Cabeçalhos e rodapés" e escolha destino "Salvar como PDF".</div><div class="aviso-pdf-cel">Para o PDF final, prefira gerar no computador — no celular a impressão pode sair desconfigurada.</div>
+    let miolo='';
+    RM_DEF.forEach((sec,i)=>{
+      const num=String(i+1).padStart(2,'0');
+      const ctx={secRot:'Seção '+num+' · '+sec.titulo,desfav,pend,ax:[],ocultos:0};
+      let corpo='';
+      sec.cards.forEach(card=>{
+        const linhas=pdfLinhasRM(card.itens,R,ctx,0);
+        const prf=card.preench&&R[card.preench]?`<tr><td class="lbl">Preenchido por</td><td class="val">${pdfEsc(R[card.preench])}</td></tr>`:'';
+        if(!linhas&&!prf)return;
+        const hdr=String(card.hdr||'');
+        const repete=hdr.trim().toLowerCase()===String(sec.titulo).trim().toLowerCase();
+        const comSub=sec.cards.length>1&&!repete&&sec.id!=='rm-s1';
+        corpo+=(comSub?`<tr class="r-sub"><td colspan="2"><div class="sub-h">${pdfEsc(hdr)}</div></td></tr>`:'')+prf+linhas;
+      });
+      if(ctx.ax.length)anexo.push({num,titulo:sec.titulo,itens:ctx.ax});
+      if(!corpo&&!ctx.ocultos){if(sec.id!=='rm-s1')naoAval.push(sec.titulo);return;}
+      if(!corpo)corpo=`<tr class="r-mais"><td colspan="2">Todos os itens desta seção conferidos sem ressalva — ver checklist completo no anexo</td></tr>`;
+      const fs=ft.porSec[i];
+      const meta=[fs?'Fotos '+fs.join(', '):'',ctx.ocultos?`${ctx.ocultos} ${ctx.ocultos>1?'itens':'item'} sem ressalva no anexo`:''].filter(Boolean).join('  ·  ');
+      miolo+=pdfSecTabela(num,sec.titulo,corpo,meta);
+    });
+
+    const fotosH=ft.html?`<div class="quebra"><div class="sec-h"><div class="sec-eyebrow">Seção 13</div><div class="sec-tit">Registro Fotográfico</div></div><div class="fg">${ft.html}</div></div>`:'';
+    if(!ft.html)naoAval.push('Registro Fotográfico');
+    const anexoH=anexo.length?`<div class="quebra"><div class="sec-h"><div class="sec-eyebrow">Anexo</div><div class="sec-tit">Checklist completo</div></div><div class="anexo-cols">${anexo.map(s=>`<div class="ax-h">Seção ${s.num} · ${pdfEsc(s.titulo)}</div>${s.itens.map(x=>`<div class="ax-i"><span class="ax-l">${x.l}</span><span class="ax-v">${pdfValor(x.v,x.mk)}</span></div>`).join('')}`).join('')}</div></div>`:'';
+
+    const impedimentos=alertas.map(a=>({sec:a.origem||'—',html:`${pdfEsc(a.msg)}${a.just?`<div class="li-j">${pdfEsc(a.just)}</div>`:''}`}));
+    const sintese=`<div class="sintese"><div class="sint-tit">Síntese</div>
+      ${pdfParecer(parecer)}
+      ${pdfEscala('Criticidade',['BAIXA','MÉDIA','ALTA'],crit)||(parecer?'<div style="height:26px"></div>':'')}
+      ${pdfLista('Impedimentos potenciais',impedimentos,'Nenhum impedimento potencial sinalizado nesta avaliação.',true)}
+      ${pdfTexto('Justificativa das ressalvas',pdfPar('rm-just-ress',R))}
+      ${pdfTexto('Justificativa da negativa',pdfPar('rm-just-nao',R))}
+      ${pdfTexto('Parecer final',pdfPar('rm-parecer',R))}
+      ${pdfLista('Pendências a confirmar',pend)}
+      ${pdfLista('Intervenções e restrições apontadas',desfav)}
+      ${naoAval.length?pdfTexto('Seções não avaliadas',pdfEsc(naoAval.join(' · '))):''}
+      ${PDF_LEGENDA}</div>`;
+
+    const capRow=(k,v)=>v?`<div class="cap-row"><span class="cap-k">${k}</span><span class="cap-v">${pdfEsc(v)}</span></div>`:'';
+    const equip=R['rm-equip-desc']?R['rm-equip-desc']+({'USADO COMO REFERÊNCIA':' (MODELO DE REFERÊNCIA)','JÁ DEFINIDO':' (DEFINIDO)'}[R['rm-equip-status']]||''):'';
+    const rodape=[(R['rm-nome']||'').toUpperCase(),dataCurta?('AVALIAÇÃO DE '+dataCurta):''].filter(Boolean).join(' · ')||"D'OR 360";
+    const html=`${pdfControles()}<div class="capa">
     <div class="lombada"></div>
     <div class="lombada-txt">D'OR 360 · ESTUDO DE VIABILIDADE DE RESSONÂNCIA MAGNÉTICA · PROJETOS ESPECIAIS</div>
     <img class="cap-emblema" src="logo-mini.png" alt="">
     <div class="cap-eyebrow">Estudo de Viabilidade · Ressonância Magnética</div>
-    <div class="cap-titulo">${(R['rm-nome']||'VIABILIDADE DE RM').toUpperCase()}</div>
-    <div class="cap-sub">${R['rm-endereco']||contextoRM(R)}</div>
+    <div class="cap-titulo">${pdfEsc((R['rm-nome']||'VIABILIDADE DE RM').toUpperCase())}</div>
+    <div class="cap-sub">${pdfEsc(R['rm-endereco']||contextoRM(R))}</div>
     <div class="cap-ledger">
-      ${dataCurta?`<div class="cap-row"><span class="cap-k">Data da avaliação</span><span class="cap-v">${dataCurta}</span></div>`:''}
-      <div class="cap-row"><span class="cap-k">Tipologia</span><span class="cap-v">${contextoRM(R)}</span></div>
-      ${R['rm-equip-desc']?`<div class="cap-row"><span class="cap-k">Equipamento</span><span class="cap-v">${(R['rm-equip-status']?R['rm-equip-status']+' · ':'')+R['rm-equip-desc']}</span></div>`:''}
-      <div class="cap-row"><span class="cap-k">Alertas de impedimento</span><span class="cap-v">${alertas.length?alertas.length+' ativo'+(alertas.length>1?'s':''):'Nenhum'}</span></div>
-      ${par?`<div class="cap-row"><span class="cap-k">Parecer técnico</span><span class="cap-v">${par[1]}${crit?' · Criticidade '+crit:''}</span></div>`:''}
+      ${capRow('Data da avaliação',dataCurta)}${capRow('Tipologia',contextoRM(R))}${capRow('Equipamento',equip)}
+      ${capRow('Impedimentos potenciais',alertas.length?alertas.length+(alertas.length>1?' sinalizados':' sinalizado'):'Nenhum')}
+      ${capRow('Parecer técnico',parecer?parecer+(crit?' · criticidade '+crit:''):'')}
     </div>
-    <div class="cap-meta">Documento interno · Projetos Especiais · Rede D'Or</div></div>
+    <div class="cap-meta">Documento interno · Projetos Especiais · Rede D'Or · Gerado em ${pdfHoje()}</div></div>
 <div class="lomb-fixa"></div>
-<table class="doc"><tfoot><tr><td><div class="pe-txt">${rodape}</div></td></tr></tfoot><tbody><tr><td>
-<div class="miolo">`;
-
-    RM_DEF.forEach((sec,i)=>{
-      let corpo='';
-      sec.cards.forEach(card=>{
-        const linhas=linhasPdfRM(card.itens,R);
-        const prf=card.preench&&R[card.preench]?`<tr><td class="lbl">Preenchido por</td><td class="val">${R[card.preench]}</td></tr>`:'';
-        const conteudo=('<table><tbody>'+prf+linhas+'</tbody></table>').replace(/<table><tbody>\s*<\/tbody><\/table>/g,'');
-        if(!conteudo)return;
-        corpo+=`<div class="bloco"><div class="bloco-t">${card.hdr}</div>${conteudo}</div>`;
-      });
-      if(!corpo)return;
-      html2+=`<div class="sec"><div class="sec-h"><div class="sec-eyebrow">Seção ${String(i+1).padStart(2,'0')}</div><div class="sec-tit">${sec.titulo}</div></div>${corpo}</div>`;
-    });
-
-    if(fotosH)html2+=`<div class="sec quebra"><div class="sec-h"><div class="sec-eyebrow">Seção 13</div><div class="sec-tit">Registro Fotográfico</div></div><div class="fg">${fotosH}</div></div>`;
-
-    let res='';
-    if(par)res+=`<div class="parecer ${par[0]}"><div class="parecer-rotulo">Parecer<br>técnico</div><div class="parecer-grau">${par[1]}</div></div>`;
-    if(alertas.length){
-      res+=`<div class="bloco"><div class="bloco-t">Alertas de impedimento ativos (${alertas.length})</div><table><tbody>${alertas.map(a=>`<tr><td class="lbl">${a.origem||'ALERTA'}</td><td class="val">${a.msg}${a.just?' — '+a.just:''}</td></tr>`).join('')}</tbody></table></div>`;
-    }else{
-      res+=`<div class="bloco"><div class="bloco-t">Alertas de impedimento</div><div class="obs">Nenhum impedimento potencial sinalizado nesta avaliação.</div></div>`;
-    }
-    if(crit)res+=`<div class="bloco"><table><tbody><tr><td class="lbl">Nível de criticidade</td><td class="val">${crit}</td></tr></tbody></table></div>`;
-    if(R['rm-just-ress'])res+=`<div class="bloco"><div class="bloco-t">Justificativa das ressalvas</div><div class="obs">${R['rm-just-ress']}</div></div>`;
-    if(R['rm-just-nao'])res+=`<div class="bloco"><div class="bloco-t">Justificativa da negativa</div><div class="obs">${R['rm-just-nao']}</div></div>`;
-    if(R['rm-parecer'])res+=`<div class="bloco"><div class="bloco-t">Parecer final</div><div class="obs">${R['rm-parecer']}</div></div>`;
-    html2+=`<div class="sec quebra"><div class="sec-h"><div class="sec-eyebrow">Seção 14</div><div class="sec-tit">Resultado</div></div>${res}</div>`;
-
-    html2+=`</div></td></tr></tbody></table>`;
-
-    let styleTag=document.getElementById('pdf-report-style');
-    if(!styleTag){
-      styleTag=document.createElement('style');
-      styleTag.id='pdf-report-style';
-      document.head.appendChild(styleTag);
-    }
-    styleTag.textContent=PCSS_PDF;
-    document.getElementById('pdf-overlay-content').innerHTML=html2;
-    const ov=document.getElementById('pdf-overlay');
-    ov.dataset.tipo='rm';
-    ov.style.display='block';
-    const nuvemBtn=document.querySelector('.btn-nuvem-float');
-    if(nuvemBtn)nuvemBtn.style.display='none';
-    window.scrollTo(0,0);
+<div class="miolo rm">${sintese}${miolo}${fotosH}${anexoH}</div>`;
+    pdfAplicar(html,rodape,'rm');
   }catch(err){
     console.error('Erro ao gerar o relatório de RM:',err);
     alert('Erro ao gerar o relatório. Tente novamente.');
