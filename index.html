@@ -187,7 +187,7 @@ textarea{resize:none;line-height:1.5;overflow:hidden;min-height:64px}
 .bullet-btn-import:active{background:#e6f1fb}
 
 /* NAV */
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--cinza-borda);padding:12px 16px;display:flex;gap:10px;max-width:480px;margin:0 auto;left:50%;transform:translateX(-50%);width:100%}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--cinza-borda);padding:12px 16px;display:flex;gap:10px;max-width:480px;margin:0 auto;width:100%}
 .btn-back{flex:1;padding:14px;border-radius:var(--radius);border:1.5px solid var(--cinza-borda);font-size:14px;font-weight:700;color:var(--cinza-texto);background:#fff;cursor:pointer;text-transform:uppercase}
 .btn-next{flex:2;padding:14px;border-radius:var(--radius);border:none;font-size:14px;font-weight:700;color:#fff;background:var(--azul);cursor:pointer;text-transform:uppercase;letter-spacing:.03em}
 .btn-export{flex:2;padding:14px;border-radius:var(--radius);border:none;font-size:14px;font-weight:700;color:#fff;background:#003DA5;cursor:pointer;display:none;text-transform:uppercase}
@@ -2643,7 +2643,7 @@ function ativarSpellcheck(){
     el.setAttribute('lang','pt-BR');
     el.setAttribute('autocorrect','on');
     el.setAttribute('autocapitalize','sentences');
-    el.setAttribute('autocomplete','off'); // impede o navegador de autopreencher e-mail/endereço nos campos técnicos
+    el.setAttribute('autocomplete','dor360-sem-preenchimento'); // o Chrome ignora 'off' em campos com cara de nome/endereço, mas respeita um rótulo desconhecido
   });
 }
 ativarSpellcheck();
@@ -3330,7 +3330,7 @@ function montarItemRM(item){
     const step=item.t==='num'?' step="0.01"':'';
     const extra=item.projLbl?` oninput="atualizarProjLbl()"`:'';
     const al=item.alerta?` oninput="alertaNumRM(this,'${item.alerta.id}',${item.alerta.min})"`:'';
-    let html=`<div class="field"><label>${item.num?item.num+' · ':''}${item.lbl}${item.hint?` <span class="rm-hint">(${item.hint})</span>`:''}</label><input type="${tipo}"${step} id="${item.id}" placeholder="${item.ph||''}" autocomplete="off"${extra}${al}></div>`;
+    let html=`<div class="field"><label>${item.num?item.num+' · ':''}${item.lbl}${item.hint?` <span class="rm-hint">(${item.hint})</span>`:''}</label><input type="${tipo}"${step} id="${item.id}" placeholder="${item.ph||''}" autocomplete="dor360-sem-preenchimento"${extra}${al}></div>`;
     if(item.alerta)html+=`<div class="cond-field rm-alerta" id="${item.alerta.id}" data-msg="${item.alerta.msg}" style="display:none"><div class="rm-alerta-box"><div class="rm-alerta-tit">⚠ Impedimento potencial — ${item.alerta.msg}</div><textarea id="${item.alerta.id}-just" rows="2" placeholder="${item.alerta.ph||'JUSTIFICATIVA / TRATATIVA...'}" spellcheck="true" lang="pt-BR"></textarea></div></div>`;
     return html;
   }
