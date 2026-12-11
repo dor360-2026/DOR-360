@@ -11,7 +11,7 @@
   - Nuvem (Supabase): nunca passa pelo cache - dados sao sempre ao vivo.
 */
 
-const VERSAO = 'dor360-2026-12-11c';
+const VERSAO = 'dor360-2026-12-11d';
 const ARQUIVOS_BASE = [
   './',
   'index.html',
@@ -21,11 +21,27 @@ const ARQUIVOS_BASE = [
   'logo-mini.png',
   'logo-celula.png'
 ];
+/* Modelo da apresentacao para a diretoria e o gerador de PowerPoint.
+   Se algum falhar, a instalacao segue: o app baixa de novo na hora de usar. */
+const ARQUIVOS_APRESENTACAO = [
+  'apresentacao/capa.jpg',
+  'apresentacao/fundo-localizacao.jpg',
+  'apresentacao/fundo-padrao.png',
+  'apresentacao/fundo-analise.png',
+  'apresentacao/encerramento.jpg',
+  'apresentacao/icone-titulo.png',
+  'apresentacao/mapa-brasil.json',
+  'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js'
+];
 
 /* Instalacao: baixa e guarda a base do app */
 self.addEventListener('install', e => {
   e.waitUntil(
-    caches.open(VERSAO).then(c => c.addAll(ARQUIVOS_BASE))
+    caches.open(VERSAO).then(c => c.addAll(ARQUIVOS_BASE).then(() =>
+      Promise.all(ARQUIVOS_APRESENTACAO.map(u =>
+        c.add(new Request(u, { mode: u.startsWith('http') ? 'cors' : 'same-origin' })).catch(() => null)
+      ))
+    ))
   );
 });
 
