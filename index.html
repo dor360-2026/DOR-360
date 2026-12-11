@@ -3061,6 +3061,51 @@ function pdfAplicar(html,rodape,tipo){
   window.scrollTo(0,0);
 }
 
+/* Campos preenchidos na tela de uma seção que o PDF ainda não mostrou.
+   Garante que pergunta nova ou esquecida no PDF nunca fique de fora do relatório. */
+function pdfCamposRestantes(sid,usados){
+  const sec=document.getElementById(sid);if(!sec)return [];
+  const txt=e=>e.textContent.replace(/\s+/g,' ').trim().replace(/[?:]$/,'');
+  const oculto=el=>{for(let x=el;x&&x!==sec;x=x.parentElement){
+    if(x.classList.contains('cond-field')&&x.style.display==='none')return true;
+    if(x.classList.contains('other-input')&&!x.classList.contains('show'))return true;}return false;};
+  const rotuloDe=el=>{
+    let sub='',campo='';
+    for(let x=el;x&&x!==sec;x=x.parentElement){
+      if(x.classList.contains('field')||x.classList.contains('card-body')){
+        const l=x.querySelector(':scope>label,:scope>.mrow .mrow-label');campo=l?txt(l):'';
+        if(!campo&&x.classList.contains('card-body')){const h=x.parentElement.querySelector('.card-header');campo=h?txt(h):'';}
+        break;
+      }
+      if(!sub)for(let p=x.previousElementSibling;p;p=p.previousElementSibling){
+        if(p.matches('label,.ac-sub-lbl,.mrow-label')){sub=txt(p);break;}
+        if(p.matches('.mrow')){const l=p.querySelector('.mrow-label');if(l){sub=txt(l);break;}}
+      }
+    }
+    return (campo&&sub&&campo!==sub)?campo+' · '+sub:(sub||campo||'Outras informações');
+  };
+  const IGNORA=/^(pavimentos|pav-|pd-pav|area-pav|ac-p|obs-ac-p|obs-tipo-p)/;
+  const grupos=new Set(),itens=new Map();
+  const add=(el,v)=>{v=String(v||'').trim();if(!v)return;const r=rotuloDe(el);const a=itens.get(r)||itens.set(r,[]).get(r);if(!a.includes(v))a.push(v);};
+  const ehTexto=id=>{const e=document.getElementById(id);return !!(e&&e.matches('input,textarea'));};
+  sec.querySelectorAll('[data-g],input[id],textarea[id]').forEach(el=>{
+    if(oculto(el))return;
+    const g=el.dataset.g;
+    if(g){
+      if(grupos.has(g))return;grupos.add(g);
+      if((usados.has(g)&&!ehTexto(g))||IGNORA.test(g))return;
+      const vs=[...sec.querySelectorAll(`[data-g="${g}"].sel`)].map(c=>c.textContent.trim()).join(' / ');
+      if(vs&&vs!=='SE APLICA')add(el,vs);
+      return;
+    }
+    if(usados.has(el.id)||IGNORA.test(el.id))return;
+    let v=(el.value||'').trim();
+    if(el.type==='number')v=v.replace('.',',');else v=v.toUpperCase();
+    add(el,v);
+  });
+  return [...itens].map(([rotulo,vals])=>({rotulo,valor:vals.join(' — ')}));
+}
+
 /* ═══ PDF — Relatório de Visita Técnica ═══ */
 function gerarPDF(){
   collectText();
@@ -3070,13 +3115,15 @@ function gerarPDF(){
     return;
   }
   try{
-    const R=D,n=getPavCount()||1,names=getPavNames();
+    /* usados: campos que o PDF já mostra; o que sobrar preenchido na tela entra no fim da seção (pdfCamposRestantes) */
+    const usados=new Set();
+    const R=new Proxy(D,{get:(t,k)=>{if(typeof k==='string')usados.add(k);return t[k];}}),n=getPavCount()||1,names=getPavNames();
     const dataCurta=R['data-visita']?new Date(R['data-visita']+'T12:00:00').toLocaleDateString('pt-BR'):'';
     const fmt=v=>(!v||(Array.isArray(v)&&!v.length))?'':(Array.isArray(v)?v.join(' / '):v);
     const junta=(...p)=>p.filter(Boolean).join(' — ');
     const desfav=[],pend=[],naoAval=[];
     const ft=pdfFotos(LBLS);
-    let secAtual='';
+    let secAtual='',numPdf=0;
 
     /* pol: 'N' = o NÃO é desfavorável (padrão) · 'S' = o SIM é desfavorável · '' = neutro */
     function row(l,v,pol){
@@ -3088,16 +3135,21 @@ function gerarPDF(){
       return `<tr><td class="lbl">${l}</td><td class="val">${pdfValor(vs,mk)}</td></tr>`;
     }
     function obsR(t,id){
+      usados.add(id);
       const x=pdfPar(id,R);
       if(!x)return '';
       return `<tr class="r-obs"><td colspan="2">${t?`<div class="obs-t">${t}</div>`:''}<div class="obs">${x}</div></td></tr>`;
     }
     const subH=t=>`<tr class="r-sub"><td colspan="2"><div class="sub-h">${pdfEsc(t)}</div></td></tr>`;
-    function secV(num,titulo,fn){
+    function secV(sid,titulo,fn){
+      const num=String(numPdf+1).padStart(2,'0');
       secAtual='Seção '+num+' · '+titulo;
-      const corpo=fn().filter(Boolean).join('');
+      const partes=fn();
+      partes.splice(Math.max(partes.length-1,0),0,pdfCamposRestantes(sid,usados).map(c=>row(c.rotulo,c.valor,'')).join(''));
+      const corpo=partes.filter(Boolean).join('');
       if(!corpo){naoAval.push(titulo);return '';}
-      const fs=ft.porSec[parseInt(num,10)-1];
+      numPdf++;
+      const fs=ft.porSec[parseInt(sid.slice(1),10)-1];
       return pdfSecTabela(num,titulo,corpo,fs?'Fotos '+fs.join(', '):'');
     }
 
@@ -3107,8 +3159,9 @@ function gerarPDF(){
       for(let p=1;p<=n;p++){
         const linhas=['piso','parede','forro'].map((t,ti)=>{
           const tipo=R[`ac-p${p}-${t}-tipo`],cond=R[`ac-p${p}-${t}-cond`],aprov=R[`ac-p${p}-${t}-aprov`];
-          if(!tipo&&!cond)return '';
-          return row(['Piso','Parede','Forro'][ti],[tipo,cond?'condição '+cond:'',aprov?'aproveitamento '+aprov:''].filter(Boolean).join(' · '),'');
+          const ob=((document.getElementById(`obs-tipo-p${p}-${t}`)||{}).value||'').trim().toUpperCase();
+          if(!tipo&&!cond&&!ob)return '';
+          return row(['Piso','Parede','Forro'][ti],[[tipo,cond?'condição '+cond:'',aprov?'aproveitamento '+aprov:''].filter(Boolean).join(' · '),ob].filter(Boolean).join(' — '),'');
         }).join('');
         const a=R[`area-pav${p}`],pd=R[`pd-pav${p}`],obs=obsR('',`obs-ac-p${p}`);
         if(linhas||obs||a||pd)h+=subH(names[p-1])+row('Área',a?pdfMilhar(a)+' m²':'','')+row('Pé-direito',pd?pdfDecimal(pd)+' m':'','')+linhas+obs;
@@ -3117,61 +3170,61 @@ function gerarPDF(){
     };
 
     let miolo='';
-    miolo+=secV('02','Localização',()=>[
+    miolo+=secV('s2','Localização',()=>[
       row('Via',junta(R['tipo-via'],R['via']),''),row('Contexto',R['contexto'],''),
       row('Referência hospitalar',[R['ref-hosp'],R['dist-hosp']?'distância '+R['dist-hosp']:''].filter(Boolean).join(' · '),'')]);
-    miolo+=secV('03','Características Físicas',()=>[
+    miolo+=secV('s3','Características Físicas',()=>[
       row('Estado geral',R['estado'],''),row('Área total',R['area']?pdfMilhar(R['area'])+' m²':'',''),row('Pavimentos',names.join(' / '),''),
       row('Pé-direito',pdStr.join('  ·  '),''),row('Convenção de condomínio',R['convencao'],''),
-      obsR('Recuos','recuos'),obsR('Área permeável','area-permeavel'),obsR('Cobertura','cobertura'),obsR('Piso externo / fachada','piso-externo'),
+      obsR('Recuos','recuos'),obsR('Área permeável','area-permeavel'),obsR('Cobertura','cobertura'),obsR('Piso externo','piso-externo'),
       pavimentos(),obsR('Observações','obs-fisico')]);
-    miolo+=secV('04','Acessos e Circulação',()=>[
+    miolo+=secV('s4','Acessos e Circulação',()=>[
       row('Acessos existentes',fmt(R['acessos']),''),row('Acessibilidade',fmt(R['acessibilidade']),''),
       row('Rampa de veículos',R['rampa-veiculos-tem'],''),row('Detalhes da rampa',R['rampa-veiculos'],''),
       row('Escadas',R['escadas'],''),row('Escada pressurizada',R['esc-pressurizada'],''),row('Largura / degrau / corrimão',R['escada-dims'],''),
       row('Elevadores',R['elevador']),row('Aproveitamento dos elevadores',R['elevador-aprov']),row('Detalhes dos elevadores',R['elevador-info'],''),
       obsR('Rampa — conformidade normativa','rampa-norma'),obsR('Observações','obs-acessos')]);
-    miolo+=secV('05','Áreas de Apoio',()=>[
+    miolo+=secV('s5','Áreas de Apoio',()=>[
       row('Abrigo de resíduos',junta(R['ap-residuos'],R['ap-residuos-info'])),row('DML',junta(R['ap-dml'],R['ap-dml-local'])),
       row('Copa',junta(R['ap-copa'],R['ap-copa-local'])),row('Vestiários',junta(R['ap-vestiario'],R['ap-vestiario-local'])),
       row('Área técnica',junta(R['ap-tecnica'],R['ap-tecnica-info'])),obsR('Observações','obs-apoio')]);
-    miolo+=secV('06','Vagas de Estacionamento',()=>[
+    miolo+=secV('s6','Vagas de Estacionamento',()=>[
       row('Tipo',R['tipo-vaga'],''),row('Demarcadas',R['vagas-info'],''),row('Embarque / desembarque',R['embarque']),row('Parada de ambulância',R['vaga-amb']),
       obsR('Percurso da ambulância','percurso-amb'),obsR('Ambulância — sem local definido','amb-nao-info'),obsR('Observações','obs-vagas')]);
-    miolo+=secV('07','Estrutura',()=>[
+    miolo+=secV('s7','Estrutura',()=>[
       row('Pilares',R['pilares'],''),row('Vigas',R['vigas'],''),row('Vedações internas',R['vedacao-int'],''),row('Vedações externas',R['vedacao-ext'],''),
       row('Estrutura do piso',R['estrutura-piso'],''),row('Conservação de vigas e pilares',R['est-vigas-pilares']),
       row('Piso elevado',junta(R['piso-elevado'],R['piso-elevado-info']),''),obsR('Observações','obs-estrutura')]);
-    miolo+=secV('08','Elétrica',()=>[
+    miolo+=secV('s8','Elétrica',()=>[
       row('Entrada de energia',R['el-entrada'],''),row('Medidores',R['el-medidores'],''),row('Bitola',R['el-bitola'],''),row('Proteção geral',R['el-protecao'],''),
       row('Tensão',R['el-tensao'],''),row('Gerador',[R['el-gerador'],R['el-gerador-pot']].filter(Boolean).join(' · ')),row('Aproveitamento do gerador',R['el-gerador-aprov']),
       row('Tanque de diesel',R['el-tanque-diesel'],''),row('SPDA',R['el-spda']),row('Aproveitamento do SPDA',R['el-aprov']),obsR('Observações','obs-eletrica')]);
-    miolo+=secV('09','Hidráulica',()=>[
+    miolo+=secV('s9','Hidráulica',()=>[
       row('Reservatório',[R['hi-reserv'],R['hi-reserv-info']].filter(Boolean).join(' · ')),row('Aproveitamento do reservatório',R['hi-reserv-aprov']),
       row('Hidrômetro',[R['hi-hidrometro'],R['hi-hidrometro-num']?'nº '+R['hi-hidrometro-num']:''].filter(Boolean).join(' ')),row('Aproveitamento do hidrômetro',R['hi-hidrometro-aprov']),
       row('Captação pluvial',R['hi-pluvial'],''),row('Aproveitamento da captação',R['hi-pluvial-aprov'],''),
       row('Caixa de esgoto e gordura',R['hi-esgoto']),row('Aproveitamento esgoto / gordura',R['hi-esgoto-aprov']),obsR('Observações','obs-hidro')]);
-    miolo+=secV('10','Gases Medicinais',()=>[
+    miolo+=secV('s10','Gases Medicinais',()=>[
       row('Rede de gases',R['gas-rede']),row('Tipos',R['gas-tipos'],''),row('Aproveitamento da rede',R['gas-aprov']),
       row('Central de gases',[R['gas-central'],R['gas-central-local']].filter(Boolean).join(' · ')),row('Aproveitamento da central',R['gas-central-aprov']),obsR('Observações','obs-gases')]);
-    miolo+=secV('11','HVAC e Exaustão',()=>[
+    miolo+=secV('s11','HVAC e Exaustão',()=>[
       row('Sistema existente',R['hv-existe']),row('Tipo',fmt(R['hv-tipo']),''),row('Aproveitamento do sistema',R['hv-aprov']),
       row('Exaustão fachada / cobertura',R['hv-exaust']),row('Aproveitamento da exaustão',R['hv-exaust-aprov-v']),
       row('Renovação de ar',R['hv-renovacao']),row('Aproveitamento da renovação',R['hv-renovacao-aprov-v']),
       row('Sistema de exaustão',R['hv-sist-exaust']),row('Aproveitamento do sist. de exaustão',R['hv-sist-exaust-aprov-v']),obsR('Observações','obs-hvac')]);
-    miolo+=secV('12','Combate a Incêndio',()=>[
+    miolo+=secV('s12','Combate a Incêndio',()=>[
       row('Situação no Corpo de Bombeiros',R['ci-regular']),row('Instalações de combate',R['ci-existe']),row('Tipos de instalação',fmt(R['ci-tipo']),''),
       row('Aproveitamento das instalações',R['ci-tipo-aprov']),row('Sinalização de emergência',R['ci-sinalizacao']),row('Rota de fuga',R['ci-rota-fuga']),
       row('Portas no sentido da rota',R['ci-portas']),row('Vão das portas',R['ci-portas-dim'],''),
       row('Corrimão',R['ci-corrimao-tem']),row('Material do corrimão',fmt(R['ci-corrimao']),''),row('Aproveitamento do corrimão',R['ci-corrimao-aprov']),
       row('Guarda-corpo',R['ci-guardacorpo-tem']),row('Material do guarda-corpo',fmt(R['ci-guardacorpo']),''),row('Aproveitamento do guarda-corpo',R['ci-guardacorpo-aprov']),
       row('Largura da escada ≥ 1,10 m',R['ci-larg-esc']),obsR('Observações','obs-incendio')]);
-    miolo+=secV('13','Aspectos Legais',()=>[
+    miolo+=secV('s13','Aspectos Legais',()=>[
       row('Tombamento / patrimônio histórico',R['tombamento'],'S'),row('Zoneamento verificado',R['zon-verif']),row('Uso de saúde permitido',R['zon-perm']),
       row('Alvará de funcionamento',R['lic-alvara']),row('Habite-se',R['lic-hab']),
       obsR('Pendências normativas','obs-norm'),obsR('Restrições de condomínio','obs-cond')]);
 
-    const fotosH=ft.html?`<div class="quebra"><div class="sec-h"><div class="sec-eyebrow">Seção 15</div><div class="sec-tit">Registro Fotográfico</div></div><div class="fg">${ft.html}</div></div>`:'';
+    const fotosH=ft.html?`<div class="quebra"><div class="sec-h"><div class="sec-eyebrow">Seção ${String(numPdf+1).padStart(2,'0')}</div><div class="sec-tit">Registro Fotográfico</div></div><div class="fg">${ft.html}</div></div>`:'';
     if(!ft.html)naoAval.push('Registro Fotográfico');
 
     const pontos=id=>pdfPar(id,R).split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>`<div class="ponto-i">${s}</div>`).join('');
