@@ -151,15 +151,15 @@ textarea{resize:none;line-height:1.5;overflow:hidden;min-height:64px}
 .int-card{padding:14px 16px;border-radius:var(--radius);border:1.5px solid var(--cinza-borda);background:#fff;cursor:pointer;margin-bottom:10px;transition:all .15s}
 .int-card.sel{border-color:var(--azul);background:rgba(0,61,165,.04)}
 .int-card.sel .ic-label{color:var(--azul)}
-.int-card[data-v="POUCA INTERVENÇÃO"].sel{border-color:#1a7c40;background:#e6f6eb}
-.int-card[data-v="POUCA INTERVENÇÃO"].sel .ic-label{color:#1a7c40}
-.int-card[data-v="POUCA INTERVENÇÃO"].sel .int-dot{background:#1a7c40;border-color:#1a7c40}
-.int-card[data-v="MÉDIA INTERVENÇÃO"].sel{border-color:#7c5a00;background:#fff8e1}
-.int-card[data-v="MÉDIA INTERVENÇÃO"].sel .ic-label{color:#7c5a00}
-.int-card[data-v="MÉDIA INTERVENÇÃO"].sel .int-dot{background:#7c5a00;border-color:#7c5a00}
-.int-card[data-v="ALTA INTERVENÇÃO"].sel{border-color:#c0392b;background:#fee}
-.int-card[data-v="ALTA INTERVENÇÃO"].sel .ic-label{color:#c0392b}
-.int-card[data-v="ALTA INTERVENÇÃO"].sel .int-dot{background:#c0392b;border-color:#c0392b}
+.int-card[data-n="1"].sel{border-color:#1a7c40;background:#e6f6eb}
+.int-card[data-n="1"].sel .ic-label{color:#1a7c40}
+.int-card[data-n="1"].sel .int-dot{background:#1a7c40;border-color:#1a7c40}
+.int-card[data-n="2"].sel{border-color:#7c5a00;background:#fff8e1}
+.int-card[data-n="2"].sel .ic-label{color:#7c5a00}
+.int-card[data-n="2"].sel .int-dot{background:#7c5a00;border-color:#7c5a00}
+.int-card[data-n="3"].sel{border-color:#c0392b;background:#fee}
+.int-card[data-n="3"].sel .ic-label{color:#c0392b}
+.int-card[data-n="3"].sel .int-dot{background:#c0392b;border-color:#c0392b}
 .int-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--cinza-borda);flex-shrink:0;transition:all .15s}
 .int-card.sel .int-dot{background:var(--azul);border-color:var(--azul)}
 .int-top{display:flex;align-items:center;gap:10px;margin-bottom:4px}
@@ -318,8 +318,19 @@ a.apr-b{text-decoration:none;display:inline-flex;align-items:center}
 
 /* PAV BLOCK */
 .pav-block{border:1px solid var(--cinza-borda);border-radius:var(--radius);margin-bottom:1.25rem;overflow:hidden;background:#fff}
-.pav-hdr{padding:10px 16px;background:var(--cinza-fundo);font-size:11px;font-weight:700;color:var(--azul);border-bottom:1px solid var(--cinza-borda);text-transform:uppercase;letter-spacing:.06em}
-.pav-body{padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+.pav-hdr{width:100%;display:flex;align-items:center;gap:8px;padding:13px 16px;border:none;background:var(--cinza-fundo);font-family:inherit;font-size:11px;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:.06em;text-align:left;cursor:pointer}
+.pav-block.aberto .pav-hdr{border-bottom:1px solid var(--cinza-borda)}
+.pav-nome{color:var(--cinza-texto);font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pav-nome:not(:empty)::before{content:"· "}
+.pav-cc{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none;font-size:10px;color:var(--cinza-texto);font-variant-numeric:tabular-nums}
+.pav-hdr .seta{font-style:normal;color:#94a3b8;transition:transform .3s}
+.pav-block.aberto .pav-hdr .seta{transform:rotate(180deg)}
+.pav-block.ok{border-left:3px solid #A9875A}
+.pav-body{display:none;padding:14px 16px;flex-direction:column;gap:14px}
+.pav-block.aberto .pav-body{display:flex}
+.pav-acao{align-self:flex-start;padding:11px 14px;border:1px solid var(--cinza-borda);border-radius:4px;background:#fff;font-family:inherit;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--azul);cursor:pointer}
+.pav-acao.pav-prox{align-self:stretch;text-align:center;background:var(--cinza-fundo)}
+.field.opc>label::after{content:"opcional";margin-left:8px;padding:1px 5px;border:1px solid #dbe1ea;border-radius:3px;font-size:9px;font-weight:600;letter-spacing:.08em;color:#94a3b8}
 .ac-sub-lbl{font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
 .ac-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
 .ac-row-lbl{font-size:12px;color:var(--cinza-texto);font-weight:600;text-transform:uppercase;min-width:95px}
@@ -377,6 +388,9 @@ input,textarea,select{font-family:var(--f-txt)}
 .prog-bar{background:var(--mesa-linha)}
 .prog-fill{background:var(--champ)}
 .prog-label{color:var(--giz-fraco);letter-spacing:.08em;font-size:10px;font-weight:700}
+.prog-linha{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.salvo-ind{margin-top:5px;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--giz-fraco);opacity:.85}
+.salvo-ind.falha{color:#FFB4A8;opacity:1}
 .hdr-btn{background:none;border:1px solid var(--mesa-linha);color:var(--giz-fraco);border-radius:4px;letter-spacing:.06em;transition:transform .15s var(--mola)}
 .hdr-btn:active{transform:scale(.93)}
 .hdr-btn.mapa{color:var(--champ);border-color:rgba(198,162,124,.5)}
@@ -407,6 +421,13 @@ input,textarea,select{font-family:var(--f-txt)}
 .chip:active,.mchip:active{transform:scale(.9)}
 .chip.sel,.mchip.sel{background:#0A2E5C;border-color:var(--champ);color:#fff;animation:cop-pop .28s var(--mola)}
 .chip.sel::before,.mchip.sel::before{content:"✓ "}
+/* no celular os botões de resposta ficam na altura do dedo e a letra cresce */
+@media screen and (pointer:coarse),screen and (max-width:640px){
+  .chip,.mchip{display:inline-flex;align-items:center;gap:.35em;min-height:44px;padding:10px 16px;font-size:13px}
+  .mchip{padding:10px 14px}
+  .chips,.mchips{gap:8px}
+  .field label,.mrow-label,.ac-row-lbl{font-size:12px}
+}
 
 /* alerta de impedimento RM (terracota) */
 .rm-alerta-box{background:#FBF3EC;border:none;border-left:3px solid #B3541E;border-radius:6px}
@@ -519,7 +540,7 @@ input,textarea,select{font-family:var(--f-txt)}
     </div>
     <div class="proj-name" id="proj-lbl">NOVO IMÓVEL</div>
     <div class="prog-bar"><div class="prog-fill" id="prog" style="width:6%"></div></div>
-    <div class="prog-label" id="prog-lbl">DADOS GERAIS</div>
+    <div class="prog-linha"><div class="prog-label" id="prog-lbl">DADOS GERAIS</div><span class="salvo-ind" id="salvo-ind" aria-live="polite"></span></div>
     <div class="hdr-acoes">
       <button class="hdr-btn" id="btn-trocar-modo" onclick="abrirHome()">⇄ TROCAR MODO</button>
       <button class="hdr-btn" id="btn-limpar-form" onclick="limparFormulario()">🗑 LIMPAR</button>
@@ -677,6 +698,7 @@ input,textarea,select{font-family:var(--f-txt)}
         <div class="chips" id="g-obstaculos">
           <div class="chip" data-g="obstaculos" data-show="obs-obstaculos">SIM</div>
           <div class="chip" data-g="obstaculos" data-excl="1">NÃO</div>
+          <div class="chip" data-g="obstaculos" data-excl="1">A VERIFICAR</div>
         </div>
         <div class="cond-field" id="obs-obstaculos" style="display:none;margin-top:8px">
           <textarea id="obstaculos" rows="2" placeholder="DESCREVA QUAIS E ONDE..." spellcheck="true" lang="pt-BR"></textarea>
@@ -688,6 +710,7 @@ input,textarea,select{font-family:var(--f-txt)}
         <div class="chips" id="g-convencao">
           <div class="chip" data-g="convencao">SIM</div>
           <div class="chip" data-g="convencao">NÃO</div>
+          <div class="chip" data-g="convencao">A VERIFICAR</div>
           <div class="chip" data-g="convencao">N/A</div>
         </div>
       </div>
@@ -698,7 +721,7 @@ input,textarea,select{font-family:var(--f-txt)}
   <div class="card">
     <div class="card-header"><i class="ti ti-ruler-measure" aria-hidden="true"></i>Áreas e Pavimentos</div>
     <div class="card-body">
-      <div class="field"><label>Área total (m²)</label><input type="number" id="area" placeholder="EX: 551"></div>
+      <div class="field"><label>Área total (m²)</label><input type="number" inputmode="decimal" id="area" placeholder="EX: 551"></div>
       <div class="field">
         <label>Número de pavimentos</label>
         <div class="chips" id="g-pavimentos">
@@ -706,7 +729,7 @@ input,textarea,select{font-family:var(--f-txt)}
           <div class="chip" data-g="pavimentos">2</div>
           <div class="chip" data-g="pavimentos" data-other="pav-other">3+</div>
         </div>
-        <div class="other-input" id="pav-other"><input type="number" id="pav-qtd" placeholder="QUANTIDADE EXATA" min="3" max="20"></div>
+        <div class="other-input" id="pav-other"><input type="number" inputmode="decimal" id="pav-qtd" placeholder="QUANTIDADE EXATA" min="3" max="20"></div>
         <div class="hint">Após selecionar, nomeie cada pavimento abaixo</div>
       </div>
       <div id="pav-names-section" style="display:none">
@@ -750,7 +773,7 @@ input,textarea,select{font-family:var(--f-txt)}
         </div>
       </div>
       <div class="field">
-        <div class="mrow"><div class="mrow-label">Possui rampa de veículos?</div><div class="mchips"><div class="mchip" data-g="rampa-veiculos-tem" data-show="rampa-veiculos-wrap" data-excl="1">SIM</div><div class="mchip" data-g="rampa-veiculos-tem" data-excl="1">NÃO</div></div></div>
+        <div class="mrow"><div class="mrow-label">Possui rampa de veículos?</div><div class="mchips"><div class="mchip" data-g="rampa-veiculos-tem" data-show="rampa-veiculos-wrap" data-excl="1">SIM</div><div class="mchip" data-g="rampa-veiculos-tem" data-excl="1">NÃO</div><div class="mchip" data-g="rampa-veiculos-tem" data-excl="1">A VERIFICAR</div></div></div>
         <div class="cond-field" id="rampa-veiculos-wrap" style="display:none;margin-top:8px">
           <textarea id="rampa-veiculos" rows="2" placeholder="EX: INCLINAÇÃO 8%, LARGURA 3,00M..." spellcheck="true" lang="pt-BR"></textarea>
         </div>
@@ -765,18 +788,20 @@ input,textarea,select{font-family:var(--f-txt)}
         <div class="chips" id="g-escadas">
           <div class="chip" data-g="escadas">SIM</div>
           <div class="chip" data-g="escadas">NÃO</div>
+          <div class="chip" data-g="escadas">A VERIFICAR</div>
         </div>
       </div>
       <div class="field"><label>Possui escada pressurizada de emergência?</label>
         <div class="chips" id="g-esc-pressurizada">
           <div class="chip" data-g="esc-pressurizada">SIM</div>
           <div class="chip" data-g="esc-pressurizada">NÃO</div>
+          <div class="chip" data-g="esc-pressurizada">A VERIFICAR</div>
           <div class="chip" data-g="esc-pressurizada">N/A</div>
         </div>
       </div>
       <div class="field"><label>Largura da escada / altura do degrau / corrimão</label><textarea id="escada-dims" rows="2" placeholder="EX: LARGURA 1,20M, DEGRAU H=0,17M, CORRIMÃO A 0,90M..." spellcheck="true" lang="pt-BR"></textarea></div>
       <div class="field">
-        <div class="mrow"><div class="mrow-label">Elevadores / plataforma elevatória</div><div class="mchips"><div class="mchip" data-g="elevador" data-show="elevador-wrap" data-excl="1">SIM</div><div class="mchip" data-g="elevador" data-show="elevador-nao-wrap" data-excl="1">NÃO</div><div class="mchip" data-g="elevador" data-excl="1">N/A</div></div></div>
+        <div class="mrow"><div class="mrow-label">Elevadores / plataforma elevatória</div><div class="mchips"><div class="mchip" data-g="elevador" data-show="elevador-wrap" data-excl="1">SIM</div><div class="mchip" data-g="elevador" data-show="elevador-nao-wrap" data-excl="1">NÃO</div><div class="mchip" data-g="elevador" data-excl="1">A VERIFICAR</div><div class="mchip" data-g="elevador" data-excl="1">N/A</div></div></div>
         <div class="cond-field" id="elevador-wrap" style="display:none;margin-top:8px">
           <div class="ac-sub-lbl">Tipo</div>
           <div class="mchips">
@@ -789,6 +814,7 @@ input,textarea,select{font-family:var(--f-txt)}
           <div class="mchips">
             <div class="mchip" data-g="elevador-interv" data-show="elevador-interv-wrap" data-excl="1">SIM</div>
             <div class="mchip" data-g="elevador-interv" data-excl="1">NÃO</div>
+            <div class="mchip" data-g="elevador-interv" data-excl="1">A VERIFICAR</div>
           </div>
           <div class="cond-field" id="elevador-interv-wrap" style="display:none;margin-top:8px">
             <textarea id="elevador-interv-info" rows="2" placeholder="EX: PRECISA DE ELEVADOR ADICIONAL, SUBSTITUIR POR PLATAFORMA, AMPLIAR CABINE..." spellcheck="true"></textarea>
@@ -825,31 +851,31 @@ input,textarea,select{font-family:var(--f-txt)}
     <div class="card-header"><i class="ti ti-tool" aria-hidden="true"></i>Infraestrutura de Apoio</div>
     <div class="card-body">
       <div class="field">
-        <div class="mrow"><div class="mrow-label">Possui abrigo de resíduos?</div><div class="mchips"><div class="mchip" data-g="ap-residuos" data-show="ap-residuos-wrap" data-excl="1">SIM</div><div class="mchip" data-g="ap-residuos" data-excl="1">NÃO</div></div></div>
+        <div class="mrow"><div class="mrow-label">Possui abrigo de resíduos?</div><div class="mchips"><div class="mchip" data-g="ap-residuos" data-show="ap-residuos-wrap" data-excl="1">SIM</div><div class="mchip" data-g="ap-residuos" data-excl="1">NÃO</div><div class="mchip" data-g="ap-residuos" data-excl="1">A VERIFICAR</div></div></div>
         <div class="cond-field" id="ap-residuos-wrap" style="display:none;margin-top:8px">
           <textarea id="ap-residuos-info" rows="2" placeholder="TIPO E LOCALIZAÇÃO — EX: COMUM + INFECTANTE — ÁREA EXTERNA POSTERIOR..." spellcheck="true" lang="pt-BR"></textarea>
         </div>
       </div>
       <div class="field">
-        <div class="mrow"><div class="mrow-label">Possui DML (Depósito de Material de Limpeza)?</div><div class="mchips"><div class="mchip" data-g="ap-dml" data-show="ap-dml-wrap" data-excl="1">SIM</div><div class="mchip" data-g="ap-dml" data-excl="1">NÃO</div></div></div>
+        <div class="mrow"><div class="mrow-label">Possui DML (Depósito de Material de Limpeza)?</div><div class="mchips"><div class="mchip" data-g="ap-dml" data-show="ap-dml-wrap" data-excl="1">SIM</div><div class="mchip" data-g="ap-dml" data-excl="1">NÃO</div><div class="mchip" data-g="ap-dml" data-excl="1">A VERIFICAR</div></div></div>
         <div class="cond-field" id="ap-dml-wrap" style="display:none;margin-top:8px">
           <input type="text" id="ap-dml-local" placeholder="LOCALIZAÇÃO — EX: CORREDOR LATERAL — TÉRREO">
         </div>
       </div>
       <div class="field">
-        <div class="mrow"><div class="mrow-label">Possui copa para colaboradores?</div><div class="mchips"><div class="mchip" data-g="ap-copa" data-show="ap-copa-wrap" data-excl="1">SIM</div><div class="mchip" data-g="ap-copa" data-excl="1">NÃO</div></div></div>
+        <div class="mrow"><div class="mrow-label">Possui copa para colaboradores?</div><div class="mchips"><div class="mchip" data-g="ap-copa" data-show="ap-copa-wrap" data-excl="1">SIM</div><div class="mchip" data-g="ap-copa" data-excl="1">NÃO</div><div class="mchip" data-g="ap-copa" data-excl="1">A VERIFICAR</div></div></div>
         <div class="cond-field" id="ap-copa-wrap" style="display:none;margin-top:8px">
           <input type="text" id="ap-copa-local" placeholder="LOCALIZAÇÃO DA COPA — EX: PAVIMENTO SUBSOLO">
         </div>
       </div>
       <div class="field">
-        <div class="mrow"><div class="mrow-label">Possui vestiários?</div><div class="mchips"><div class="mchip" data-g="ap-vestiario" data-show="ap-vest-wrap" data-excl="1">SIM</div><div class="mchip" data-g="ap-vestiario" data-excl="1">NÃO</div></div></div>
+        <div class="mrow"><div class="mrow-label">Possui vestiários?</div><div class="mchips"><div class="mchip" data-g="ap-vestiario" data-show="ap-vest-wrap" data-excl="1">SIM</div><div class="mchip" data-g="ap-vestiario" data-excl="1">NÃO</div><div class="mchip" data-g="ap-vestiario" data-excl="1">A VERIFICAR</div></div></div>
         <div class="cond-field" id="ap-vest-wrap" style="display:none;margin-top:8px">
           <input type="text" id="ap-vestiario-local" placeholder="LOCALIZAÇÃO DOS VESTIÁRIOS — EX: PAVIMENTO SUBSOLO">
         </div>
       </div>
       <div class="field">
-        <div class="mrow"><div class="mrow-label">Possui área técnica (gerador, chiller etc.)?</div><div class="mchips"><div class="mchip" data-g="ap-tecnica" data-show="ap-tecnica-wrap" data-excl="1">SIM</div><div class="mchip" data-g="ap-tecnica" data-excl="1">NÃO</div></div></div>
+        <div class="mrow"><div class="mrow-label">Possui área técnica (gerador, chiller etc.)?</div><div class="mchips"><div class="mchip" data-g="ap-tecnica" data-show="ap-tecnica-wrap" data-excl="1">SIM</div><div class="mchip" data-g="ap-tecnica" data-excl="1">NÃO</div><div class="mchip" data-g="ap-tecnica" data-excl="1">A VERIFICAR</div></div></div>
         <div class="cond-field" id="ap-tecnica-wrap" style="display:none;margin-top:8px">
           <textarea id="ap-tecnica-info" rows="2" placeholder="LOCALIZAÇÃO E DESCRIÇÃO — EX: ÁTICO — CHILLER 150TR + GERADOR 200KVA..." spellcheck="true" lang="pt-BR"></textarea>
         </div>
@@ -885,6 +911,7 @@ input,textarea,select{font-family:var(--f-txt)}
         <div class="chips" id="g-embarque">
           <div class="chip" data-g="embarque">SIM</div>
           <div class="chip" data-g="embarque">NÃO</div>
+          <div class="chip" data-g="embarque">A VERIFICAR</div>
         </div>
       </div>
       <div class="field">
@@ -892,6 +919,7 @@ input,textarea,select{font-family:var(--f-txt)}
         <div class="chips" id="g-vaga-amb">
           <div class="chip" data-g="vaga-amb" data-show="amb-sim-wrap" data-excl="1">SIM</div>
           <div class="chip" data-g="vaga-amb" data-show="amb-nao-wrap" data-excl="1">NÃO</div>
+          <div class="chip" data-g="vaga-amb" data-excl="1">A VERIFICAR</div>
           <div class="chip" data-g="vaga-amb" data-excl="1">N/A</div>
         </div>
         <div class="cond-field" id="amb-sim-wrap" style="display:none;margin-top:8px">
@@ -952,6 +980,7 @@ input,textarea,select{font-family:var(--f-txt)}
         <div class="chips" id="g-piso-elevado">
           <div class="chip" data-g="piso-elevado" data-show="piso-elevado-wrap" data-excl="1">SIM</div>
           <div class="chip" data-g="piso-elevado" data-excl="1">NÃO</div>
+          <div class="chip" data-g="piso-elevado" data-excl="1">A VERIFICAR</div>
         </div>
         <div class="cond-field" id="piso-elevado-wrap" style="display:none;margin-top:8px">
           <textarea id="piso-elevado-info" rows="3" placeholder="MATERIAL, ESTADO DE CONSERVAÇÃO, É EM TODO O IMÓVEL OU PARCIAL?..." spellcheck="true" lang="pt-BR"></textarea>
@@ -975,14 +1004,14 @@ input,textarea,select{font-family:var(--f-txt)}
       <div class="field"><label>Proteção geral na entrada (disjuntor / fusível)</label><input type="text" id="el-protecao" placeholder="EX: DISJUNTOR 200A"></div>
       <div class="field"><label>Tensão elétrica da unidade</label>
         <div class="chips" id="g-el-tensao">
-          <div class="chip" data-g="el-tensao">127/220V</div>
-          <div class="chip" data-g="el-tensao">220/380V</div>
+          <div class="chip" data-g="el-tensao">220/127 V</div>
+          <div class="chip" data-g="el-tensao">380/220 V</div>
           <div class="chip" data-g="el-tensao" data-other="el-tensao-other">OUTRO</div>
         </div>
         <div class="other-input" id="el-tensao-other"><input type="text" placeholder="ESPECIFIQUE"></div>
       </div>
       <div class="field">
-        <div class="mrow"><div class="mrow-label">Possui gerador?</div><div class="mchips"><div class="mchip" data-g="el-gerador" data-show="el-gerador-wrap" data-excl="1">SIM</div><div class="mchip" data-g="el-gerador" data-excl="1">NÃO</div></div></div>
+        <div class="mrow"><div class="mrow-label">Possui gerador?</div><div class="mchips"><div class="mchip" data-g="el-gerador" data-show="el-gerador-wrap" data-excl="1">SIM</div><div class="mchip" data-g="el-gerador" data-excl="1">NÃO</div><div class="mchip" data-g="el-gerador" data-excl="1">A VERIFICAR</div></div></div>
         <div class="cond-field" id="el-gerador-wrap" style="display:none;margin-top:8px">
           <input type="text" id="el-gerador-pot" placeholder="POTÊNCIA — EX: 150 KVA">
           <div style="margin-top:8px">
@@ -996,7 +1025,7 @@ input,textarea,select{font-family:var(--f-txt)}
         </div>
       </div>
       <div class="field">
-        <div class="mrow"><div class="mrow-label">SPDA (proteção contra descargas atmosféricas)?</div><div class="mchips"><div class="mchip" data-g="el-spda" data-show="el-aprov-wrap" data-excl="1">SIM</div><div class="mchip" data-g="el-spda" data-excl="1">NÃO</div><div class="mchip" data-g="el-spda" data-excl="1">N/A</div></div></div>
+        <div class="mrow"><div class="mrow-label">SPDA (proteção contra descargas atmosféricas)?</div><div class="mchips"><div class="mchip" data-g="el-spda" data-show="el-aprov-wrap" data-excl="1">SIM</div><div class="mchip" data-g="el-spda" data-excl="1">NÃO</div><div class="mchip" data-g="el-spda" data-excl="1">A VERIFICAR</div><div class="mchip" data-g="el-spda" data-excl="1">N/A</div></div></div>
         <div class="cond-field" id="el-aprov-wrap" style="display:none;margin-top:8px">
           <div class="mrow-label" style="font-size:11px;font-weight:700;color:var(--cinza-texto);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">Infraestrutura aproveitável?</div>
           <div class="mchips"><div class="mchip" data-g="el-aprov">SIM</div><div class="mchip" data-g="el-aprov">PARCIAL</div><div class="mchip" data-g="el-aprov">NÃO</div></div>
@@ -1015,7 +1044,7 @@ input,textarea,select{font-family:var(--f-txt)}
     <div class="card-header"><i class="ti ti-droplet" aria-hidden="true"></i>Instalação Hidráulica</div>
     <div class="card-body">
       <div class="field">
-        <div class="mrow"><div class="mrow-label">Possui reservatório?</div><div class="mchips"><div class="mchip" data-g="hi-reserv" data-show="hi-reserv-wrap" data-excl="1">SIM</div><div class="mchip" data-g="hi-reserv" data-excl="1">NÃO</div></div></div>
+        <div class="mrow"><div class="mrow-label">Possui reservatório?</div><div class="mchips"><div class="mchip" data-g="hi-reserv" data-show="hi-reserv-wrap" data-excl="1">SIM</div><div class="mchip" data-g="hi-reserv" data-excl="1">NÃO</div><div class="mchip" data-g="hi-reserv" data-excl="1">A VERIFICAR</div></div></div>
         <div class="cond-field" id="hi-reserv-wrap" style="display:none;margin-top:8px">
           <input type="text" id="hi-reserv-info" placeholder="CAPACIDADE E MATERIAL — EX: 5.000L — POLIPROPILENO">
           <div style="margin-top:8px">
@@ -1025,7 +1054,7 @@ input,textarea,select{font-family:var(--f-txt)}
         </div>
       </div>
       <div class="field">
-        <div class="mrow"><div class="mrow-label">Possui hidrômetro?</div><div class="mchips"><div class="mchip" data-g="hi-hidrometro" data-show="hi-hidro-wrap" data-excl="1">SIM</div><div class="mchip" data-g="hi-hidrometro" data-excl="1">NÃO</div></div></div>
+        <div class="mrow"><div class="mrow-label">Possui hidrômetro?</div><div class="mchips"><div class="mchip" data-g="hi-hidrometro" data-show="hi-hidro-wrap" data-excl="1">SIM</div><div class="mchip" data-g="hi-hidrometro" data-excl="1">NÃO</div><div class="mchip" data-g="hi-hidrometro" data-excl="1">A VERIFICAR</div></div></div>
         <div class="cond-field" id="hi-hidro-wrap" style="display:none;margin-top:8px">
           <input type="text" id="hi-hidrometro-num" placeholder="NUMERAÇÃO DO HIDRÔMETRO">
           <div style="margin-top:8px">
@@ -1035,14 +1064,14 @@ input,textarea,select{font-family:var(--f-txt)}
         </div>
       </div>
       <div class="field">
-        <div class="mrow"><div class="mrow-label">Possui captação de água pluvial?</div><div class="mchips"><div class="mchip" data-g="hi-pluvial" data-show="hi-pluvial-wrap" data-excl="1">SIM</div><div class="mchip" data-g="hi-pluvial" data-excl="1">NÃO</div><div class="mchip" data-g="hi-pluvial" data-excl="1">N/A</div></div></div>
+        <div class="mrow"><div class="mrow-label">Possui captação de água pluvial?</div><div class="mchips"><div class="mchip" data-g="hi-pluvial" data-show="hi-pluvial-wrap" data-excl="1">SIM</div><div class="mchip" data-g="hi-pluvial" data-excl="1">NÃO</div><div class="mchip" data-g="hi-pluvial" data-excl="1">A VERIFICAR</div><div class="mchip" data-g="hi-pluvial" data-excl="1">N/A</div></div></div>
         <div class="cond-field" id="hi-pluvial-wrap" style="display:none;margin-top:8px">
           <div class="ac-sub-lbl">Aproveitável?</div>
           <div class="mchips"><div class="mchip" data-g="hi-pluvial-aprov">SIM</div><div class="mchip" data-g="hi-pluvial-aprov">PARCIAL</div><div class="mchip" data-g="hi-pluvial-aprov">NÃO</div></div>
         </div>
       </div>
       <div class="field">
-        <div class="mrow"><div class="mrow-label">Possui caixa de esgoto e gordura?</div><div class="mchips"><div class="mchip" data-g="hi-esgoto" data-show="hi-esgoto-wrap" data-excl="1">SIM</div><div class="mchip" data-g="hi-esgoto" data-excl="1">NÃO</div><div class="mchip" data-g="hi-esgoto" data-excl="1">N/A</div></div></div>
+        <div class="mrow"><div class="mrow-label">Possui caixa de esgoto e gordura?</div><div class="mchips"><div class="mchip" data-g="hi-esgoto" data-show="hi-esgoto-wrap" data-excl="1">SIM</div><div class="mchip" data-g="hi-esgoto" data-excl="1">NÃO</div><div class="mchip" data-g="hi-esgoto" data-excl="1">A VERIFICAR</div><div class="mchip" data-g="hi-esgoto" data-excl="1">N/A</div></div></div>
         <div class="cond-field" id="hi-esgoto-wrap" style="display:none;margin-top:8px">
           <div class="ac-sub-lbl">Aproveitável?</div>
           <div class="mchips"><div class="mchip" data-g="hi-esgoto-aprov">SIM</div><div class="mchip" data-g="hi-esgoto-aprov">PARCIAL</div><div class="mchip" data-g="hi-esgoto-aprov">NÃO</div></div>
@@ -1061,7 +1090,7 @@ input,textarea,select{font-family:var(--f-txt)}
     <div class="card-header"><i class="ti ti-cylinder" aria-hidden="true"></i>Gases Medicinais</div>
     <div class="card-body">
       <div class="field">
-        <div class="mrow"><div class="mrow-label">Possui rede de gases medicinais?</div><div class="mchips"><div class="mchip" data-g="gas-rede" data-show="gas-rede-wrap" data-excl="1">SIM</div><div class="mchip" data-g="gas-rede" data-excl="1">NÃO</div><div class="mchip" data-g="gas-rede" data-excl="1">N/A</div></div></div>
+        <div class="mrow"><div class="mrow-label">Possui rede de gases medicinais?</div><div class="mchips"><div class="mchip" data-g="gas-rede" data-show="gas-rede-wrap" data-excl="1">SIM</div><div class="mchip" data-g="gas-rede" data-excl="1">NÃO</div><div class="mchip" data-g="gas-rede" data-excl="1">A VERIFICAR</div><div class="mchip" data-g="gas-rede" data-excl="1">N/A</div></div></div>
         <div class="cond-field" id="gas-rede-wrap" style="display:none;margin-top:8px">
           <textarea id="gas-tipos" rows="2" placeholder="QUAIS GASES? EX: O2, AR COMPRIMIDO, VÁCUO..." spellcheck="true" lang="pt-BR"></textarea>
           <div style="margin-top:8px">
@@ -1071,7 +1100,7 @@ input,textarea,select{font-family:var(--f-txt)}
         </div>
       </div>
       <div class="field">
-        <div class="mrow"><div class="mrow-label">Possui central de gases?</div><div class="mchips"><div class="mchip" data-g="gas-central" data-show="gas-central-wrap" data-excl="1">SIM</div><div class="mchip" data-g="gas-central" data-excl="1">NÃO</div><div class="mchip" data-g="gas-central" data-excl="1">N/A</div></div></div>
+        <div class="mrow"><div class="mrow-label">Possui central de gases?</div><div class="mchips"><div class="mchip" data-g="gas-central" data-show="gas-central-wrap" data-excl="1">SIM</div><div class="mchip" data-g="gas-central" data-excl="1">NÃO</div><div class="mchip" data-g="gas-central" data-excl="1">A VERIFICAR</div><div class="mchip" data-g="gas-central" data-excl="1">N/A</div></div></div>
         <div class="cond-field" id="gas-central-wrap" style="display:none;margin-top:8px">
           <input type="text" id="gas-central-local" placeholder="LOCALIZAÇÃO — EX: ÁREA TÉCNICA — SUBSOLO">
           <div style="margin-top:8px">
@@ -1093,7 +1122,7 @@ input,textarea,select{font-family:var(--f-txt)}
     <div class="card-header"><i class="ti ti-wind" aria-hidden="true"></i>Climatização e Ventilação</div>
     <div class="card-body">
       <div class="field">
-        <div class="mrow"><div class="mrow-label">Possui sistema HVAC?</div><div class="mchips"><div class="mchip" data-g="hv-existe" data-show="hv-existe-wrap" data-excl="1">SIM</div><div class="mchip" data-g="hv-existe" data-excl="1">NÃO</div></div></div>
+        <div class="mrow"><div class="mrow-label">Possui sistema HVAC?</div><div class="mchips"><div class="mchip" data-g="hv-existe" data-show="hv-existe-wrap" data-excl="1">SIM</div><div class="mchip" data-g="hv-existe" data-excl="1">NÃO</div><div class="mchip" data-g="hv-existe" data-excl="1">A VERIFICAR</div></div></div>
         <div class="cond-field" id="hv-existe-wrap" style="display:none;margin-top:8px">
           <div class="ac-sub-lbl">Tipo do sistema</div>
           <div class="mchips" id="g-hv-tipo">
@@ -1108,21 +1137,21 @@ input,textarea,select{font-family:var(--f-txt)}
         </div>
       </div>
       <div class="field">
-        <div class="mrow"><div class="mrow-label">Possui saídas de exaustão na fachada / cobertura?</div><div class="mchips"><div class="mchip" data-g="hv-exaust" data-show="hv-exaust-aprov" data-excl="1">SIM</div><div class="mchip" data-g="hv-exaust" data-excl="1">NÃO</div></div></div>
+        <div class="mrow"><div class="mrow-label">Possui saídas de exaustão na fachada / cobertura?</div><div class="mchips"><div class="mchip" data-g="hv-exaust" data-show="hv-exaust-aprov" data-excl="1">SIM</div><div class="mchip" data-g="hv-exaust" data-excl="1">NÃO</div><div class="mchip" data-g="hv-exaust" data-excl="1">A VERIFICAR</div></div></div>
         <div class="cond-field" id="hv-exaust-aprov" style="display:none;margin-top:8px">
           <div class="ac-sub-lbl">Aproveitável?</div>
           <div class="mchips"><div class="mchip" data-g="hv-exaust-aprov-v">SIM</div><div class="mchip" data-g="hv-exaust-aprov-v">PARCIAL</div><div class="mchip" data-g="hv-exaust-aprov-v">NÃO</div></div>
         </div>
       </div>
       <div class="field">
-        <div class="mrow"><div class="mrow-label">Possui sistema de renovação de ar?</div><div class="mchips"><div class="mchip" data-g="hv-renovacao" data-show="hv-renovacao-aprov" data-excl="1">SIM</div><div class="mchip" data-g="hv-renovacao" data-excl="1">NÃO</div></div></div>
+        <div class="mrow"><div class="mrow-label">Possui sistema de renovação de ar?</div><div class="mchips"><div class="mchip" data-g="hv-renovacao" data-show="hv-renovacao-aprov" data-excl="1">SIM</div><div class="mchip" data-g="hv-renovacao" data-excl="1">NÃO</div><div class="mchip" data-g="hv-renovacao" data-excl="1">A VERIFICAR</div></div></div>
         <div class="cond-field" id="hv-renovacao-aprov" style="display:none;margin-top:8px">
           <div class="ac-sub-lbl">Aproveitável?</div>
           <div class="mchips"><div class="mchip" data-g="hv-renovacao-aprov-v">SIM</div><div class="mchip" data-g="hv-renovacao-aprov-v">PARCIAL</div><div class="mchip" data-g="hv-renovacao-aprov-v">NÃO</div></div>
         </div>
       </div>
       <div class="field">
-        <div class="mrow"><div class="mrow-label">Possui sistema de exaustão?</div><div class="mchips"><div class="mchip" data-g="hv-sist-exaust" data-show="hv-sist-exaust-aprov" data-excl="1">SIM</div><div class="mchip" data-g="hv-sist-exaust" data-excl="1">NÃO</div></div></div>
+        <div class="mrow"><div class="mrow-label">Possui sistema de exaustão?</div><div class="mchips"><div class="mchip" data-g="hv-sist-exaust" data-show="hv-sist-exaust-aprov" data-excl="1">SIM</div><div class="mchip" data-g="hv-sist-exaust" data-excl="1">NÃO</div><div class="mchip" data-g="hv-sist-exaust" data-excl="1">A VERIFICAR</div></div></div>
         <div class="cond-field" id="hv-sist-exaust-aprov" style="display:none;margin-top:8px">
           <div class="ac-sub-lbl">Aproveitável?</div>
           <div class="mchips"><div class="mchip" data-g="hv-sist-exaust-aprov-v">SIM</div><div class="mchip" data-g="hv-sist-exaust-aprov-v">PARCIAL</div><div class="mchip" data-g="hv-sist-exaust-aprov-v">NÃO</div></div>
@@ -1142,7 +1171,7 @@ input,textarea,select{font-family:var(--f-txt)}
     <div class="card-body">
       <div class="mrow"><div class="mrow-label">Situação regular perante o Corpo de Bombeiros?</div><div class="mchips"><div class="mchip" data-g="ci-regular">SIM</div><div class="mchip" data-g="ci-regular">NÃO</div><div class="mchip" data-g="ci-regular">A VERIFICAR</div></div></div>
       <div class="field">
-        <div class="mrow"><div class="mrow-label">Possui instalações de combate a incêndio?</div><div class="mchips"><div class="mchip" data-g="ci-existe" data-show="ci-existe-wrap" data-excl="1">SIM</div><div class="mchip" data-g="ci-existe" data-excl="1">NÃO</div></div></div>
+        <div class="mrow"><div class="mrow-label">Possui instalações de combate a incêndio?</div><div class="mchips"><div class="mchip" data-g="ci-existe" data-show="ci-existe-wrap" data-excl="1">SIM</div><div class="mchip" data-g="ci-existe" data-excl="1">NÃO</div><div class="mchip" data-g="ci-existe" data-excl="1">A VERIFICAR</div></div></div>
         <div class="cond-field" id="ci-existe-wrap" style="display:none;margin-top:8px">
           <div class="ac-sub-lbl">Tipos de instalação</div>
           <div class="mchips" id="g-ci-tipo">
@@ -1156,12 +1185,12 @@ input,textarea,select{font-family:var(--f-txt)}
           <div class="mchips"><div class="mchip" data-g="ci-tipo-aprov">SIM</div><div class="mchip" data-g="ci-tipo-aprov">PARCIAL</div><div class="mchip" data-g="ci-tipo-aprov">NÃO</div></div>
         </div>
       </div>
-      <div class="mrow"><div class="mrow-label">Possui sinalização de emergência?</div><div class="mchips"><div class="mchip" data-g="ci-sinalizacao">SIM</div><div class="mchip" data-g="ci-sinalizacao">NÃO</div></div></div>
+      <div class="mrow"><div class="mrow-label">Possui sinalização de emergência?</div><div class="mchips"><div class="mchip" data-g="ci-sinalizacao">SIM</div><div class="mchip" data-g="ci-sinalizacao">NÃO</div><div class="mchip" data-g="ci-sinalizacao">A VERIFICAR</div></div></div>
       <div class="mrow"><div class="mrow-label">Rota de fuga vertical adequada?</div><div class="mchips"><div class="mchip" data-g="ci-rota-fuga">SIM</div><div class="mchip" data-g="ci-rota-fuga">NÃO</div><div class="mchip" data-g="ci-rota-fuga">A VERIFICAR</div></div></div>
-      <div class="mrow"><div class="mrow-label">As portas de acesso abrem no sentido da rota de fuga?</div><div class="mchips"><div class="mchip" data-g="ci-portas">SIM</div><div class="mchip" data-g="ci-portas">NÃO</div></div></div>
+      <div class="mrow"><div class="mrow-label">As portas de acesso abrem no sentido da rota de fuga?</div><div class="mchips"><div class="mchip" data-g="ci-portas">SIM</div><div class="mchip" data-g="ci-portas">NÃO</div><div class="mchip" data-g="ci-portas">A VERIFICAR</div></div></div>
       <div class="field"><label>Dimensão do vão das portas de acesso</label><input type="text" id="ci-portas-dim" placeholder="EX: 2 PORTAS — 1,10M DE VÃO"></div>
       <div class="field">
-        <div class="mrow"><div class="mrow-label">Possui corrimão?</div><div class="mchips"><div class="mchip" data-g="ci-corrimao-tem" data-show="ci-corrimao-wrap" data-excl="1">SIM</div><div class="mchip" data-g="ci-corrimao-tem" data-excl="1">NÃO</div><div class="mchip" data-g="ci-corrimao-tem" data-excl="1">N/A</div></div></div>
+        <div class="mrow"><div class="mrow-label">Possui corrimão?</div><div class="mchips"><div class="mchip" data-g="ci-corrimao-tem" data-show="ci-corrimao-wrap" data-excl="1">SIM</div><div class="mchip" data-g="ci-corrimao-tem" data-excl="1">NÃO</div><div class="mchip" data-g="ci-corrimao-tem" data-excl="1">A VERIFICAR</div><div class="mchip" data-g="ci-corrimao-tem" data-excl="1">N/A</div></div></div>
         <div class="cond-field" id="ci-corrimao-wrap" style="display:none;margin-top:8px">
           <div class="ac-sub-lbl">Material</div>
           <div class="mchips">
@@ -1177,7 +1206,7 @@ input,textarea,select{font-family:var(--f-txt)}
         </div>
       </div>
       <div class="field">
-        <div class="mrow"><div class="mrow-label">Possui guarda-corpo?</div><div class="mchips"><div class="mchip" data-g="ci-guardacorpo-tem" data-show="ci-guardacorpo-wrap" data-excl="1">SIM</div><div class="mchip" data-g="ci-guardacorpo-tem" data-excl="1">NÃO</div><div class="mchip" data-g="ci-guardacorpo-tem" data-excl="1">N/A</div></div></div>
+        <div class="mrow"><div class="mrow-label">Possui guarda-corpo?</div><div class="mchips"><div class="mchip" data-g="ci-guardacorpo-tem" data-show="ci-guardacorpo-wrap" data-excl="1">SIM</div><div class="mchip" data-g="ci-guardacorpo-tem" data-excl="1">NÃO</div><div class="mchip" data-g="ci-guardacorpo-tem" data-excl="1">A VERIFICAR</div><div class="mchip" data-g="ci-guardacorpo-tem" data-excl="1">N/A</div></div></div>
         <div class="cond-field" id="ci-guardacorpo-wrap" style="display:none;margin-top:8px">
           <div class="ac-sub-lbl">Material</div>
           <div class="mchips">
@@ -1192,8 +1221,8 @@ input,textarea,select{font-family:var(--f-txt)}
           <div class="mchips"><div class="mchip" data-g="ci-guardacorpo-aprov">SIM</div><div class="mchip" data-g="ci-guardacorpo-aprov">PARCIAL</div><div class="mchip" data-g="ci-guardacorpo-aprov">NÃO</div></div>
         </div>
       </div>
-      <div class="mrow"><div class="mrow-label">Largura da escada ≥ 1,10 m?</div><div class="mchips"><div class="mchip" data-g="ci-larg-esc">SIM</div><div class="mchip" data-g="ci-larg-esc">NÃO</div><div class="mchip" data-g="ci-larg-esc">N/A</div></div></div>
-      <div class="field"><label>Comentários — Incêndio</label><textarea id="obs-incendio" rows="2" placeholder="OUTRAS INFORMAÇÕES RELEVANTES..." spellcheck="true" lang="pt-BR"></textarea></div>
+      <div class="mrow"><div class="mrow-label">Largura da escada ≥ 1,10 m?</div><div class="mchips"><div class="mchip" data-g="ci-larg-esc">SIM</div><div class="mchip" data-g="ci-larg-esc">NÃO</div><div class="mchip" data-g="ci-larg-esc">A VERIFICAR</div><div class="mchip" data-g="ci-larg-esc">N/A</div></div></div>
+      <div class="field"><label>Comentários — Combate a Incêndio</label><textarea id="obs-incendio" rows="2" placeholder="OUTRAS INFORMAÇÕES RELEVANTES..." spellcheck="true" lang="pt-BR"></textarea></div>
     </div>
   </div>
 </div>
@@ -1233,26 +1262,26 @@ input,textarea,select{font-family:var(--f-txt)}
       </div>
       <div class="field">
         <label>Grau de intervenção</label>
-        <div id="g-intervencao">
-          <div class="int-card" data-v="POUCA INTERVENÇÃO" onclick="selectIntervencao(this)">
-            <div class="int-top"><div class="int-dot"></div><div class="ic-label">Pouca Intervenção</div></div>
+        <div id="g-intervencao" data-campo="intervencao">
+          <div class="int-card" data-n="1" data-v="POUCA INTERVENÇÃO" onclick="selectIntervencao(this)">
+            <div class="int-top"><div class="int-dot"></div><div class="ic-label">Baixo</div></div>
             <div class="ic-desc">Poucas demolições, aproveitamento alto, instalações boas</div>
           </div>
-          <div class="int-card" data-v="MÉDIA INTERVENÇÃO" onclick="selectIntervencao(this)">
-            <div class="int-top"><div class="int-dot"></div><div class="ic-label">Média Intervenção</div></div>
+          <div class="int-card" data-n="2" data-v="MÉDIA INTERVENÇÃO" onclick="selectIntervencao(this)">
+            <div class="int-top"><div class="int-dot"></div><div class="ic-label">Médio</div></div>
             <div class="ic-desc">Demolições parciais, aproveitamento moderado, ajustes em instalações</div>
           </div>
-          <div class="int-card" data-v="ALTA INTERVENÇÃO" onclick="selectIntervencao(this)">
-            <div class="int-top"><div class="int-dot"></div><div class="ic-label">Alta Intervenção</div></div>
+          <div class="int-card" data-n="3" data-v="ALTA INTERVENÇÃO" onclick="selectIntervencao(this)">
+            <div class="int-top"><div class="int-dot"></div><div class="ic-label">Alto</div></div>
             <div class="ic-desc">Grandes demolições, instalações a refazer, adaptações estruturais</div>
           </div>
         </div>
       </div>
-      <div class="mrow"><div class="mrow-label">Parecer técnico</div><div class="mchips"><div class="mchip" data-g="parecer-visita" data-excl="1">VIÁVEL</div><div class="mchip" data-g="parecer-visita" data-excl="1">VIÁVEL COM RESSALVAS</div><div class="mchip" data-g="parecer-visita" data-excl="1">INVIÁVEL</div></div></div>
       <div class="field"><label>Justificativa da intervenção</label><textarea id="just-cx" rows="2" placeholder="EX: P.D. DUPLO EXIGE FIXAÇÃO REFORÇADA..." spellcheck="true" lang="pt-BR"></textarea></div>
+      <div class="mrow"><div class="mrow-label">Parecer técnico</div><div class="mchips"><div class="mchip" data-g="parecer-visita" data-excl="1">VIÁVEL</div><div class="mchip" data-g="parecer-visita" data-excl="1">VIÁVEL COM RESSALVAS</div><div class="mchip" data-g="parecer-visita" data-excl="1">INVIÁVEL</div></div></div>
       <div class="field"><label>Programa pretendido</label><textarea id="capacidade" rows="3" placeholder="EX: 13 CONSULTÓRIOS, 8 SALAS DE EXAME..." spellcheck="true" lang="pt-BR"></textarea></div>
       <div class="field"><label>Programa viável</label><textarea id="prog-viavel" rows="2" placeholder="O QUE CABE DE FATO NO IMÓVEL. EX: 9 CONSULTÓRIOS" spellcheck="true" lang="pt-BR"></textarea></div>
-      <div class="mrow"><div class="mrow-label">A área comporta o programa pretendido?</div><div class="mchips"><div class="mchip" data-g="area-programa" data-excl="1">SIM</div><div class="mchip" data-g="area-programa" data-excl="1">PARCIALMENTE</div><div class="mchip" data-g="area-programa" data-excl="1">NÃO</div></div></div>
+      <div class="mrow"><div class="mrow-label">A área comporta o programa pretendido?</div><div class="mchips"><div class="mchip" data-g="area-programa" data-excl="1">SIM</div><div class="mchip" data-g="area-programa" data-excl="1">PARCIAL</div><div class="mchip" data-g="area-programa" data-excl="1">NÃO</div></div></div>
       <div class="field"><label>Parecer final</label><textarea id="parecer-final" rows="3" placeholder="SÍNTESE DA AVALIAÇÃO PARA O RELATÓRIO..." spellcheck="true" lang="pt-BR"></textarea></div>
     </div>
   </div>
@@ -1292,12 +1321,12 @@ input,textarea,select{font-family:var(--f-txt)}
           <div class="chip" data-g="pronto-envio" data-show="pronto-envio-nao-wrap" data-excl="1">NÃO, SALVAR PARA CONTINUAR DEPOIS</div>
         </div>
         <div class="cond-field" id="pronto-envio-sim-wrap" style="display:none;margin-top:10px">
-          <button class="btn-export-inline" onclick="gerarPDF()">📄 Gerar PDF</button>
-          <button class="btn-export-inline apr-gerar" style="margin-top:8px" onclick="abrirApresentacao()">📊 Gerar apresentação para a diretoria</button>
+          <button class="btn-export-inline" onclick="gerarPDF()">Gerar PDF</button>
+          <button class="btn-export-inline apr-gerar" style="margin-top:8px" onclick="abrirApresentacao()">Gerar apresentação para a diretoria</button>
         </div>
         <div class="cond-field" id="pronto-envio-nao-wrap" style="display:none;margin-top:10px">
           <p style="font-size:12px;color:#1a7c40;font-weight:600;background:#e6f6eb;padding:10px 12px;border-radius:8px;border-left:3px solid #1a7c40;text-transform:uppercase;line-height:1.5">✓ DADOS SALVOS NESTE NAVEGADOR. VOLTE QUANDO QUISER PARA CONTINUAR. VOCÊ TAMBÉM PODE EXPORTAR UM ARQUIVO DE RASCUNHO PARA CONTINUAR EM OUTRO APARELHO.</p>
-          <button class="btn-export-inline" style="background:var(--azul-claro);color:#002855;margin-top:8px" onclick="exportarRascunho()">💾 Exportar rascunho (arquivo)</button>
+          <button class="btn-export-inline" style="background:var(--azul-claro);color:#002855;margin-top:8px" onclick="exportarRascunho()">Exportar rascunho (arquivo)</button>
         </div>
       </div>
     </div>
@@ -1472,7 +1501,7 @@ input,textarea,select{font-family:var(--f-txt)}
   <button class="btn-back" id="btn-back" onclick="navVoltar()">← INÍCIO</button>
   <button id="btn-mapa" onclick="abrirMapa()" aria-label="Mapa da vistoria"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z"/></svg></button>
   <button class="btn-next" id="btn-next" onclick="navTo(1)">Próximo →</button>
-  <button class="btn-export" id="btn-export" onclick="gerarPDF()">📄 Gerar PDF</button>
+  <button class="btn-export" id="btn-export" onclick="gerarPDF()">Gerar PDF</button>
 </div>
 
 <script>
@@ -1504,7 +1533,10 @@ function capturarEstadoCompleto(){
   };
 }
 /* respostas que mudaram de nome: rascunhos antigos continuam abrindo com o botão certo marcado */
-const CHIP_ANTIGO={'rm-veredito':{'SIM':'VIÁVEL','SIM COM RESSALVAS':'VIÁVEL COM RESSALVAS','NÃO':'INVIÁVEL'}};
+const CHIP_ANTIGO={'rm-veredito':{'SIM':'VIÁVEL','SIM COM RESSALVAS':'VIÁVEL COM RESSALVAS','NÃO':'INVIÁVEL'},
+  'area-programa':{'PARCIALMENTE':'PARCIAL'},
+  'el-tensao':{'127/220V':'220/127 V','220/380V':'380/220 V'},
+  'rm-el-tensao-unidade':{'220/127':'220/127 V','380/220':'380/220 V'}};
 function aplicarEstadoCompleto(estado){
   if(!estado)return false;
   try{
@@ -1551,6 +1583,19 @@ function aplicarEstadoCompleto(estado){
         renderFotos();
       }
       Object.assign(D,estado.D||{});
+      Object.keys(CHIP_ANTIGO).forEach(g=>{if(document.querySelector(`[data-g="${g}"].sel`))collectG(g);});   /* grava o nome novo da resposta */
+      /* os pavimentos são remontados já com tudo o que foi guardado: quantidade certa, acabamentos marcados e observações */
+      if(getPavCount()){
+        rebuildPavSection();
+        if(estado.camposTexto)Object.keys(estado.camposTexto).forEach(id=>{
+          if(!/^(pav-name-|pd-pav|area-pav|obs-tipo-p|obs-ac-p)/.test(id))return;
+          const el=document.getElementById(id),v=estado.camposTexto[id];
+          if(el&&v&&!el.value)el.value=v;
+        });
+        for(let p=1;p<=getPavCount();p++)renamePavHeader(p);
+      }
+      if(typeof atualizarProjLbl==='function')atualizarProjLbl();   /* nome do projeto no topo */
+      marcarGraus();
       if(typeof atualizarAlertasNumericosRM==='function')atualizarAlertasNumericosRM();
       if(typeof atualizarImpedVisita==='function'){atualizarImpedVisita();if(estado.camposTexto)VISITA_IMPED.forEach(a=>{const t=document.getElementById(a.id+'-just');if(t&&estado.camposTexto[a.id+'-just']!=null)t.value=estado.camposTexto[a.id+'-just'];});}
       autoResizeAllTextareas();
@@ -1565,9 +1610,17 @@ function salvarRascunhoAutomatico(){
   try{
     const estado=capturarEstadoCompleto();
     localStorage.setItem(STORAGE_KEY,JSON.stringify(estado));
+    marcarSalvo(true);
   }catch(err){
     console.warn('Não foi possível salvar automaticamente (armazenamento cheio ou indisponível):',err);
+    marcarSalvo(false);
   }
+}
+/* mostra no topo a hora do último salvamento neste aparelho */
+function marcarSalvo(ok){
+  const el=document.getElementById('salvo-ind');if(!el)return;
+  el.classList.toggle('falha',!ok);
+  el.textContent=ok?'Salvo às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'Não foi possível salvar';
 }
 function carregarRascunhoSalvo(){
   try{
@@ -1709,46 +1762,117 @@ function getPavNames(){
   for(let i=1;i<=n;i++){const el=document.getElementById(`pav-name-${i}`);names.push(el&&el.value.trim()?el.value.trim().toUpperCase():`PAVIMENTO ${i}`);}
   return names;
 }
+var _pavAberto=1;
+function pavMarcado(g,o){const v=D[g];return Array.isArray(v)?v.includes(o):v===o;}
 function rebuildPavSection(){
   const n=getPavCount();
   const sec=document.getElementById('pav-names-section');
-  if(!n){sec.style.display='none';document.getElementById('pav-names-inputs').innerHTML='';return;}
+  const caixa=document.getElementById('pav-names-inputs');
+  if(!n){sec.style.display='none';caixa.innerHTML='';return;}
   sec.style.display='block';
-  const names=getPavNames();
+  /* o que já estava escrito nas observações volta para o lugar depois de remontar */
+  const escritos={};
+  caixa.querySelectorAll('textarea[id]').forEach(t=>{if(t.value)escritos[t.id]=t.value;});
+  if(_pavAberto>n)_pavAberto=1;
   const tipos=['Piso','Parede','Forro'];
   const opts={Piso:['PORCELANATO','CERÂMICA','VINÍLICO','CONCRETO','SEM ACABAMENTO','OUTRO'],Parede:['PINTURA','REVESTIMENTO','SEM ACABAMENTO','OUTRO'],Forro:['GESSO LISO','MINERAL','ACÚSTICO','PVC','SEM FORRO','OUTRO']};
+  const chips=(g,lista,multi)=>lista.map(o=>`<div class="mchip${pavMarcado(g,o)?' sel':''}" data-g="${g}"${multi?' data-multi="1"':''}>${o}</div>`).join('');
   let html='';
   for(let p=1;p<=n;p++){
-    const nm=names[p-1]||`PAVIMENTO ${p}`;
     const prevName=D[`pav-name-${p}`]||'';
     const prevPd=D[`pd-pav${p}`]||'';
-    html+=`<div class="pav-block">
-      <div class="pav-hdr">PAVIMENTO ${p}</div>
+    const aberto=p===_pavAberto;
+    html+=`<div class="pav-block${aberto?' aberto':''}" data-pav="${p}">
+      <button type="button" class="pav-hdr" onclick="abrirPav(${p})" aria-expanded="${aberto}"><span class="pav-tit">PAVIMENTO ${p}</span><span class="pav-nome"></span><span class="pav-cc"><span class="pav-n"></span><i class="seta">▾</i></span></button>
       <div class="pav-body">
         <div class="field"><label>Nome do pavimento</label><input type="text" id="pav-name-${p}" value="${prevName}" placeholder="EX: TÉRREO, SUBSOLO..." oninput="D['pav-name-${p}']=this.value.toUpperCase();renamePavHeader(${p})"></div>
-        <div class="field"><label>Área do pavimento (m²)</label><input type="number" id="area-pav${p}" value="${D[`area-pav${p}`]||''}" placeholder="EX: 450" step="0.01" oninput="D['area-pav${p}']=this.value"></div>
-        <div class="field"><label>Pé-direito (m)</label><input type="number" id="pd-pav${p}" value="${prevPd}" placeholder="EX: 3,20" step="0.01" oninput="D['pd-pav${p}']=this.value"></div>`;
+        <div class="field"><label>Área do pavimento (m²)</label><input type="number" inputmode="decimal" id="area-pav${p}" value="${D[`area-pav${p}`]||''}" placeholder="EX: 450" step="0.01" oninput="D['area-pav${p}']=this.value"></div>
+        <div class="field"><label>Pé-direito (m)</label><input type="number" inputmode="decimal" id="pd-pav${p}" value="${prevPd}" placeholder="EX: 3,20" step="0.01" oninput="D['pd-pav${p}']=this.value"></div>`;
+    if(p>1)html+=`<button type="button" class="pav-acao" onclick="copiarAcabamentos(${p})">Copiar os acabamentos do pavimento ${p-1}</button>`;
     tipos.forEach(t=>{
       const gT=`ac-p${p}-${t.toLowerCase()}-tipo`,gC=`ac-p${p}-${t.toLowerCase()}-cond`,gA=`ac-p${p}-${t.toLowerCase()}-aprov`;
       html+=`<div><div class="ac-sub-lbl">${t}</div>
-        <div class="ac-row"><span class="ac-row-lbl">Tipo</span><div class="mchips">${opts[t].map(o=>`<div class="mchip" data-g="${gT}" data-multi="1">${o}</div>`).join('')}</div></div>
-        <div class="ac-row"><span class="ac-row-lbl">Condição</span><div class="mchips">${(t==='Forro'?['RUIM','REGULAR','BOA','N/A']:['RUIM','REGULAR','BOA']).map(o=>`<div class="mchip" data-g="${gC}">${o}</div>`).join('')}</div></div>
-        <div class="ac-row"><span class="ac-row-lbl">Aproveitável</span><div class="mchips">${(t==='Forro'?['SIM','PARCIAL','NÃO','N/A']:['SIM','PARCIAL','NÃO']).map(o=>`<div class="mchip" data-g="${gA}">${o}</div>`).join('')}</div></div>
+        <div class="ac-row"><span class="ac-row-lbl">Tipo</span><div class="mchips">${chips(gT,opts[t],true)}</div></div>
+        <div class="ac-row"><span class="ac-row-lbl">Condição</span><div class="mchips">${chips(gC,t==='Forro'?['RUIM','REGULAR','BOA','N/A']:['RUIM','REGULAR','BOA'])}</div></div>
+        <div class="ac-row"><span class="ac-row-lbl">Aproveitável</span><div class="mchips">${chips(gA,t==='Forro'?['SIM','PARCIAL','NÃO','N/A']:['SIM','PARCIAL','NÃO'])}</div></div>
         <textarea id="obs-tipo-p${p}-${t.toLowerCase()}" rows="2" placeholder="OBSERVAÇÕES SOBRE ${t.toUpperCase()} — PAV. ${p}..." style="margin-top:8px;width:100%;box-sizing:border-box" spellcheck="true"></textarea>
       </div>`;
     });
     html+=`<div class="field"><label>Observações do pavimento</label><textarea id="obs-ac-p${p}" rows="2" placeholder="OBS. ACABAMENTOS / PÉ-DIREITO — PAV. ${p}..." spellcheck="true" lang="pt-BR"></textarea></div>`;
+    if(p<n)html+=`<button type="button" class="pav-acao pav-prox" onclick="abrirPav(${p+1})">Ir para o pavimento ${p+1} →</button>`;
     html+=`</div></div>`;
   }
-  document.getElementById('pav-names-inputs').innerHTML=html;
+  caixa.innerHTML=html;
+  caixa.querySelectorAll('textarea[id]').forEach(t=>{const v=escritos[t.id]||D[t.id]||'';if(v)t.value=v;});
+  for(let p=1;p<=n;p++)renamePavHeader(p);
+  if(typeof marcarOpcionais==='function')marcarOpcionais();
+  if(typeof atualizarContadores==='function')atualizarContadores();
 }
+/* o nome digitado aparece no título do bloco, para achar o pavimento com os blocos fechados */
 function renamePavHeader(p){
-  // Atualiza apenas o valor em D; o header do bloco permanece "PAVIMENTO N" para estabilidade visual
+  const el=document.querySelector(`.pav-block[data-pav="${p}"] .pav-nome`);
+  const inp=document.getElementById(`pav-name-${p}`);
+  if(el)el.textContent=((inp&&inp.value)||D[`pav-name-${p}`]||'').trim().toUpperCase();
+}
+/* abre um pavimento e fecha os outros; tocar no que está aberto fecha */
+function abrirPav(p){
+  const blocos=[...document.querySelectorAll('#pav-names-inputs .pav-block')];
+  const alvo=blocos.find(b=>+b.dataset.pav===p);if(!alvo)return;
+  const fechar=alvo.classList.contains('aberto');
+  blocos.forEach(b=>{const ab=b===alvo&&!fechar;b.classList.toggle('aberto',ab);b.querySelector('.pav-hdr').setAttribute('aria-expanded',ab);});
+  _pavAberto=fechar?0:p;
+  if(typeof vibra==='function')vibra(6);
+  if(fechar)return;
+  alvo.querySelectorAll('textarea').forEach(t=>{if(typeof autoResizeTextarea==='function')autoResizeTextarea(t);});
+  setTimeout(()=>{
+    const topo=document.querySelector('.header');
+    const y=alvo.getBoundingClientRect().top+window.scrollY-(topo?topo.offsetHeight:0)-12;
+    window.scrollTo({top:Math.max(y,0),behavior:'smooth'});
+  },40);
+}
+function progressoPav(bloco){
+  let total=0,resp=0;const grupos=new Map();
+  bloco.querySelectorAll('.mchip[data-g]').forEach(c=>{const g=c.dataset.g;if(!grupos.has(g))grupos.set(g,false);if(c.classList.contains('sel'))grupos.set(g,true);});
+  grupos.forEach(v=>{total++;if(v)resp++;});
+  bloco.querySelectorAll('input[type=text],input[type=number]').forEach(e=>{total++;if((e.value||'').trim())resp++;});
+  return {resp,total};
+}
+function atualizarPavs(){
+  document.querySelectorAll('#pav-names-inputs .pav-block').forEach(b=>{
+    const p=progressoPav(b),n=b.querySelector('.pav-n');
+    if(n)n.textContent=p.resp+'/'+p.total;
+    b.classList.toggle('ok',p.total>0&&p.resp>=p.total);
+  });
+}
+/* repete no pavimento os acabamentos (tipo, condição e aproveitamento) do pavimento de cima da lista */
+function copiarAcabamentos(p){
+  const pares=[];
+  ['piso','parede','forro'].forEach(t=>['tipo','cond','aprov'].forEach(x=>pares.push([`ac-p${p-1}-${t}-${x}`,`ac-p${p}-${t}-${x}`])));
+  const vazio=v=>v==null||v===''||(Array.isArray(v)&&!v.length);
+  if(pares.every(([de])=>vazio(D[de]))){toastApp(`O pavimento ${p-1} ainda não tem acabamentos marcados.`);return;}
+  if(pares.some(([,para])=>!vazio(D[para]))&&!confirm(`Este pavimento já tem acabamentos marcados. Trocar pelos do pavimento ${p-1}?`))return;
+  pares.forEach(([de,para])=>{const v=D[de];D[para]=Array.isArray(v)?v.slice():v;});
+  _pavAberto=p;
+  rebuildPavSection();
+  toastApp(`Acabamentos copiados do pavimento ${p-1}. Ajuste o que for diferente.`);
+  if(typeof salvarRascunhoAutomatico==='function')setTimeout(salvarRascunhoAutomatico,400);
 }
 document.addEventListener('input',e=>{if(e.target.id==='pav-qtd')rebuildPavSection();});
 
 /* ── Intervenção ── */
-function selectIntervencao(el){document.querySelectorAll('.int-card').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');D['intervencao']=el.dataset.v;}
+/* o cartão marcado grava no campo indicado em data-campo (visita: intervencao · RM: rm-criticidade) */
+function selectIntervencao(el){
+  const grupo=el.parentElement;
+  grupo.querySelectorAll('.int-card').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel');
+  D[grupo.dataset.campo||'intervencao']=el.dataset.v;
+}
+/* a visita guarda o grau com o nome antigo; na tela e nos documentos sai BAIXO, MÉDIO ou ALTO */
+const GRAU_VISITA={'POUCA INTERVENÇÃO':'BAIXO','MÉDIA INTERVENÇÃO':'MÉDIO','ALTA INTERVENÇÃO':'ALTO'};
+function grauVisita(v){return GRAU_VISITA[v]||'';}
+function marcarGraus(){
+  document.querySelectorAll('[data-campo]').forEach(g=>{const v=D[g.dataset.campo];g.querySelectorAll('.int-card').forEach(c=>c.classList.toggle('sel',!!v&&c.dataset.v===v));});
+}
 
 /* ── Fotos ── */
 const FOTO_QUICK=['FACHADA','ACESSO PRINCIPAL','ACESSO SERVIÇOS','INTERIOR GERAL','CORREDOR','INSTALAÇÕES','BANHEIRO','ÁREA TÉCNICA','PLANTA / CROQUI','COBERTURA','ESTRUTURA'];
@@ -1882,17 +2006,17 @@ function navTo(dir){
   document.getElementById(S[cur]).classList.add('active');
   if(S[cur]==='s-resumo')buildResumo();
   if(S[cur]==='rm-s14')buildResultadoRM();
+  if(S[cur]==='rm-fim')buildResumoRM();
   updateNav();window.scrollTo(0,0);
   salvarRascunhoAutomatico();
 }
 function updateNav(){
   const S=secsAtual(),L=lblsAtual();
-  const pct=Math.round((cur/(S.length-1))*100);
-  document.getElementById('prog').style.width=pct+'%';
+  atualizarBarra();
   document.getElementById('prog-lbl').textContent=L[cur];
   document.getElementById('sec-ctr').textContent=(cur+1)+' / '+S.length;
   document.getElementById('btn-back').style.display=cur>0?'block':'none';
-  const last=S[cur]==='s-resumo'||S[cur]==='rm-s14';
+  const last=S[cur]==='s-resumo'||S[cur]==='rm-fim';
   document.getElementById('btn-next').style.display=last?'none':'block';
   document.getElementById('btn-export').style.display='none';
 }
@@ -1901,7 +2025,7 @@ function updateNav(){
 function buildResumo(){
   collectText();const R=D,n=getPavCount()||1,names=getPavNames();
   let pdStr='';for(let i=1;i<=n;i++){const v=R[`pd-pav${i}`];if(v)pdStr+=`${names[i-1]}: ${v}M  `;}
-  const colorMap={'POUCA INTERVENÇÃO':'tag-ok','SIM':'tag-ok','A VERIFICAR':'tag-warn','MÉDIA INTERVENÇÃO':'tag-warn','ALTA INTERVENÇÃO':'tag-danger','NÃO':'tag-danger','SEM ACESSIBILIDADE':'tag-danger'};
+  const colorMap={'BAIXO':'tag-ok','SIM':'tag-ok','A VERIFICAR':'tag-warn','MÉDIO':'tag-warn','ALTO':'tag-danger','NÃO':'tag-danger','SEM ACESSIBILIDADE':'tag-danger'};
   function row(l,v,highlight=false){const vEmpty=!v||(Array.isArray(v)&&!v.length);const vs=vEmpty?'—':(Array.isArray(v)?v.join(' / '):String(v));const display=highlight&&colorMap[vs]?`<span class="tag ${colorMap[vs]}">${vs}</span>`:vs;return`<div class="srow"><span class="slbl">${l}</span><span class="sval">${display}</span></div>`;}
   function card(title,...rows){return`<div class="sum-card"><div style="font-size:10px;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">${title}</div>${rows.join('')}</div>`;}
   let html='';
@@ -2084,7 +2208,7 @@ function buildResumo(){
   if(R['positivos'])html+=`<div class="sum-card"><div style="font-size:10px;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Pontos Positivos</div><p style="font-size:12px;color:#1a2740;line-height:1.6;text-transform:uppercase;white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere">${R['positivos']}</p></div>`;
   if(R['negativos'])html+=`<div class="sum-card"><div style="font-size:10px;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Pontos Negativos / Atenção</div><p style="font-size:12px;color:#1a2740;line-height:1.6;text-transform:uppercase;white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere">${R['negativos']}</p></div>`;
   html+=card('Análise Técnica',
-    row('INTERVENÇÃO ESTIMADA',R['intervencao'],true),
+    row('GRAU DE INTERVENÇÃO',grauVisita(R['intervencao']),true),
     row('JUSTIFICATIVA DA INTERVENÇÃO',R['just-cx']));
   if(R['capacidade'])html+=`<div class="sum-card"><div style="font-size:10px;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Programa Pretendido</div><p style="font-size:12px;color:#1a2740;line-height:1.6;text-transform:uppercase;white-space:pre-wrap">${R['capacidade']}</p></div>`;
 
@@ -2354,7 +2478,7 @@ function aprRascunhoResumo(){
   const eas=aprLista(R['tipo-eas']).filter(x=>x!=='OUTRO');
   if(R['tipo-eas-other'])eas.push(R['tipo-eas-other']);
   if(eas.length)partes.push('O uso pretendido é '+eas.join(', ')+'.');
-  if(R['intervencao'])partes.push('A intervenção estimada é '+aprMin(R['intervencao']).replace(' intervenção','')+'.');
+  if(grauVisita(R['intervencao']))partes.push('O grau de intervenção estimado é '+aprMin(grauVisita(R['intervencao']))+'.');
   const just=aprCru('just-cx').replace(/^[\s\-–—•·:;,.]+/,'');
   const frase=(just.match(/^[\s\S]*?[.!?](?=\s|$)/)||[just])[0].replace(/[.\s]*$/,'').trim();
   if(frase.split(/\s+/).length>=3&&frase.length<=240){
@@ -2402,6 +2526,41 @@ function aprRascunhoPav(p){
     if(vi&&vi===ve)L.push('Vedações internas e externas em '+vi+'.');
     else{const ved=[vi?'internas em '+vi:'',ve?'externas em '+ve:''].filter(Boolean);if(ved.length)L.push('Vedações '+ved.join(' e ')+'.');}
   }
+  return L.join('\n');
+}
+
+/* infraestrutura e licenciamento para a diretoria: o que existe, se dá para aproveitar e o que falta confirmar */
+function aprRascunhoInfra(){
+  const R=D,L=[];
+  /* pl: 1 quando o nome está no plural */
+  const tem=(nome,k,kAp,pl)=>{
+    const v=R[k],ap=kAp?R[kAp]:'',ex=pl?'existentes':'existente',apv=pl?'aproveitáveis':'aproveitável';
+    if(v==='A VERIFICAR')return nome+' a confirmar';
+    if(v==='NÃO')return 'sem '+nome;
+    if(v!=='SIM')return '';
+    return {'SIM':nome+' '+ex+' e '+apv,'PARCIAL':nome+' '+ex+', '+apv+' em parte','NÃO':nome+' '+ex+', mas não '+apv,'A VERIFICAR':nome+' '+ex+', aproveitamento a confirmar'}[ap]||'tem '+nome;
+  };
+  const linha=(tema,partes)=>{const p=partes.filter(Boolean);if(p.length)L.push(tema+': '+p.join('; ')+'.');};
+  const material=(peca,k,fem)=>{
+    const m=aprLista(R[k]).filter(x=>x!=='OUTRO').map(x=>x==='CONCRETO'?'de concreto':x==='METÁLICA'?(fem?'metálicas':'metálicos'):'de '+aprMin(x));
+    return m.length?peca+' '+m.join(' e '):'';
+  };
+  const cons=aprCru('est-vigas-pilares').replace(/[.\s]+$/,'');
+  const mp=material('pilares','pilares'),mv=material('vigas','vigas',1);
+  const igual=mp&&mv&&mp.replace('pilares ','')===mv.replace('vigas ','')&&!/metálic/.test(mp);
+  linha('Estrutura',(igual?[mp.replace('pilares','pilares e vigas')]:[mp,mv]).concat(cons?'conservação: '+aprMin(cons):''));
+  const ent=aprLista(R['el-entrada']).map(x=>({'INDIVIDUAL':'entrada de energia própria do imóvel','COLETIVA':'entrada de energia compartilhada com outros imóveis'}[x])).filter(Boolean).join(' e ');
+  linha('Energia elétrica',[ent,tem('gerador','el-gerador','el-gerador-aprov'),tem('para-raios','el-spda','el-aprov')]);
+  linha('Água e esgoto',[tem("caixa-d'água",'hi-reserv','hi-reserv-aprov'),tem('hidrômetro','hi-hidrometro','hi-hidrometro-aprov'),tem('caixa de esgoto e gordura','hi-esgoto','hi-esgoto-aprov')]);
+  linha('Ar-condicionado',[tem('sistema de ar-condicionado','hv-existe','hv-aprov'),tem('renovação de ar','hv-renovacao','hv-renovacao-aprov-v'),tem('exaustão','hv-sist-exaust','hv-sist-exaust-aprov-v')]);
+  linha('Gases medicinais',[tem('rede de gases','gas-rede','gas-aprov'),tem('central de gases','gas-central','gas-central-aprov')]);
+  const bomb={'SIM':'situação regular no Corpo de Bombeiros','NÃO':'situação irregular no Corpo de Bombeiros','A VERIFICAR':'situação no Corpo de Bombeiros a confirmar'}[R['ci-regular']]||'';
+  const rota={'NÃO':'rota de fuga inadequada','A VERIFICAR':'rota de fuga a confirmar'}[R['ci-rota-fuga']]||'';
+  linha('Combate a incêndio',[bomb,tem('instalações de combate a incêndio','ci-existe','ci-tipo-aprov',1),rota]);
+  const zon={'SIM':'uso de saúde permitido pelo zoneamento','NÃO':'uso de saúde não permitido pelo zoneamento','A VERIFICAR':'uso de saúde no zoneamento a confirmar'}[R['zon-perm']]||'';
+  const doc=(nome,k)=>({'SIM':'tem '+nome,'NÃO':'sem '+nome,'A VERIFICAR':nome+' a confirmar'}[R[k]]||'');
+  const tomb={'SIM':'imóvel tombado ou em área de interesse histórico','A VERIFICAR':'tombamento a confirmar'}[R['tombamento']]||'';
+  linha('Licenciamento e documentação',[zon,doc('alvará de funcionamento','lic-alvara'),doc('Habite-se','lic-hab'),tomb]);
   return L.join('\n');
 }
 
@@ -2496,6 +2655,7 @@ function aprPreparar(){
   if(!ed.mesano||!a.mesano)a.mesano=aprMesAno();
   if(!ed.resumo)a.resumo=aprRascunhoResumo();
   if(!ed.acess)a.acess=aprRascunhoAcessos();
+  if(!ed.infra)a.infra=aprRascunhoInfra();
   if(!ed.posi)a.posi=aprCru('positivos');
   if(!ed.nega)a.nega=aprCru('negativos');
   if(!a.pav||typeof a.pav!=='object')a.pav={};
@@ -2528,6 +2688,15 @@ function aprContador(){
 }
 function aprAtualizaGrade(){const g=document.getElementById('apr-grade');if(g)g.innerHTML=aprGradeFotos();aprContador();}
 function aprAtualizaMiniMapa(){const box=document.getElementById('apr-minimapa');if(box&&_aprMapa)box.innerHTML=aprSvgMapa(_aprMapa,aprDados().uf,true);}
+/* cartão "Textos com o Copilot", igual na visita e na RM */
+function aprCartaoCopilot(oque){
+  return `<section class="apr-card apr-copilot"><div class="apr-card-h">Textos com o Copilot<span>Opcional</span></div><div class="apr-card-b">
+    <div class="apr-hint">${oque} Cada pessoa usa a própria licença do Copilot da Rede D'Or. Os números e o layout continuam por conta do app.</div>
+    <div class="apr-passos"><button type="button" class="apr-b" data-acao="copiar-prompt">1 · Copiar pedido para o Copilot</button><a class="apr-b leve" href="${APR_COPILOT_URL}" target="_blank" rel="noopener">2 · Abrir o Copilot</a></div>
+    <div id="apr-prompt-box" hidden><div class="apr-hint">Não deu para copiar sozinho. Selecione todo o texto abaixo, copie e cole no Copilot.</div><textarea rows="6" readonly class="apr-livre"></textarea></div>
+    <div class="field"><label>3 · Cole aqui a resposta do Copilot</label><textarea data-resposta rows="3" class="apr-livre" placeholder="Cole a resposta inteira, do [RESUMO] até o [FIM]"></textarea><button type="button" class="apr-b apr-refaz" data-acao="aplicar-copilot" style="margin-top:6px">4 · Aplicar os textos do Copilot</button></div>
+  </div></section>`;
+}
 function aprRender(){
   const a=aprDados(),pavs=aprPavs(),E=pdfEsc;
   const campo=(rot,html,dica)=>`<div class="field"><label>${rot}</label>${html}${dica?`<div class="apr-hint">${dica}</div>`:''}</div>`;
@@ -2538,12 +2707,7 @@ function aprRender(){
   const anexo=(chave,img,rot)=>`<div class="apr-anexo">${img?`<img src="${img}" alt="">`:''}<button type="button" class="apr-b" data-anexo="${chave}">${img?'Trocar imagem':rot}</button>${img?`<button type="button" class="apr-b leve" data-tira="${chave}">Remover</button>`:''}</div>`;
   const ufs='<option value="">Escolha o estado</option>'+Object.keys(APR_UFS).sort((x,y)=>APR_UFS[x].localeCompare(APR_UFS[y],'pt-BR')).map(k=>`<option value="${k}"${a.uf===k?' selected':''}>${APR_UFS[k]} (${k})</option>`).join('');
   let h=`<p class="apr-intro">Confira o que vai em cada slide. Os textos já vêm do levantamento; ajuste o que quiser. Tudo fica salvo neste rascunho e pode ser gerado de novo depois.</p>`;
-  h+=`<section class="apr-card apr-copilot"><div class="apr-card-h">Textos com o Copilot<span>Opcional</span></div><div class="apr-card-b">
-    <div class="apr-hint">O Copilot reescreve o resumo, a análise técnica e os pontos positivos e negativos usando só os dados desta visita. Cada pessoa usa a própria licença do Copilot da Rede D'Or. Os números e o layout continuam por conta do app.</div>
-    <div class="apr-passos"><button type="button" class="apr-b" data-acao="copiar-prompt">1 · Copiar pedido para o Copilot</button><a class="apr-b leve" href="${APR_COPILOT_URL}" target="_blank" rel="noopener">2 · Abrir o Copilot</a></div>
-    <div id="apr-prompt-box" hidden><div class="apr-hint">Não deu para copiar sozinho. Selecione todo o texto abaixo, copie e cole no Copilot.</div><textarea rows="6" readonly class="apr-livre"></textarea></div>
-    <div class="field"><label>3 · Cole aqui a resposta do Copilot</label><textarea data-resposta rows="3" class="apr-livre" placeholder="Cole a resposta inteira, do [RESUMO] até o [FIM]"></textarea><button type="button" class="apr-b apr-refaz" data-acao="aplicar-copilot" style="margin-top:6px">4 · Aplicar os textos do Copilot</button></div>
-  </div></section>`;
+  h+=aprCartaoCopilot('O Copilot reescreve o resumo, a análise técnica, a infraestrutura e os pontos positivos e negativos em linguagem para a diretoria, usando só os dados desta visita.');
   h+=card('Capa','Slide 1',
     campo('Título',inp('data-k="titulo"',a.titulo,'EX: CEMED NITERÓI EXTERNO II'))+
     `<div class="apr-mapa-uf"><div id="apr-minimapa" aria-hidden="true"></div><div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:14px">`+
@@ -2568,9 +2732,15 @@ function aprRender(){
   h+=card('Análise técnica','Slides finais',
     campo('Acessibilidade e vagas · uma linha por item',txt('data-k="acess"',a.acess,5,'',true)+refaz('acess'))+
     pavs.map((nm,i)=>campo(E(nm)+' · uma linha por item',txt(`data-pav="${i+1}"`,a.pav[i+1],4,'',true)+refaz('pav'+(i+1)))).join('')+
+    campo('Infraestrutura e licenciamento · uma linha por tema',txt('data-k="infra"',a.infra,6,'',true)+refaz('infra'),'Quem lê é a diretoria corporativa. Diga o que existe, se dá para aproveitar e o que falta fazer ou confirmar, sem termo de obra.')+
     `<div class="apr-linha">`+campo('Pontos positivos',txt('data-k="posi"',a.posi,5,'UM POR LINHA',true)+refaz('posi'))+campo('Pontos negativos',txt('data-k="nega"',a.nega,5,'UM POR LINHA',true)+refaz('nega'))+`</div>`+
     `<div class="apr-hint">Os pontos vêm da seção 14. O que mudar aqui vale só para a apresentação; o relatório técnico continua como foi escrito.</div>`+
     ((String(a.posi||'')+String(a.nega||'')).length>1400||Object.values(a.pav||{}).join('').length>2400?`<div class="apr-hint"><b>Textos longos:</b> a análise vai ocupar vários slides. Para a diretoria, frases curtas funcionam melhor. O cartão "Textos com o Copilot", no topo, resume tudo de uma vez.</div>`:''));
+  const imp=impedAtivosVisita(),sit=impedSituacaoVisita();
+  h+=card('Impedimentos potenciais','Análise técnica',
+    (imp.length?imp.map(x=>`<div class="apr-hint"><b>${E(x.msg)}</b><br>${x.just?E(x.just):'<b style="color:#B3261E">Sem justificativa. Preencha no item da seção.</b>'}</div>`).join(''):'<div class="apr-hint">Nenhum impedimento potencial sinalizado. O slide informa isso à diretoria.</div>')+
+    (sit.conf.length?`<div class="apr-hint"><b>A confirmar:</b> ${E(sit.conf.join(', '))}. O slide avisa que esses itens ainda não foram verificados.</div>`:'')+
+    `<div class="apr-hint">Esta lista vem dos alertas do levantamento: pé-direito, acessibilidade, uso de saúde no zoneamento e área para o programa. A justificativa é escrita no próprio item, dentro da seção.</div>`);
   const corpo=document.getElementById('apr-corpo');
   corpo.innerHTML=h;
   corpo.querySelectorAll('textarea').forEach(t=>{if(typeof autoResizeTextarea==='function')autoResizeTextarea(t);});
@@ -2603,7 +2773,7 @@ function aprEventos(){
     if(rf){
       const k=rf.dataset.refaz;collectText();
       a.ed[k]=false;
-      let v;if(MODO==='rm'&&(k==='resumo'||k==='pontos'))v=a[k]=k==='resumo'?aprRMResumo():aprRMPontos();else if(k==='resumo')v=a.resumo=aprRascunhoResumo();else if(k==='acess')v=a.acess=aprRascunhoAcessos();else if(k==='posi')v=a.posi=aprCru('positivos');else if(k==='nega')v=a.nega=aprCru('negativos');else{const p=k.slice(3);v=a.pav[p]=aprRascunhoPav(p);}
+      let v;if(MODO==='rm'&&(k==='resumo'||k==='pontos'))v=a[k]=k==='resumo'?aprRMResumo():aprRMPontos();else if(k==='resumo')v=a.resumo=aprRascunhoResumo();else if(k==='acess')v=a.acess=aprRascunhoAcessos();else if(k==='infra')v=a.infra=aprRascunhoInfra();else if(k==='posi')v=a.posi=aprCru('positivos');else if(k==='nega')v=a.nega=aprCru('negativos');else{const p=k.slice(3);v=a.pav[p]=aprRascunhoPav(p);}
       const ta=rf.parentElement.querySelector('textarea');if(ta){ta.value=v;if(typeof autoResizeTextarea==='function')autoResizeTextarea(ta);}
       aprSalvar();toastApp('Texto refeito a partir do levantamento');return;
     }
@@ -2656,7 +2826,7 @@ function aprLevantamentoTexto(){
     const sec=document.getElementById(id);if(!sec)return;
     const L=[];
     sec.querySelectorAll(CAND).forEach(f=>{
-      if(oculto(f)||f.querySelector('[data-g="parecer-visita"]'))return;
+      if(oculto(f)||f.querySelector('[data-g="parecer-visita"],#parecer-final'))return;   /* o parecer é da equipe e não vai para o Copilot */
       const meu=sel=>[...f.querySelectorAll(sel)].filter(e=>e.closest(CAND)===f);
       const rot=meu('label,.mrow-label,.ac-row-lbl')[0];
       const vals=meu('.chip.sel,.mchip.sel').map(c=>c.textContent.trim()).filter(v=>v!=='OUTRO')
@@ -2664,48 +2834,68 @@ function aprLevantamentoTexto(){
       if(!rot||!vals.length)return;
       let nome=rot.textContent.trim();
       if(f.classList.contains('ac-row')){const sub=f.parentElement&&f.parentElement.querySelector('.ac-sub-lbl');if(sub)nome=sub.textContent.trim()+' · '+nome;}
-      const pb=f.closest('.pav-block');if(pb){const hd=pb.querySelector('.pav-hdr');if(hd)nome=hd.textContent.trim()+' · '+nome;}
+      const pb=f.closest('.pav-block');if(pb){const hd=pb.querySelector('.pav-tit');if(hd)nome=hd.textContent.trim()+' · '+nome;}
       L.push('- '+nome+': '+vals.join(' / ').replace(/\s*\n+\s*/g,' | '));
     });
-    if(id==='s14'&&D['intervencao'])L.push('- Grau de intervenção: '+String(D['intervencao']).toLowerCase());
+    if(id==='s14'&&grauVisita(D['intervencao']))L.push('- Grau de intervenção: '+aprMin(grauVisita(D['intervencao'])));
     if(id==='s14')impedAtivosVisita().forEach(a=>L.push('- Impedimento potencial: '+a.msg+(a.just?' (justificativa: '+a.just+')':'')));
     if(L.length)blocos.push(LBLS[i]+'\n'+L.join('\n'));
   });
   return blocos.join('\n\n');
 }
+/* regras de texto iguais nos dois pedidos (visita e RM) */
+const APR_COPILOT_ESTILO=`ESTILO
+- Português do Brasil, frases curtas e diretas, como um arquiteto da equipe escreveria num relatório.
+- Não use expressões de enfeite: "foi identificado que", "verificou-se", "vale ressaltar", "cabe destacar", "é importante", "além disso", "nesse sentido", "em suma", "no que tange".
+- Não use adjetivo de propaganda (excelente, privilegiado, amplo, robusto, estratégico, crucial, fundamental) nem parecer de viabilidade (viável, inviável, recomendado, ideal).
+- Sem travessão no meio da frase, sem pergunta e sem frase de conclusão no fim do bloco.
+- Números exatamente como estão no levantamento, no padrão brasileiro e com espaço antes da unidade: 1.245,28 m²; 2,92 m; 950 m; 8,33%.
+- O levantamento vem em CAIXA ALTA porque o aplicativo grava assim. Escreva em letra normal; só siglas em maiúscula.
+- Dentro de um mesmo bloco, cada fato aparece uma vez só. Junte itens parecidos numa linha.
+- Os limites de linhas são tetos. Se houver menos fatos, escreva menos linhas. Não complete o bloco para chegar ao limite.`;
+const APR_COPILOT_FONTE=`FONTE
+- Use somente o levantamento que está no fim desta mensagem. Não consulte e-mails, arquivos, reuniões, internet nem conversas anteriores.
+- Não invente nada: número, área, distância, norma, custo, prazo, causa ou conclusão. Se um dado não está no levantamento, deixe de fora, sem escrever "não informado".
+- Resposta "A VERIFICAR" quer dizer que a equipe ainda não confirmou. Nunca escreva como fato: escreva "a confirmar" (exemplo: "Habite-se a confirmar").`;
 function aprPromptCopilot(){
   const a=aprDados(),pavs=aprPavs();
   const marcasPav=pavs.map(nm=>`[PAVIMENTO: ${nm}]`).join('\n');
-  return `Você vai escrever os textos de uma apresentação para a diretoria da Rede D'Or sobre um imóvel visitado pela equipe de Projetos Especiais. A diretoria lê em poucos minutos e decide se o imóvel segue para estudo. Seu papel é organizar e resumir os fatos da visita com precisão. Quem decide é a diretoria.
+  return `Você vai escrever os textos de uma apresentação sobre um imóvel visitado pela equipe de Projetos Especiais da Rede D'Or. Quem lê é a diretoria corporativa, que não é da área de obras nem de engenharia. Ela lê em poucos minutos e decide se o imóvel será escolhido ou não. Seu papel é organizar os fatos da visita com precisão, em linguagem que essa diretoria entenda. A decisão é dela: não recomende nem desaconselhe o imóvel.
 
-FONTE
-- Use somente o levantamento que está no fim desta mensagem. Não consulte e-mails, arquivos, reuniões, internet nem conversas anteriores.
-- Não invente nada: número, área, distância, norma, custo, prazo, causa ou conclusão. Se um dado não está no levantamento, deixe de fora, sem escrever "não informado".
+${APR_COPILOT_FONTE}
+- As linhas "Impedimento potencial" são os pontos mais graves da visita. Nenhuma pode ficar de fora dos pontos negativos.
 - Os pontos positivos e negativos anotados na seção 14 são a fonte principal dos blocos de pontos. As observações das outras seções completam.
 
-ESTILO
-- Português do Brasil, tom técnico e direto, frases curtas.
-- Corte rodeios como "foi identificado que", "verificou-se", "vale ressaltar", "cabe destacar".
-- Sem adjetivo de propaganda (excelente, privilegiado, amplo) e sem parecer de viabilidade (viável, inviável, recomendado, ideal).
-- Números exatamente como estão no levantamento, no padrão brasileiro e com espaço antes da unidade: 1.245,28 m²; 2,92 m; 950 m; 8,33%.
-- O levantamento vem em CAIXA ALTA porque o aplicativo grava assim. Escreva em letra normal; só siglas em maiúscula (AVCB, EVTL, NBR 9050).
-- Dentro de um mesmo bloco, cada fato aparece uma vez só. Junte itens parecidos numa linha.
+LINGUAGEM PARA QUEM NÃO É DA ÁREA TÉCNICA
+- Diga o efeito prático em vez do termo técnico: o que existe, se dá para aproveitar, o que precisa ser feito e o que depende de terceiros (prefeitura, Bombeiros, Vigilância Sanitária, concessionária de energia, condomínio).
+- Troque o jargão por palavra comum: "para-raios" em vez de SPDA, "ar-condicionado" em vez de HVAC, "caixa-d'água" em vez de reservatório.
+- Podem ficar as siglas que a diretoria conhece: AVCB, Habite-se, VISA, CEMED, SADT.
+- Deixe de fora o detalhe que só interessa à obra: bitola de cabo, número de medidor, tipo de disjuntor, material de corrimão.
+- Só afirme o efeito prático que está escrito no levantamento. Não estime custo nem prazo.
 
-EXEMPLO DE REESCRITA (mostra só o jeito de escrever; não copie o conteúdo)
+${APR_COPILOT_ESTILO}
+
+EXEMPLOS DE REESCRITA (mostram só o jeito de escrever; não copie o conteúdo)
 Anotação: "FOI IDENTIFICADO QUE A RAMPA DE ACESSO POSSUI INCLINAÇÃO SUPERIOR A 8,33%, SENDO NECESSÁRIA A REVISÃO PARA ATENDIMENTO À NBR 9050."
-Linha: Rampa de acesso com inclinação acima de 8,33%; exige adequação à NBR 9050.
+Linha: Rampa de acesso com inclinação acima de 8,33%; precisa ser refeita para atender à norma de acessibilidade.
+Anotação: "ENTRADA DE ENERGIA: INDIVIDUAL. POSSUI GERADOR: NÃO. SPDA: A VERIFICAR."
+Linha: Energia elétrica: entrada própria do imóvel, sem gerador; para-raios a confirmar.
 
 O QUE VAI EM CADA BLOCO
-[RESUMO]: um parágrafo de 3 a 5 frases, até 600 caracteres, nesta ordem: o que é o imóvel (ocupação, área total, número de pavimentos) e a distância do hospital de referência; estado de conservação; uso pretendido e programa; nível de intervenção estimado, em letra minúscula.
-[ACESSIBILIDADE E VAGAS]: de 3 a 6 linhas, até 25 palavras cada, nesta ordem: acesso principal e acessibilidade; elevador; escadas e rota de fuga; vagas existentes comparadas às exigidas; embarque, desembarque e ambulância.
+[RESUMO]: um parágrafo de até 5 frases e até 600 caracteres, nesta ordem: o que é o imóvel (ocupação, área total, número de pavimentos) e a distância do hospital de referência; estado de conservação; uso pretendido e programa; grau de intervenção estimado (baixo, médio ou alto), em letra minúscula.
+[ACESSIBILIDADE E VAGAS]: até 6 linhas, até 25 palavras cada, nesta ordem: acesso principal e acessibilidade; elevador; escadas e rota de fuga; vagas existentes comparadas às exigidas; embarque, desembarque e ambulância.
 [PAVIMENTO: nome]: um bloco para cada pavimento do formato abaixo, com o nome exatamente igual. A primeira linha é sempre "Área: X m². Pé-direito: Y m." (só com os dados que existirem). Depois, até 4 linhas de até 20 palavras: acabamentos e se dá para aproveitar, restrições físicas e o que precisa ser feito.
-[PONTOS POSITIVOS]: de 3 a 6 linhas, até 12 palavras cada, da vantagem mais forte para a mais fraca. Só vantagens reais do imóvel para o uso pretendido; área, endereço ou programa sozinhos não são vantagem.
-[PONTOS NEGATIVOS]: de 3 a 6 linhas, até 12 palavras cada, do mais grave para o menos grave. Primeiro o que pode impedir a implantação (licenciamento, desapropriação ou alargamento viário, estrutura, documentação), depois o que aumenta obra e custo, por último os ajustes.
+[INFRAESTRUTURA E LICENCIAMENTO]: uma linha para cada tema que tiver informação no levantamento, até 25 palavras, começando pelo nome do tema e dois-pontos, nesta ordem: Estrutura; Energia elétrica; Água e esgoto; Ar-condicionado; Gases medicinais; Combate a incêndio; Licenciamento e documentação. Em cada linha: o que existe, se dá para aproveitar e o que falta fazer ou confirmar. Tema sem informação fica de fora.
+[PONTOS POSITIVOS]: até 6 linhas, até 12 palavras cada, da vantagem mais forte para a mais fraca. Só vantagens reais do imóvel para o uso pretendido; área, endereço ou programa sozinhos não são vantagem.
+[PONTOS NEGATIVOS]: até 6 linhas, até 15 palavras cada, do mais grave para o menos grave. Comece pelos impedimentos potenciais, uma linha para cada, com a justificativa resumida quando houver. Depois, o que pode travar a implantação (licenciamento, documentação, estrutura, desapropriação ou alargamento viário), o que aumenta a obra e, por último, os ajustes.
 
 ANTES DE RESPONDER, CONFIRA
 - Todo número da resposta está no levantamento, com o mesmo valor.
 - Nenhuma linha passa do limite de palavras do bloco.
-- Não há parecer de viabilidade nem fato que não esteja no levantamento.
+- Todo impedimento potencial do levantamento aparece nos pontos negativos.
+- Nada que esteja "A VERIFICAR" foi escrito como fato.
+- Não há parecer de viabilidade, recomendação nem fato que não esteja no levantamento.
+- Alguém que não é engenheiro entende cada linha.
 - Os marcadores estão exatamente como no formato.
 
 FORMATO DA RESPOSTA
@@ -2714,6 +2904,7 @@ Responda só com os blocos abaixo, com os marcadores entre colchetes exatamente 
 [RESUMO]
 [ACESSIBILIDADE E VAGAS]
 ${marcasPav}
+[INFRAESTRUTURA E LICENCIAMENTO]
 [PONTOS POSITIVOS]
 [PONTOS NEGATIVOS]
 [FIM]
@@ -2726,6 +2917,60 @@ Programa viável: ${aprCru('prog-viavel')||'—'}
 
 LEVANTAMENTO DA VISITA
 ${aprLevantamentoTexto()}`;
+}
+/* pedido do Copilot para o estudo de RM: reescreve o resumo e os pontos de atenção; o parecer continua sendo o da equipe */
+function aprPromptCopilotRM(){
+  collectText();
+  const a=aprDados(),al=alertasAtivosRM();
+  const imped=al.length?al.map(x=>'- '+x.msg+(x.just?' (justificativa: '+x.just+')':'')).join('\n'):'- Nenhum sinalizado';
+  return `Você vai escrever os textos de uma apresentação sobre a instalação de uma ressonância magnética (RM) em uma unidade da Rede D'Or, a partir do estudo de viabilidade feito pela equipe de Projetos Especiais. Quem lê é a diretoria corporativa, que não é da área de obras nem de engenharia. Ela lê em poucos minutos e decide se a instalação segue ou não. Seu papel é organizar os fatos do estudo com precisão, em linguagem que essa diretoria entenda. O parecer técnico é da equipe e já tem slide próprio: não escreva parecer nem recomendação.
+
+${APR_COPILOT_FONTE}
+- Os impedimentos potenciais já têm slide próprio, montado pelo aplicativo. Eles estão aqui só para dar contexto: não repita nos pontos de atenção.
+
+LINGUAGEM PARA QUEM NÃO É DA ÁREA TÉCNICA
+- Diga o efeito prático em vez do termo técnico: o que atende, o que precisa de obra, o que depende de terceiros (fabricante do equipamento, Vigilância Sanitária, concessionária de energia, outras áreas do hospital).
+- Explique o termo de RM na primeira vez em que aparecer: "tubo quench (exaustão de segurança do equipamento)", "isocentro (centro do equipamento)", "blindagem da sala".
+- Deixe de fora o detalhe que só interessa à obra: bitola de cabo, modelo de disjuntor, norma do painel.
+- Só afirme o efeito prático que está escrito no estudo. Não estime custo nem prazo.
+
+${APR_COPILOT_ESTILO}
+
+EXEMPLO DE REESCRITA (mostra só o jeito de escrever; não copie o conteúdo)
+Anotação: "ELÉTRICA: CARGA DISPONÍVEL ATENDE O EQUIPAMENTO — NÃO"
+Linha: A energia disponível hoje não atende ao equipamento; será preciso aumentar a carga.
+
+O QUE VAI EM CADA BLOCO
+[RESUMO]: até 8 linhas, até 20 palavras cada, nesta ordem: onde a RM será instalada e em que tipo de área; equipamento; pavimento e pé-direito da sala; licenciamento; entrada do equipamento; tubo quench; obra com ou sem faseamento; estimativa de custo. Só o que estiver no estudo.
+[PONTOS DE ATENÇÃO]: até 10 linhas, até 22 palavras cada, do mais grave para o menos grave. Junte numa linha os itens do mesmo tema. Em cada linha, diga o problema e o que ele exige. Termine com "(a confirmar)" as linhas que ainda dependem de verificação.
+
+ANTES DE RESPONDER, CONFIRA
+- Todo número da resposta está no estudo, com o mesmo valor.
+- Nenhuma linha passa do limite de palavras do bloco.
+- Nada que esteja "A VERIFICAR" ou "a confirmar" foi escrito como fato.
+- Não há parecer de viabilidade, recomendação nem fato que não esteja no estudo.
+- Alguém que não é engenheiro entende cada linha.
+- Os marcadores estão exatamente como no formato.
+
+FORMATO DA RESPOSTA
+Responda só com os blocos abaixo, com os marcadores entre colchetes exatamente como estão e um item por linha. Nada antes do primeiro marcador nem depois de [FIM]. Sem negrito, tabela, título ou emoji.
+
+[RESUMO]
+[PONTOS DE ATENÇÃO]
+[FIM]
+
+DADOS DO ESTUDO
+Projeto: ${a.titulo||aprCru('rm-nome')||'—'}
+Endereço: ${aprCru('rm-endereco')||'—'}
+
+RESUMO DO ESTUDO
+${aprRMResumo()||'—'}
+
+IMPEDIMENTOS POTENCIAIS (contexto; não repetir)
+${imped}
+
+PONTOS DESFAVORÁVEIS E A CONFIRMAR NO LEVANTAMENTO
+${aprRMPontos()||'—'}`;
 }
 function aprSemAcento(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/\s+/g,' ').trim();}
 function aprLerResposta(txt){
@@ -2747,15 +2992,18 @@ function aprNumBR(s){
 }
 function aprAplicarResposta(txt){
   const a=aprDados(),b=aprLerResposta(aprNumBR(txt).replace(/\b(POUCA|BAIXA|MÉDIA|MEDIA|ALTA) INTERVENÇÃO\b/g,m=>m.toLowerCase())),feitos=[];
-  if(b['RESUMO']&&b['RESUMO'].length){a.resumo=b['RESUMO'].join(' ');a.ed.resumo=true;feitos.push('resumo');}
-  if(b['ACESSIBILIDADE E VAGAS']&&b['ACESSIBILIDADE E VAGAS'].length){a.acess=b['ACESSIBILIDADE E VAGAS'].join('\n');a.ed.acess=true;feitos.push('acessibilidade');}
+  const poe=(marca,chave,nome,sep)=>{if(b[marca]&&b[marca].length){a[chave]=b[marca].join(sep);a.ed[chave]=true;feitos.push(nome);}};
+  if(MODO==='rm'){poe('RESUMO','resumo','resumo','\n');poe('PONTOS DE ATENCAO','pontos','pontos de atenção','\n');return feitos;}
+  poe('RESUMO','resumo','resumo',' ');
+  poe('ACESSIBILIDADE E VAGAS','acess','acessibilidade','\n');
   aprPavs().forEach((nm,i)=>{const k='PAVIMENTO: '+aprSemAcento(nm);if(b[k]&&b[k].length){a.pav[i+1]=b[k].join('\n');a.ed['pav'+(i+1)]=true;feitos.push(nm.toLowerCase());}});
-  if(b['PONTOS POSITIVOS']&&b['PONTOS POSITIVOS'].length){a.posi=b['PONTOS POSITIVOS'].join('\n');a.ed.posi=true;feitos.push('positivos');}
-  if(b['PONTOS NEGATIVOS']&&b['PONTOS NEGATIVOS'].length){a.nega=b['PONTOS NEGATIVOS'].join('\n');a.ed.nega=true;feitos.push('negativos');}
+  poe('INFRAESTRUTURA E LICENCIAMENTO','infra','infraestrutura','\n');
+  poe('PONTOS POSITIVOS','posi','positivos','\n');
+  poe('PONTOS NEGATIVOS','nega','negativos','\n');
   return feitos;
 }
 async function aprCopiarPrompt(btn){
-  const txt=aprPromptCopilot();
+  const txt=MODO==='rm'?aprPromptCopilotRM():aprPromptCopilot();
   let ok=false;
   try{await navigator.clipboard.writeText(txt);ok=true;}catch(e){}
   if(!ok){
@@ -2832,18 +3080,24 @@ async function aprMontarSlides(pptx,A,M){
   else espaco(s,17.15,5.9,14.6,8.6,'INSERIR FOTO DA FACHADA DO IMÓVEL');
   s.addText('FACHADA DO IMÓVEL',{x:cm(17.15),y:cm(14.65),w:cm(14.6),h:cm(0.7),fontFace:F,fontSize:10.5,color:AZ,align:'right',margin:0});
 
-  /* 4+ · fotos do imóvel, 4 por slide, com mapa-chave do(s) pavimento(s) */
+  /* 4+ · fotos do imóvel: até 4 por slide e até 2 pavimentos por slide, para todo mapa-chave caber */
   const sel=a.fotos.map(x=>Object.assign({},x,{f:aprFoto(x.sig)})).filter(x=>x.f);
   const QUAD=[[3.1,3.7],[13.7,3.7],[3.1,11.2],[13.7,11.2]];
-  for(let i=0;i<sel.length;i+=4){
+  const gruposFotos=[];let grupoAtual=[];
+  sel.forEach((x,n)=>{
+    const p=+x.pav||1,ps=new Set(grupoAtual.map(g=>+g.pav||1));
+    if(grupoAtual.length===4||(ps.size===2&&!ps.has(p))){gruposFotos.push(grupoAtual);grupoAtual=[];}
+    grupoAtual.push(Object.assign({n:n+1},x));
+  });
+  if(grupoAtual.length)gruposFotos.push(grupoAtual);
+  for(const grupo of gruposFotos){
     s=novo(A.padrao);titulo(s,'FOTOS DO IMÓVEL');
-    const grupo=sel.slice(i,i+4);
     for(let j=0;j<grupo.length;j++){
       const [x,y]=QUAD[j],g=grupo[j];
       s.addShape(pptx.ShapeType.rect,{x:cm(x),y:cm(y),w:cm(9.7),h:cm(6.1),fill:{color:'FFFFFF'},line:{color:'D9D9D9',width:0.75}});
       s.addShape(pptx.ShapeType.rect,{x:cm(x-0.1),y:cm(y),w:cm(0.17),h:cm(6.1),fill:{color:'003DA5'},line:{type:'none'}});
       await imagem(s,g.f.dataUrl,x+0.25,y+0.12,9.3,5.86);
-      const leg=`FOTO ${i+j+1} – ${(g.leg||aprLegendaPadrao(g.f)).toUpperCase()}`;
+      const leg=`FOTO ${g.n} – ${(g.leg||aprLegendaPadrao(g.f)).toUpperCase()}`;
       s.addText(leg,{x:cm(x-0.4),y:cm(y+6.15),w:cm(10.5),h:cm(0.75),fontFace:F,fontSize:leg.length>60?8:leg.length>44?8.5:10,color:AZ,align:'center',valign:'top',margin:0});
     }
     const pavsGrupo=[...new Set(grupo.map(g=>+g.pav||1))].slice(0,2);
@@ -2851,7 +3105,7 @@ async function aprMontarSlides(pptx,A,M){
       const p=pavsGrupo[k],yy=k===0?3.4:9.9;
       if(a.plantas[p])await imagem(s,a.plantas[p],24.0,yy,9.4,5.1);else espaco(s,24.0,yy,9.4,5.1,'INSERIR MAPA CHAVE');
       s.addText('MAPA CHAVE '+(pavs[p-1]||''),{x:cm(24.0),y:cm(yy+5.2),w:cm(9.4),h:cm(0.7),fontFace:F,fontSize:10.5,color:AZ,align:'center',margin:0});
-      grupo.map((g,j)=>({g,n:i+j+1})).filter(o=>(+o.g.pav||1)===p).forEach((o,q)=>{
+      grupo.map(g=>({g,n:g.n})).filter(o=>(+o.g.pav||1)===p).forEach((o,q)=>{
         s.addText(String(o.n),{x:cm(24.15+q*1.2),y:cm(yy+0.1),w:cm(1.1),h:cm(1.0),fontFace:F,fontSize:20,bold:true,color:'A0288F',align:'center',valign:'middle',margin:0});
         s.addShape(pptx.ShapeType.triangle,{x:cm(24.45+q*1.2),y:cm(yy+1.1),w:cm(0.5),h:cm(0.42),fill:{color:'A0288F'},line:{type:'none'},rotate:180});
       });
@@ -2934,6 +3188,49 @@ async function aprMontarSlides(pptx,A,M){
     });
   }
 
+  /* análise técnica · infraestrutura e licenciamento (uma linha por tema, com o tema em negrito) */
+  const infra=linhas(a.infra);
+  if(infra.length){
+    paginas(infra,120,20,0.4).forEach((pg,pi)=>{
+      s=novo(A.padrao);titulo(s,'ANÁLISE TÉCNICA');
+      const r=[{text:'INFRAESTRUTURA E LICENCIAMENTO'+(pi?' (CONTINUAÇÃO)':''),options:{bold:true,fontSize:12,breakLine:true}},{text:' ',options:{fontSize:5,breakLine:true}}];
+      pg.forEach((t,k)=>{
+        const ult=k===pg.length-1,m=t.match(/^([^:]{3,40}):\s*([\s\S]+)$/);
+        if(m){r.push({text:m[1]+': ',options:{fontSize:11,bold:true,bullet:{indent:14}}});r.push({text:m[2],options:{fontSize:11,breakLine:!ult}});}
+        else r.push({text:t,options:{fontSize:11,bullet:{indent:14},breakLine:!ult}});
+      });
+      s.addText(r,{x:cm(3.0),y:cm(3.6),w:cm(28.6),h:cm(13.4),fontFace:F,color:TX,valign:'top',margin:0,paraSpaceBefore:6});
+    });
+  }
+
+  /* análise técnica · impedimentos potenciais (os mesmos alertas do relatório, 4 por slide; o parecer fica fora: quem decide é a diretoria) */
+  const imp=impedAtivosVisita(),sit=impedSituacaoVisita();
+  const aConf=sit.conf.length?'A confirmar: '+sit.conf.join(', ')+'.':'';
+  if(!imp.length){
+    s=novo(A.padrao);titulo(s,'ANÁLISE TÉCNICA');
+    const r=[{text:'IMPEDIMENTOS POTENCIAIS',options:{bold:true,fontSize:12,color:TX,breakLine:true}},{text:' ',options:{fontSize:6,breakLine:true}},
+      {text:'Nenhum impedimento potencial sinalizado nesta visita.',options:{fontSize:12,color:'1A7C40',bold:true,breakLine:!!(sit.ok.length||aConf)}}];
+    if(sit.ok.length)r.push({text:' ',options:{fontSize:6,breakLine:true}},{text:'Verificado: '+sit.ok.join(', ')+'.',options:{fontSize:10.5,color:TX,breakLine:!!aConf}});
+    if(aConf)r.push({text:aConf,options:{fontSize:10.5,color:'B26B00',bold:true}});
+    s.addText(r,{x:cm(3.0),y:cm(3.8),w:cm(28.6),h:cm(5.0),fontFace:F,valign:'top',margin:0,paraSpaceBefore:2});
+  }else{
+    for(let i=0;i<imp.length;i+=4){
+      s=novo(A.padrao);titulo(s,'ANÁLISE TÉCNICA');
+      s.addText(`IMPEDIMENTOS POTENCIAIS (${imp.length})`+(i?' · CONTINUAÇÃO':''),{x:cm(3.0),y:cm(3.5),w:cm(13.0),h:cm(0.8),fontFace:F,fontSize:12,bold:true,color:TX,margin:0,valign:'middle'});
+      if(aConf&&!i)s.addText(aConf,{x:cm(16.0),y:cm(3.5),w:cm(15.6),h:cm(0.8),fontFace:F,fontSize:9.5,bold:true,color:'B26B00',align:'right',valign:'middle',margin:0});
+      imp.slice(i,i+4).forEach((x,k)=>{
+        const y=4.6+k*3.15,ns=SECS.indexOf(x.sid);
+        s.addShape(pptx.ShapeType.rect,{x:cm(3.0),y:cm(y),w:cm(28.6),h:cm(2.85),fill:{color:'FBF3EC'},line:{type:'none'}});
+        s.addShape(pptx.ShapeType.rect,{x:cm(3.0),y:cm(y),w:cm(0.17),h:cm(2.85),fill:{color:'B3541E'},line:{type:'none'}});
+        const r=[];
+        if(ns>=0)r.push({text:'SEÇÃO '+String(ns+1).padStart(2,'0')+' · '+LBLS[ns],options:{fontSize:8,color:'8F6F3F',bold:true,breakLine:true}});
+        r.push({text:x.msg,options:{fontSize:11.5,bold:true,color:'9A4518',breakLine:true}});
+        r.push(x.just?{text:x.just,options:{fontSize:10,color:TX}}:{text:'Sem justificativa registrada',options:{fontSize:10,color:'C00000',italic:true}});
+        s.addText(r,{x:cm(3.6),y:cm(y+0.15),w:cm(27.6),h:cm(2.55),fontFace:F,valign:'middle',margin:0,paraSpaceAfter:2});
+      });
+    }
+  }
+
   /* análise técnica · positivos × negativos (lista longa continua em outro slide) */
   const P=linhas(a.posi!=null?a.posi:aprCru('positivos')),N=linhas(a.nega!=null?a.nega:aprCru('negativos'));
   if(P.length||N.length){
@@ -3014,6 +3311,7 @@ function aprRenderRM(){
   const ufs='<option value="">Escolha o estado</option>'+Object.keys(APR_UFS).sort((x,y)=>APR_UFS[x].localeCompare(APR_UFS[y],'pt-BR')).map(k=>`<option value="${k}"${a.uf===k?' selected':''}>${APR_UFS[k]} (${k})</option>`).join('');
   const al=alertasAtivosRM(),par=aprRMParecer(),grau=['BAIXO','MÉDIO','ALTO'].includes(D['rm-criticidade'])?D['rm-criticidade']:'';
   let h=`<p class="apr-intro">Confira o que vai em cada slide. Os textos já vêm do estudo; ajuste o que quiser. Tudo fica salvo neste rascunho e pode ser gerado de novo depois.</p>`;
+  h+=aprCartaoCopilot('O Copilot reescreve o resumo e os pontos de atenção em linguagem para a diretoria, usando só os dados deste estudo. O parecer técnico continua sendo o da equipe.');
   h+=card('Capa','Slide 1',
     campo('Título',inp('data-k="titulo"',a.titulo,'EX: 2ª RM HOSPITAL BRASIL'))+
     `<div class="apr-mapa-uf"><div id="apr-minimapa" aria-hidden="true"></div><div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:14px">`+
@@ -3034,7 +3332,7 @@ function aprRenderRM(){
   h+=card('Pontos de atenção','Análise técnica',
     campo('Pontos desfavoráveis e a confirmar · uma linha por item',txt('data-k="pontos"',a.pontos,8)+refaz('pontos'),'Vem do levantamento. Para a diretoria, deixe só o que pesa na decisão.'));
   h+=card('Parecer técnico','Último slide',
-    `<div class="apr-hint">Parecer: <b>${par||'não marcado'}</b> · Grau de intervenção: <b>${grau||'não marcado'}</b>. Os dois são marcados na seção Resultado.</div>`+
+    `<div class="apr-hint">Parecer: <b>${par||'não marcado'}</b> · Grau de intervenção: <b>${grau||'não marcado'}</b>. Os dois são marcados na seção Análise Técnica.</div>`+
     campo('Parecer final',txt('data-campo="rm-parecer"',aprCru('rm-parecer'),4,'SÍNTESE DA AVALIAÇÃO')));
   const corpo=document.getElementById('apr-corpo');
   corpo.innerHTML=h;
@@ -3339,14 +3637,23 @@ function visPdBaixos(){
   }
   return r;
 }
+function visPdInformado(){
+  const n=getPavCount()||1;
+  for(let i=1;i<=n;i++){const el=document.getElementById('pd-pav'+i);if(parseFloat(String((el&&el.value)||D['pd-pav'+i]||'').replace(',','.'))>0)return true;}
+  return false;
+}
 const VISITA_IMPED=[
   {id:'vi-al-pd',sid:'s3',apos:()=>document.getElementById('pav-names-section'),
+   nome:'pé-direito',resp:()=>visPdInformado(),
    msg:()=>'Pé-direito abaixo de 2,50 m'+(visPdBaixos().length?' — '+visPdBaixos().join(' · '):''),ativo:()=>visPdBaixos().length>0},
   {id:'vi-al-acess',sid:'s4',apos:()=>{const g=document.getElementById('g-acessibilidade');return g&&g.closest('.field');},
+   nome:'acessibilidade',resp:()=>visSel('acessibilidade').length>0,
    msg:()=>'Imóvel sem acessibilidade',ativo:()=>visSel('acessibilidade').includes('SEM ACESSIBILIDADE')},
   {id:'vi-al-zon',sid:'s13',apos:()=>{const c=document.querySelector('[data-g="zon-perm"]');return c&&c.closest('.mrow');},
+   nome:'uso de saúde no zoneamento',resp:()=>visSel('zon-perm').includes('SIM'),
    msg:()=>'Uso de saúde não permitido pelo zoneamento',ativo:()=>visSel('zon-perm').includes('NÃO')},
   {id:'vi-al-area',sid:'s14',apos:()=>{const c=document.querySelector('[data-g="area-programa"]');return c&&c.closest('.mrow');},
+   nome:'área para o programa',resp:()=>visSel('area-programa').length>0,
    msg:()=>'Área muito menor que o programa pretendido',ativo:()=>visSel('area-programa').includes('NÃO')},
 ];
 function montarImpedVisita(){
@@ -3372,6 +3679,11 @@ function impedAtivosVisita(){
   atualizarImpedVisita();
   return VISITA_IMPED.filter(a=>a.ativo()).map(a=>({id:a.id,sid:a.sid,msg:a.msg(),just:((document.getElementById(a.id+'-just')||{}).value||'').trim().toUpperCase()}));
 }
+/* dos quatro itens que podem impedir a implantação: quais foram verificados sem problema e quais ainda faltam confirmar */
+function impedSituacaoVisita(){
+  const livres=VISITA_IMPED.filter(a=>!a.ativo());
+  return {ok:livres.filter(a=>a.resp()).map(a=>a.nome),conf:livres.filter(a=>!a.resp()).map(a=>a.nome)};
+}
 document.addEventListener('click',e=>{if(e.target.closest('.chip,.mchip'))setTimeout(atualizarImpedVisita,0);});
 document.addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('pd-pav'))atualizarImpedVisita();});
 document.addEventListener('DOMContentLoaded',()=>setTimeout(atualizarImpedVisita,300));
@@ -3380,10 +3692,7 @@ document.addEventListener('DOMContentLoaded',()=>setTimeout(atualizarImpedVisita
 function gerarPDF(){
   collectText();
   const faltando=validarCamposObrigatorios();
-  if(faltando.length){
-    alert('Antes de gerar o PDF, preencha pelo menos um campo nestas seções:\n\n• '+faltando.join('\n• '));
-    return;
-  }
+  if(faltando.length&&!confirm('Estas seções ainda estão vazias:\n\n• '+faltando.join('\n• ')+'\n\nGerar o PDF mesmo assim?'))return;
   try{
     /* usados: campos que o PDF já mostra; o que sobrar preenchido na tela entra no fim da seção (pdfCamposRestantes) */
     const usados=new Set();
@@ -3393,7 +3702,7 @@ function gerarPDF(){
     const junta=(...p)=>p.filter(Boolean).join(' — ');
     const desfav=[],pend=[],naoAval=[];
     const ft=pdfFotos(LBLS);
-    let secAtual='',numPdf=0,secAx=[],secOcultos=0;
+    let secAtual='',secAx=[],secOcultos=0;
     const anexo=[],secRot={};
     const imped=impedAtivosVisita();
 
@@ -3422,7 +3731,7 @@ function gerarPDF(){
     const txtV=id=>{usados.add(id);const el=document.getElementById(id);if(!el)return '';const c=el.closest('.cond-field');if(c&&c.style.display==='none')return '';return (el.value||'').trim().toUpperCase();};
     const selG=(sid,g)=>{usados.add('g:'+g);return [...document.querySelectorAll(`#${sid} [data-g="${g}"].sel`)].map(c=>c.textContent.trim()).join(' / ');};
     function secV(sid,titulo,fn){
-      const num=String(numPdf+1).padStart(2,'0');
+      const num=String(parseInt(sid.slice(1),10)).padStart(2,'0');   /* o mesmo número da seção no app */
       secAtual='Seção '+num+' · '+titulo;secRot[sid]=secAtual;secAx=[];secOcultos=0;
       const partes=fn();
       const alertas=imped.filter(a=>a.sid===sid).map(a=>pdfAlertaRM(a.msg,pdfEsc(a.just))).join('');
@@ -3431,7 +3740,6 @@ function gerarPDF(){
       if(!corpo&&!secOcultos){naoAval.push(titulo);return '';}
       if(secAx.length)anexo.push({num,titulo,itens:secAx});
       if(!corpo)corpo=`<tr class="r-mais"><td colspan="2">Todos os itens desta seção conferidos sem ressalva — ver checklist completo no anexo</td></tr>`;
-      numPdf++;
       const fs=ft.porSec[parseInt(sid.slice(1),10)-1];
       const meta=[fs?'Fotos '+fs.join(', '):'',secOcultos?`${secOcultos} ${secOcultos>1?'itens':'item'} sem ressalva no anexo`:''].filter(Boolean).join('  ·  ');
       return pdfSecTabela(num,titulo,corpo,meta);
@@ -3508,14 +3816,14 @@ function gerarPDF(){
       row('Alvará de funcionamento',R['lic-alvara']),row('Habite-se',R['lic-hab']),
       obsR('Pendências normativas','obs-norm'),obsR('Restrições de condomínio','obs-cond')]);
 
-    const fotosH=ft.html?`<div class="quebra"><div class="sec-h"><div class="sec-eyebrow">Seção ${String(numPdf+1).padStart(2,'0')}</div><div class="sec-tit">Registro Fotográfico</div></div><div class="fg">${ft.html}</div></div>`:'';
+    const fotosH=ft.html?`<div class="quebra"><div class="sec-h"><div class="sec-eyebrow">Seção 15</div><div class="sec-tit">Registro Fotográfico</div></div><div class="fg">${ft.html}</div></div>`:'';
     if(!ft.html)naoAval.push('Registro Fotográfico');
     const anexoH=anexo.length?`<div class="quebra"><div class="sec-h"><div class="sec-eyebrow">Anexo</div><div class="sec-tit">Checklist completo</div></div><div class="anexo-cols">${anexo.map(s=>`<div class="ax-h">Seção ${s.num} · ${pdfEsc(s.titulo)}</div>${s.itens.map(x=>`<div class="ax-i"><span class="ax-l">${x.l}</span><span class="ax-v">${pdfValor(x.v,x.mk)}</span></div>`).join('')}`).join('')}</div></div>`:'';
     const impLista=imped.map(a=>({sec:secRot[a.sid]||'Análise técnica',html:`${pdfEsc(a.msg)}${a.just?`<div class="li-j">${pdfEsc(a.just)}</div>`:''}`}));
 
     const pontos=id=>pdfPar(id,R).split(/\n+/).map(s=>s.trim()).filter(Boolean).map(s=>`<div class="ponto-i">${s}</div>`).join('');
     const posi=pontos('positivos'),nega=pontos('negativos');
-    const inter={'POUCA INTERVENÇÃO':'BAIXO','MÉDIA INTERVENÇÃO':'MÉDIO','ALTA INTERVENÇÃO':'ALTO'}[R['intervencao']]||'';
+    const inter=grauVisita(R['intervencao']);
     const parecer=R['parecer-visita']||'';
     const sintese=`<div class="sintese"><div class="sint-tit">Síntese</div>
       ${pdfParecer(parecer)}
@@ -3605,7 +3913,7 @@ document.addEventListener('input',()=>{
   _autoSaveTimer=setTimeout(salvarRascunhoAutomatico,1200);
 });
 document.addEventListener('click',e=>{
-  if(e.target.closest('.chip,.mchip')){
+  if(e.target.closest('.chip,.mchip,.int-card,.pav-acao')){
     clearTimeout(_autoSaveTimer);
     _autoSaveTimer=setTimeout(salvarRascunhoAutomatico,400);
   }
@@ -3973,8 +4281,8 @@ rebuildPavSection=function(){
    ════════════════════════════════════════════════════════════════════ */
 
 var MODO='visita';
-const RM_SECS=['rm-s1','rm-s2','rm-s3','rm-s4','rm-s5','rm-s6','rm-s7','rm-s8','rm-s9','rm-s10','rm-s11','rm-s12','rm-s13','rm-s14'];
-const RM_LBLS=['DADOS GERAIS','LICENCIAMENTO','ESPAÇO FÍSICO','ESTRUTURA','INTERFERÊNCIAS','ELÉTRICA','CLIMATIZAÇÃO','TUBO QUENCH','GASES, INCÊNDIO E HIDRÁULICA','ENTRADA DO EQUIPAMENTO','REMANEJAMENTOS E FASEAMENTO','CUSTO','FOTOS','RESULTADO'];
+const RM_SECS=['rm-s1','rm-s2','rm-s3','rm-s4','rm-s5','rm-s6','rm-s7','rm-s8','rm-s9','rm-s10','rm-s11','rm-s12','rm-s14','rm-s13','rm-fim'];
+const RM_LBLS=['DADOS GERAIS','LICENCIAMENTO','ESPAÇO FÍSICO','ESTRUTURA','INTERFERÊNCIAS','ELÉTRICA','CLIMATIZAÇÃO','TUBO QUENCH','GASES, INCÊNDIO E HIDRÁULICA','ENTRADA DO EQUIPAMENTO','REMANEJAMENTOS E FASEAMENTO','CUSTO','ANÁLISE TÉCNICA','FOTOS','RELATÓRIO DE VIABILIDADE DE RM'];
 
 /* ── Autenticação individual (Supabase Auth) ──
    Cada integrante da equipe tem login próprio (e-mail corporativo + senha definida
@@ -4393,7 +4701,7 @@ const RM_DEF=[
   {t:'txt',id:'rm-el-trafo-pot',lbl:'Potência dos transformadores existentes',ph:'KVA'},
   {t:'txt',id:'rm-el-trafo-tensao',lbl:'Tensão dos transformadores existentes',ph:'V'},
   {t:'txt',id:'rm-el-trafo-disp',lbl:'Demanda disponível nos transformadores existentes',ph:'KVA'},
-  {t:'chips',id:'rm-el-tensao-unidade',lbl:'Tensão da unidade',excl:1,ops:['220/127','380/220','OUTRA'],show:{'OUTRA':'rm-el-tensao-outra-wrap'}},
+  {t:'chips',id:'rm-el-tensao-unidade',lbl:'Tensão da unidade',excl:1,ops:['220/127 V','380/220 V','OUTRA'],show:{'OUTRA':'rm-el-tensao-outra-wrap'}},
   {t:'cond',id:'rm-el-tensao-outra-wrap',itens:[
    {t:'txt',id:'rm-el-tensao-outra',lbl:'Qual a tensão?',ph:'EX: 440/254 V'},
   ]},
@@ -4533,7 +4841,7 @@ const RM_DEF=[
   {t:'cond',id:'rm-hi-wrap',itens:[
    {t:'chips',id:'rm-hi-desvio',lbl:'Será necessário desvio das redes hidráulicas?',ops:SNA},
   ]},
-  {t:'area',id:'rm-obs-hi',lbl:'Comentários — Rede Hidráulica',ph:'OBSERVAÇÕES DO BLOCO HIDRÁULICO...'},
+  {t:'area',id:'rm-obs-hi',lbl:'Comentários — Hidráulica',ph:'OBSERVAÇÕES DO BLOCO HIDRÁULICO...'},
  ]},
 ]},
 {id:'rm-s10',eyebrow:'Seção 10',titulo:'Entrada do Equipamento',pdfTag:'V10',pdfTitulo:'Entrada do Equipamento',cards:[
@@ -4620,7 +4928,7 @@ function montarItemRM(item){
     const step=item.t==='num'?' step="0.01"':'';
     const extra=item.projLbl?` oninput="atualizarProjLbl()"`:'';
     const al=item.alerta?` oninput="alertaNumRM(this,'${item.alerta.id}',${item.alerta.min})"`:'';
-    let html=`<div class="field"><label>${item.num?item.num+' · ':''}${item.lbl}${item.hint?` <span class="rm-hint">(${item.hint})</span>`:''}</label><input type="${tipo}"${step} id="${item.id}" placeholder="${item.ph||''}" autocomplete="dor360-sem-preenchimento"${extra}${al}></div>`;
+    let html=`<div class="field"><label>${item.num?item.num+' · ':''}${item.lbl}${item.hint?` <span class="rm-hint">(${item.hint})</span>`:''}</label><input type="${tipo}"${tipo==='number'?' inputmode="decimal"':''}${step} id="${item.id}" placeholder="${item.ph||''}" autocomplete="dor360-sem-preenchimento"${extra}${al}></div>`;
     if(item.alerta)html+=`<div class="cond-field rm-alerta" id="${item.alerta.id}" data-msg="${item.alerta.msg}" style="display:none"><div class="rm-alerta-box"><div class="rm-alerta-tit">⚠ Impedimento potencial — ${item.alerta.msg}</div><textarea id="${item.alerta.id}-just" rows="2" placeholder="${item.alerta.ph||'JUSTIFICATIVA / TRATATIVA...'}" spellcheck="true" lang="pt-BR"></textarea></div></div>`;
     return html;
   }
@@ -4647,7 +4955,7 @@ function montarModuloRM(){
   });
   // Seção de fotos do modo RM (mesma galeria do relatório; legendas rápidas específicas de RM)
   html+=`<div class="section" id="rm-s13">
-    <div class="sec-eyebrow">Seção 13</div>
+    <div class="sec-eyebrow">Seção 14</div>
     <div class="sec-title">Registro Fotográfico</div>
     <div class="rm-aviso" style="margin-bottom:1rem"><b>Evidências desta vistoria:</b> painel elétrico que alimentará o equipamento · disjuntores disponíveis · local proposto para a sala · trajeto de entrada do equipamento · local do chiller / casa de máquinas · trajeto do tubo quench. Fotos na horizontal.</div>
     <div id="fotos-lista-rm"></div>
@@ -4656,14 +4964,31 @@ function montarModuloRM(){
       <button class="add-foto-btn" style="flex:1" onclick="addFoto('upload')"><i class="ti ti-upload" style="font-size:20px"></i> Upload</button>
     </div>
   </div>`;
-  // Seção de resultado
+  // Análise técnica: impedimentos sinalizados, grau de intervenção e parecer
   html+=`<div class="section" id="rm-s14">
-    <div class="sec-eyebrow">Seção 14</div>
-    <div class="sec-title">Resultado da Avaliação</div>
+    <div class="sec-eyebrow">Seção 13</div>
+    <div class="sec-title">Análise Técnica</div>
     <div id="rm-alertas-resumo"></div>
     <div class="card">
       <div class="card-header">Avaliação</div>
       <div class="card-body">
+        <div class="field">
+          <label>Grau de intervenção</label>
+          <div id="g-rm-criticidade" data-campo="rm-criticidade">
+            <div class="int-card" data-n="1" data-v="BAIXO" onclick="selectIntervencao(this)">
+              <div class="int-top"><div class="int-dot"></div><div class="ic-label">Baixo</div></div>
+              <div class="ic-desc">A área atende com poucos ajustes de obra e de instalações</div>
+            </div>
+            <div class="int-card" data-n="2" data-v="MÉDIO" onclick="selectIntervencao(this)">
+              <div class="int-top"><div class="int-dot"></div><div class="ic-label">Médio</div></div>
+              <div class="ic-desc">Adequações de obra e de instalações na área da sala</div>
+            </div>
+            <div class="int-card" data-n="3" data-v="ALTO" onclick="selectIntervencao(this)">
+              <div class="int-top"><div class="int-dot"></div><div class="ic-label">Alto</div></div>
+              <div class="ic-desc">Reforço estrutural, infraestrutura nova ou remanejamento de áreas</div>
+            </div>
+          </div>
+        </div>
         <div class="mrow">
           <div class="mrow-label">Parecer técnico</div>
           <div class="mchips">
@@ -4678,17 +5003,33 @@ function montarModuloRM(){
         <div class="cond-field" id="rm-just-nao-wrap" style="display:none">
           <div class="field"><label>Justificativa da negativa</label><textarea id="rm-just-nao" rows="2" placeholder="EX: PÉ-DIREITO DE 2,30 M NO TRAJETO DE ENTRADA, ABAIXO DO MÍNIMO, SEM ALTERNATIVA DE ACESSO" spellcheck="true" lang="pt-BR"></textarea></div>
         </div>
-        <div class="mrow">
-          <div class="mrow-label">Grau de intervenção</div>
-          <div class="mchips">
-            <div class="mchip" data-g="rm-criticidade" data-excl="1">BAIXO</div>
-            <div class="mchip" data-g="rm-criticidade" data-excl="1">MÉDIO</div>
-            <div class="mchip" data-g="rm-criticidade" data-excl="1">ALTO</div>
+        <div class="field"><label>Parecer final</label><textarea id="rm-parecer" rows="3" placeholder="SÍNTESE DA AVALIAÇÃO PARA O RELATÓRIO..." spellcheck="true" lang="pt-BR"></textarea></div>
+      </div>
+    </div>
+  </div>`;
+  // Etapa final, como na visita: resumo do estudo e geração dos arquivos
+  html+=`<div class="section" id="rm-fim">
+    <div class="sec-eyebrow">Concluído</div>
+    <div class="sec-title">Estudo de Viabilidade de RM</div>
+    <div id="rm-resumo-content"></div>
+    <div class="card" style="margin-top:1.25rem">
+      <div class="card-header"><i class="ti ti-file-check" aria-hidden="true"></i>Status do Estudo</div>
+      <div class="card-body">
+        <div class="field">
+          <label>Relatório pronto para envio?</label>
+          <div class="chips" id="g-rm-pronto-envio">
+            <div class="chip" data-g="rm-pronto-envio" data-show="rm-pronto-envio-sim-wrap" data-excl="1">SIM</div>
+            <div class="chip" data-g="rm-pronto-envio" data-show="rm-pronto-envio-nao-wrap" data-excl="1">NÃO, SALVAR PARA CONTINUAR DEPOIS</div>
+          </div>
+          <div class="cond-field" id="rm-pronto-envio-sim-wrap" style="display:none;margin-top:10px">
+            <button class="btn-export-inline" onclick="gerarPDFRM()">Gerar PDF</button>
+            <button class="btn-export-inline apr-gerar" style="margin-top:8px" onclick="abrirApresentacao()">Gerar apresentação para a diretoria</button>
+          </div>
+          <div class="cond-field" id="rm-pronto-envio-nao-wrap" style="display:none;margin-top:10px">
+            <p style="font-size:12px;color:#1a7c40;font-weight:600;background:#e6f6eb;padding:10px 12px;border-radius:8px;border-left:3px solid #1a7c40;text-transform:uppercase;line-height:1.5">✓ DADOS SALVOS NESTE NAVEGADOR. VOLTE QUANDO QUISER PARA CONTINUAR. VOCÊ TAMBÉM PODE EXPORTAR UM ARQUIVO DE RASCUNHO PARA CONTINUAR EM OUTRO APARELHO.</p>
+            <button class="btn-export-inline" style="background:var(--azul-claro);color:#002855;margin-top:8px" onclick="exportarRascunho()">Exportar rascunho (arquivo)</button>
           </div>
         </div>
-        <div class="field"><label>Parecer final</label><textarea id="rm-parecer" rows="3" placeholder="SÍNTESE DA AVALIAÇÃO PARA O RELATÓRIO..." spellcheck="true" lang="pt-BR"></textarea></div>
-        <button class="btn-export-inline" onclick="gerarPDFRM()">Gerar PDF — Viabilidade de RM</button>
-        <button class="btn-export-inline apr-gerar" style="margin-top:8px" onclick="abrirApresentacao()">Gerar apresentação para a diretoria</button>
       </div>
     </div>
   </div>`;
@@ -4716,7 +5057,7 @@ function atualizarAlertasNumericosRM(){
   });
 }
 
-/* ── Painel de alertas na seção Resultado ── */
+/* ── Painel de alertas na seção Análise Técnica ── */
 function alertasAtivosRM(){
   return [...document.querySelectorAll('#rm-container .rm-alerta')]
     .filter(el=>el.style.display==='block')
@@ -4736,6 +5077,30 @@ function buildResultadoRM(){
   }else{
     box.innerHTML=`<div class="card"><div class="card-header" style="color:#dc2626">⚠ Impedimentos potenciais sinalizados (${alertas.length})</div><div class="card-body">${alertas.map(a=>`<div class="rm-alerta-box" style="margin-top:0">${a.origem?`<div style="font-size:9.5px;font-weight:800;letter-spacing:.14em;color:#8F6F3F;margin-bottom:3px">${a.origem}</div>`:''}<div class="rm-alerta-tit">${a.msg}</div><div style="font-size:12px;color:#1a2740;text-transform:uppercase;line-height:1.5">${a.just||'<i style="color:#94a3b8">SEM JUSTIFICATIVA REGISTRADA — PREENCHA NO ITEM CORRESPONDENTE</i>'}</div></div>`).join('')}</div></div>`;
   }
+}
+
+/* seções do estudo ainda sem nenhuma resposta (aviso antes de gerar e resumo final) */
+function secoesVaziasRM(){
+  const v=RM_SECS.slice(0,12).filter(id=>progressoSecao(id).resp===0).map(id=>RM_LBLS[RM_SECS.indexOf(id)]);
+  if(!fotos.length)v.push('FOTOS');
+  return v;
+}
+/* ── Etapa final da RM: resumo do estudo antes de gerar os arquivos (como na visita) ── */
+function buildResumoRM(){
+  collectText();
+  const R=D,E=pdfEsc;
+  const cor={'VIÁVEL':'tag-ok','VIÁVEL COM RESSALVAS':'tag-warn','INVIÁVEL':'tag-danger','BAIXO':'tag-ok','MÉDIO':'tag-warn','ALTO':'tag-danger'};
+  const row=(l,v,tag)=>{const vs=v?String(v):'—';return `<div class="srow"><span class="slbl">${l}</span><span class="sval">${tag&&cor[vs]?`<span class="tag ${cor[vs]}">${E(vs)}</span>`:E(vs)}</span></div>`;};
+  const card=(t,...rows)=>`<div class="sum-card"><div style="font-size:10px;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">${t}</div>${rows.join('')}</div>`;
+  const al=alertasAtivosRM(),vazias=secoesVaziasRM();
+  const grau=['BAIXO','MÉDIO','ALTO'].includes(R['rm-criticidade'])?R['rm-criticidade']:'';
+  let html=card('Identificação',row('PROJETO',R['rm-nome']),row('ENDEREÇO',R['rm-endereco']),row('TIPOLOGIA',contextoRM(R)));
+  html+=card('Análise Técnica',row('GRAU DE INTERVENÇÃO',grau,true),row('PARECER TÉCNICO',aprRMParecer(),true),
+    row('IMPEDIMENTOS POTENCIAIS',al.length?al.length+' SINALIZADO'+(al.length>1?'S':''):'NENHUM'),
+    row('SEÇÕES SEM RESPOSTA',vazias.length?vazias.join(' · '):'NENHUMA'));
+  if(R['rm-parecer'])html+=card('Parecer final',`<p style="font-size:12px;color:#1a2740;line-height:1.6;text-transform:uppercase;white-space:pre-wrap;overflow-wrap:anywhere">${E(R['rm-parecer'])}</p>`);
+  if(fotos.length){html+=`<div class="sum-card"><div style="font-size:10px;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">Fotos (${fotos.length})</div>`;fotos.forEach(f=>{html+=`<div class="foto-thumb-row"><img src="${f.dataUrl}" class="foto-thumb"><span class="foto-thumb-label">${E(f.label||'SEM LEGENDA')}</span></div>`;});html+=`</div>`;}
+  document.getElementById('rm-resumo-content').innerHTML=html;
 }
 
 /* ── Texto do contexto para capa e relatório ── */
@@ -5017,7 +5382,7 @@ function pdfLinhasRM(itens,R,ctx,nivel){
 function gerarPDFRM(){
   try{
     collectText();
-    const vazias=RM_SECS.slice(0,13).filter(id=>id==='rm-s13'?!fotos.length:progressoSecao(id).resp===0).map(id=>RM_LBLS[RM_SECS.indexOf(id)]);
+    const vazias=secoesVaziasRM();
     if(vazias.length&&!confirm('Estas seções ainda estão vazias:\n\n• '+vazias.join('\n• ')+'\n\nGerar o PDF mesmo assim?'))return;
     const R=D;
     const dataCurta=R['rm-data']?new Date(R['rm-data']+'T12:00:00').toLocaleDateString('pt-BR'):'';
@@ -5050,7 +5415,7 @@ function gerarPDFRM(){
       miolo+=pdfSecTabela(num,sec.titulo,corpo,meta);
     });
 
-    const fotosH=ft.html?`<div class="quebra"><div class="sec-h"><div class="sec-eyebrow">Seção 13</div><div class="sec-tit">Registro Fotográfico</div></div><div class="fg">${ft.html}</div></div>`:'';
+    const fotosH=ft.html?`<div class="quebra"><div class="sec-h"><div class="sec-eyebrow">Seção 14</div><div class="sec-tit">Registro Fotográfico</div></div><div class="fg">${ft.html}</div></div>`:'';
     if(!ft.html)naoAval.push('Registro Fotográfico');
     const anexoH=anexo.length?`<div class="quebra"><div class="sec-h"><div class="sec-eyebrow">Anexo</div><div class="sec-tit">Checklist completo</div></div><div class="anexo-cols">${anexo.map(s=>`<div class="ax-h">Seção ${s.num} · ${pdfEsc(s.titulo)}</div>${s.itens.map(x=>`<div class="ax-i"><span class="ax-l">${x.l}</span><span class="ax-v">${pdfValor(x.v,x.mk)}</span></div>`).join('')}`).join('')}</div></div>`:'';
 
@@ -5150,15 +5515,16 @@ const ICONES_SEC=[
 const IC_CIFRAO='M12 3v18 M16 7.5c0-1.7-1.8-3-4-3s-4 1.3-4 3 1.6 2.6 4 3 4 1.3 4 3-1.8 3-4 3-4-1.3-4-3';
 const IC_QUENCH='M7 3v9a5 5 0 0 0 5 5h9 M13 3v7a3 3 0 0 0 3 3h5 M18 20l3-3-3-3';
 const IC_REMAN='M4 7h12 M13 4l3 3-3 3 M20 17H8 M11 14l-3 3 3 3';
+const IC_ONDAS='M12 12h.01 M8.5 8.5a5 5 0 0 0 0 7 M15.5 8.5a5 5 0 0 1 0 7 M5.6 5.6a9 9 0 0 0 0 12.8 M18.4 5.6a9 9 0 0 1 0 12.8';
 function iconesAtual(){
   if(MODO!=='rm')return ICONES_SEC;
   // mapa de ícones conforme a quantidade de etapas RM vigente
   const base={ 'CONTEXTO':ICONES_SEC[0],'DADOS GERAIS':ICONES_SEC[0],'LICENCIAMENTO':ICONES_SEC[12],
-    'ESPAÇO FÍSICO':ICONES_SEC[2],'ESTRUTURA':ICONES_SEC[6],'INTERFERÊNCIAS':ICONES_SEC[13],
+    'ESPAÇO FÍSICO':ICONES_SEC[2],'ESTRUTURA':ICONES_SEC[6],'INTERFERÊNCIAS':IC_ONDAS,
     'ELÉTRICA':ICONES_SEC[7],'INSTALAÇÕES':ICONES_SEC[7],'CLIMATIZAÇÃO':ICONES_SEC[10],
     'TUBO QUENCH':IC_QUENCH,'GASES, INCÊNDIO E HIDRÁULICA':ICONES_SEC[9],
     'ENTRADA DO EQUIPAMENTO':ICONES_SEC[3],'REMANEJAMENTOS E FASEAMENTO':IC_REMAN,
-    'CUSTO':IC_CIFRAO,'FOTOS':ICONES_SEC[14],'RESULTADO':ICONES_SEC[15]};
+    'CUSTO':IC_CIFRAO,'ANÁLISE TÉCNICA':ICONES_SEC[13],'FOTOS':ICONES_SEC[14],'RELATÓRIO DE VIABILIDADE DE RM':ICONES_SEC[15]};
   return lblsAtual().map(l=>base[l]||ICONES_SEC[0]);
 }
 
@@ -5192,6 +5558,14 @@ function condicionalOculta(el){
   }
   return false;
 }
+/* comentários e observações são opcionais: ficam fora da contagem de preenchimento */
+function campoOpcional(el){return /^(rm-)?obs-/.test(el.id||'');}
+function marcarOpcionais(){
+  document.querySelectorAll('.section textarea[id]').forEach(t=>{
+    if(!campoOpcional(t))return;
+    const f=t.closest('.field');if(f)f.classList.add('opc');
+  });
+}
 function progressoSecao(secId){
   if(secId==='s15'||secId==='rm-s13')return {resp:(typeof fotos!=='undefined'&&fotos.length)?1:0,total:1};
   const sec=document.getElementById(secId);
@@ -5206,13 +5580,20 @@ function progressoSecao(secId){
   });
   grupos.forEach(v=>{total++;if(v)resp++;});
   sec.querySelectorAll('input[type=text],input[type=number],input[type=date],textarea,select').forEach(el=>{
-    if(condicionalOculta(el))return;
+    if(condicionalOculta(el)||campoOpcional(el))return;
     if(el.closest('.rm-alerta'))return;        // justificativa de alerta não conta como pergunta
     total++;if((el.value||'').trim()!=='')resp++;
   });
   sec.querySelectorAll('.int-card').forEach(()=>{});
   if(sec.querySelector('.int-card')){total++;if(sec.querySelector('.int-card.sel'))resp++;}
   return {resp,total};
+}
+/* a barra do topo mostra o quanto do levantamento está preenchido (o mesmo número do mapa) */
+function atualizarBarra(){
+  const b=document.getElementById('prog');if(!b)return;
+  const pct=progressoGeral().pct;
+  b.style.width=Math.max(pct,2)+'%';
+  const barra=b.parentElement;if(barra){barra.setAttribute('role','progressbar');barra.setAttribute('aria-valuenow',pct);barra.setAttribute('aria-label','Preenchimento: '+pct+'%');}
 }
 function progressoGeral(){
   const S=secsAtual();let r=0,t=0,completas=0;
@@ -5272,7 +5653,8 @@ function irParaSecao(i){
   cur=i;
   document.getElementById(S[cur]).classList.add('active');
   if(S[cur]==='s-resumo')buildResumo();
-  if(typeof buildResultadoRM==='function'&&S[cur]===RM_SECS[RM_SECS.length-1])buildResultadoRM();
+  if(typeof buildResultadoRM==='function'&&S[cur]==='rm-s14')buildResultadoRM();
+  if(typeof buildResumoRM==='function'&&S[cur]==='rm-fim')buildResumoRM();
   updateNav();fecharMapa();
   document.getElementById('modo-home').style.display='none';
   window.scrollTo(0,0);vibra(8);
@@ -5290,7 +5672,7 @@ function montarIconesSecoes(){
 }
 /* botão de câmera no título: fotografa já com a legenda da seção */
 function montarBotoesFotoSecao(){
-  const SEM=['s15','s-resumo','rm-s13','rm-s14'];
+  const SEM=['s15','s-resumo','rm-s13','rm-s14','rm-fim'];
   secsAtual().forEach((id,i)=>{
     if(SEM.includes(id))return;
     const t=document.querySelector('#'+id+' .sec-title');
@@ -5316,7 +5698,10 @@ function montarBlocos(){
     const ci=document.createElement('div');ci.className='card-ci';
     resto.forEach(el=>ci.appendChild(el));
     c.appendChild(ci);card.appendChild(c);
-    card.classList.add('aberto');
+    /* a Elétrica da RM é a etapa mais longa: só o primeiro cartão começa aberto */
+    const sec=card.closest('.section');
+    const recolhido=sec&&sec.id==='rm-s6'&&sec.querySelector('.card')!==card;
+    card.classList.toggle('aberto',!recolhido);
     const cc=document.createElement('span');cc.className='cc';
     cc.innerHTML='<span class="cc-n"></span><i class="seta">▾</i>';
     hdr.appendChild(cc);
@@ -5325,6 +5710,7 @@ function montarBlocos(){
       card.classList.toggle('aberto');vibra(6);
     });
   });
+  marcarOpcionais();
   atualizarContadores();
 }
 function progressoCard(card){
@@ -5338,7 +5724,7 @@ function progressoCard(card){
   });
   grupos.forEach(v=>{total++;if(v)resp++;});
   card.querySelectorAll('input[type=text],input[type=number],input[type=date],textarea,select').forEach(el=>{
-    if(condicionalOculta(el)||el.closest('.rm-alerta'))return;
+    if(condicionalOculta(el)||el.closest('.rm-alerta')||campoOpcional(el))return;
     total++;if((el.value||'').trim()!=='')resp++;
   });
   if(card.querySelector('.int-card')){total++;if(card.querySelector('.int-card.sel'))resp++;}
@@ -5348,6 +5734,8 @@ var _contTimer=null;
 function atualizarContadores(){
   clearTimeout(_contTimer);
   _contTimer=setTimeout(()=>{
+    if(typeof atualizarPavs==='function')atualizarPavs();
+    atualizarBarra();
     document.querySelectorAll('.section .card[data-bloco]').forEach(card=>{
       const p=progressoCard(card);
       const n=card.querySelector('.cc-n');if(!n)return;
@@ -5360,7 +5748,14 @@ function atualizarContadores(){
       if(completo&&!car){
         car=document.createElement('span');car.className='carimbo-ok';car.textContent='COMPLETO';
         card.querySelector('.cc').prepend(car);
-        if(!tinha&&card.classList.contains('aberto')){vibra([20,40,20]);setTimeout(()=>card.classList.remove('aberto'),650);}
+        if(!tinha&&card.classList.contains('aberto')){
+          vibra([20,40,20]);
+          /* o cartão só se fecha sozinho se não houver comentário opcional para escrever e se ninguém estiver digitando nele */
+          const temOpcional=[...card.querySelectorAll('textarea,input')].some(el=>campoOpcional(el)&&!condicionalOculta(el));
+          const foco=document.activeElement;
+          const digitando=foco&&card.contains(foco)&&/^(INPUT|TEXTAREA)$/.test(foco.tagName);
+          if(!temOpcional&&!digitando)setTimeout(()=>card.classList.remove('aberto'),650);
+        }
       }
       if(!completo&&car)car.remove();
     });
@@ -5373,8 +5768,7 @@ document.addEventListener('input',e=>{if(e.target.closest('.section .card'))atua
 function navVoltar(){if(cur===0){abrirHome();}else{navTo(-1);}}
 function updateNav(){
   const S=secsAtual(),L=lblsAtual();
-  const pct=Math.round((cur/(S.length-1))*100);
-  document.getElementById('prog').style.width=pct+'%';
+  atualizarBarra();
   document.getElementById('prog-lbl').textContent=L[cur];
   document.getElementById('sec-ctr').textContent=(cur+1)+' / '+S.length;
   const back=document.getElementById('btn-back');
