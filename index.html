@@ -222,6 +222,10 @@ textarea{resize:none;line-height:1.5;overflow:hidden;min-height:64px}
 .apr-passos{display:flex;gap:8px;flex-wrap:wrap}
 a.apr-b{text-decoration:none;display:inline-flex;align-items:center}
 .apr-copilot textarea{overflow:auto;max-height:220px}
+.apr-conferir{margin-top:10px;padding:10px 12px;border-left:3px solid #B3541E;background:#FBF3EC;border-radius:4px;font-size:12px;line-height:1.45;color:#3A2A1E}
+.apr-conferir b{display:block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#8A3F12;margin-bottom:4px}
+.apr-conferir ul{margin:0 0 6px 16px;padding:0}
+.apr-conferir span{font-size:11px;color:#7A6A5E}
 .apr-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .apr-foto{position:relative;border:2px solid var(--cinza-borda);border-radius:8px;overflow:hidden;background:#fff;cursor:pointer}
 .apr-foto img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -2688,6 +2692,12 @@ function aprContador(){
 }
 function aprAtualizaGrade(){const g=document.getElementById('apr-grade');if(g)g.innerHTML=aprGradeFotos();aprContador();}
 function aprAtualizaMiniMapa(){const box=document.getElementById('apr-minimapa');if(box&&_aprMapa)box.innerHTML=aprSvgMapa(_aprMapa,aprDados().uf,true);}
+/* recado "Conferir com a equipe" que o Copilot devolve: dados que se contradizem ou que fazem falta */
+function aprAvisoConferir(){
+  const l=(aprDados().conferir||[]);
+  if(!l.length)return '';
+  return `<div class="apr-conferir"><b>O Copilot pediu para conferir no levantamento</b><ul>${l.map(x=>`<li>${pdfEsc(x)}</li>`).join('')}</ul><span>Este recado não entra na apresentação.</span></div>`;
+}
 /* cartão "Textos com o Copilot", igual na visita e na RM */
 function aprCartaoCopilot(oque){
   return `<section class="apr-card apr-copilot"><div class="apr-card-h">Textos com o Copilot<span>Opcional</span></div><div class="apr-card-b">
@@ -2695,6 +2705,7 @@ function aprCartaoCopilot(oque){
     <div class="apr-passos"><button type="button" class="apr-b" data-acao="copiar-prompt">1 · Copiar pedido para o Copilot</button><a class="apr-b leve" href="${APR_COPILOT_URL}" target="_blank" rel="noopener">2 · Abrir o Copilot</a></div>
     <div id="apr-prompt-box" hidden><div class="apr-hint">Não deu para copiar sozinho. Selecione todo o texto abaixo, copie e cole no Copilot.</div><textarea rows="6" readonly class="apr-livre"></textarea></div>
     <div class="field"><label>3 · Cole aqui a resposta do Copilot</label><textarea data-resposta rows="3" class="apr-livre" placeholder="Cole a resposta inteira, do [RESUMO] até o [FIM]"></textarea><button type="button" class="apr-b apr-refaz" data-acao="aplicar-copilot" style="margin-top:6px">4 · Aplicar os textos do Copilot</button></div>
+    ${aprAvisoConferir()}
   </div></section>`;
 }
 function aprRender(){
@@ -2783,7 +2794,7 @@ function aprEventos(){
       const ta=corpo.querySelector('[data-resposta]');
       const feitos=aprAplicarResposta(ta?ta.value:'');
       if(!feitos.length){toastApp('Não encontrei os marcadores da resposta, como [RESUMO]. Cole a resposta inteira do Copilot.');return;}
-      aprSalvar();aprRender();toastApp('Textos do Copilot aplicados: '+feitos.join(', ')+'. Confira antes de gerar.');return;
+      aprSalvar();aprRender();toastApp('Textos do Copilot aplicados: '+feitos.join(', ')+'. '+((aprDados().conferir||[]).length?'Ele deixou um recado para conferir.':'Confira antes de gerar.'));return;
     }
     if(ac){const sug=ac.dataset.acao==='sugerir';a.fotos=sug?aprSugestao():[];a.ed.fotos=!sug;aprSalvar();aprAtualizaGrade();return;}
     const fa=t.closest('.apr-fachada .apr-foto');
@@ -2860,44 +2871,99 @@ const APR_COPILOT_FONTE=`FONTE
 function aprPromptCopilot(){
   const a=aprDados(),pavs=aprPavs();
   const marcasPav=pavs.map(nm=>`[PAVIMENTO: ${nm}]`).join('\n');
-  return `Você vai escrever os textos de uma apresentação sobre um imóvel visitado pela equipe de Projetos Especiais da Rede D'Or. Quem lê é a diretoria corporativa, que não é da área de obras nem de engenharia. Ela lê em poucos minutos e decide se o imóvel será escolhido ou não. Seu papel é organizar os fatos da visita com precisão, em linguagem que essa diretoria entenda. A decisão é dela: não recomende nem desaconselhe o imóvel.
+  return `Você é arquiteto sênior de estabelecimentos de saúde. Vai escrever os textos de uma apresentação sobre um imóvel visitado pela equipe de Projetos Especiais da Rede D'Or. Quem lê é a diretoria corporativa, que não é da área de obras nem de engenharia. Ela lê em poucos minutos e decide se o imóvel será escolhido ou não. Seu papel é fazer a leitura técnica do levantamento: dizer o que cada fato significa para implantar a unidade pretendida, em linguagem que essa diretoria entenda. A decisão é dela: não recomende nem desaconselhe o imóvel.
 
 ${APR_COPILOT_FONTE}
 - As linhas "Impedimento potencial" são os pontos mais graves da visita. Nenhuma pode ficar de fora dos pontos negativos.
-- Os pontos positivos e negativos anotados na seção 14 são a fonte principal dos blocos de pontos. As observações das outras seções completam.
+- Os pontos positivos e negativos anotados na seção 14 são de quem visitou o imóvel. Todos entram na resposta, reescritos. Depois complete com o que a sua análise encontrar nas outras seções.
+
+COMO ANALISAR (faça em silêncio, antes de escrever)
+1. Leia o levantamento inteiro. Guarde o uso pretendido (tipo de unidade e programa): tudo é pesado em relação a ele.
+2. Classifique cada fato em um destes grupos:
+- ajuda: já existe e dá para aproveitar;
+- obra: precisa ser feito ou refeito;
+- trava: depende de aprovação ou regularização de terceiros;
+- limite: restringe o uso de um pavimento ou do imóvel;
+- pendência: está "A VERIFICAR".
+3. Cruze os dados entre as seções. A análise sai daqui:
+- número de pavimentos com elevador, rampa e acessibilidade: quais pavimentos ficam sem acesso para pessoa com deficiência;
+- área total, área de cada pavimento e a resposta "A área comporta o programa?" com o programa pretendido e o viável: o programa cabe inteiro, em parte ou muda;
+- vagas existentes com as exigidas, embarque e ambulância;
+- escadas, portas e rota de fuga com a situação nos Bombeiros;
+- licenciamento como um conjunto (zoneamento, uso de saúde, Habite-se, alvará, Bombeiros, tombamento): o que está regular, o que trava e o que falta confirmar;
+- cada instalação (energia, água e esgoto, ar-condicionado, gases, incêndio): existe e aproveita, existe e precisa refazer, não existe ou a confirmar;
+- áreas de apoio que não existem (abrigo de resíduos, depósito de limpeza, copa, vestiários, área técnica): precisam ser criadas dentro do imóvel;
+- estado de conservação e acabamentos com o grau de intervenção e a justificativa;
+- tombamento, árvore ou poste no acesso: são travas, porque dependem de terceiros (órgão de patrimônio, prefeitura, concessionária de energia);
+- convenção de condomínio e Habite-se emitido para outro uso: diga o fato e ponha a adequação ao uso de saúde na linha "A confirmar antes da decisão".
+4. Ordene pelo peso para a decisão: impedimento potencial, trava, limite, obra, pendência, ajuste.
+
+O QUE PESA EM CADA TIPO DE UNIDADE (use para dar peso e para dizer o efeito quando um item não existe)
+- Qualquer unidade de saúde: acesso para pessoa com deficiência em todo pavimento com atendimento; rota de fuga e AVCB em dia; zoneamento, Habite-se e alvará; caixa-d'água; abrigo de resíduos e depósito de limpeza.
+- CEMED (consultórios): lavatório em cada consultório, por isso pesam água e esgoto em todos os pavimentos; pesam também vagas e embarque e desembarque.
+- Coleta: lavatório nas salas de coleta; pesam acesso no nível da rua e abrigo de resíduos.
+- Imuno (infusão de imunobiológicos): pesam ar-condicionado, água e esgoto, embarque e desembarque.
+- Oncologia: a sala de aplicação de quimioterapia pede oxigênio, ar medicinal e energia de emergência (gerador); pesam também ar-condicionado, embarque e desembarque.
+- Nefrologia: a hemodiálise pede sala de tratamento de água com reservatório próprio, oxigênio e energia de emergência (gerador); pesam caixa-d'água e esgoto.
+- SADT (exames de imagem): equipamento pesado e sensível, por isso pesam estrutura do piso, pé-direito, entrada de energia, gerador e ar-condicionado.
+- Se o tipo de unidade não estiver nesta lista, pese pelo programa escrito no levantamento. Nunca escreva que um item é dispensável.
+
+ANÁLISE NÃO É INVENÇÃO
+- Análise é ligar dois fatos do levantamento ou dizer o efeito direto de um fato. Exemplos: "Dois pavimentos e nenhum elevador: o superior fica sem acesso para cadeirante até instalar elevador ou plataforma." "Imóvel tombado: obra na fachada depende de aprovação do órgão de patrimônio."
+- Invenção é criar dado: número, medida, quantidade, norma, custo, prazo ou causa. Nunca faça.
+- O efeito só pode ser de quatro tipos: depende de aprovação de quem; precisa de qual obra; limita qual uso; falta confirmar o quê.
+- Frase vaga não é análise: "possíveis restrições", "precisa ser avaliado", "requer atenção", "pode impactar". Diga o efeito concreto ou fique só com o fato.
+- Se o efeito não for direto e certo, fique só com o fato.
+- "Existe" não é o mesmo que "dá para aproveitar". Só diga que dá para aproveitar quando o levantamento disser.
+- Quando um item não existe, só escreva que precisa instalar se a lista "O que pesa em cada tipo de unidade" ou o levantamento disser que este tipo de unidade precisa dele. Senão, escreva só que não existe.
+- Não faça conta: nada de diferença, soma ou porcentagem que não esteja no levantamento.
 
 LINGUAGEM PARA QUEM NÃO É DA ÁREA TÉCNICA
-- Diga o efeito prático em vez do termo técnico: o que existe, se dá para aproveitar, o que precisa ser feito e o que depende de terceiros (prefeitura, Bombeiros, Vigilância Sanitária, concessionária de energia, condomínio).
 - Troque o jargão por palavra comum: "para-raios" em vez de SPDA, "ar-condicionado" em vez de HVAC, "caixa-d'água" em vez de reservatório.
 - Podem ficar as siglas que a diretoria conhece: AVCB, Habite-se, VISA, CEMED, SADT.
-- Deixe de fora o detalhe que só interessa à obra: bitola de cabo, número de medidor, tipo de disjuntor, material de corrimão.
-- Só afirme o efeito prático que está escrito no levantamento. Não estime custo nem prazo.
-- Não deduza consequência, risco nem necessidade. Se o levantamento diz só "Imóvel tombado: SIM", escreva "Imóvel tombado ou em área de interesse histórico" e pare aí, sem "com possíveis restrições" nem "precisa ser avaliado".
+- Deixe de fora o detalhe que só interessa à obra: bitola de cabo, tensão elétrica, número de medidor, tipo de disjuntor, material de corrimão.
+- Escreva "acesso para pessoa com deficiência" ou "acesso para cadeirante", nunca "acesso acessível".
+- Escreva "do pavimento superior", nunca só "superiores" (exemplo: "acabamentos do pavimento superior").
 
 ${APR_COPILOT_ESTILO}
 
-EXEMPLOS DE REESCRITA (mostram só o jeito de escrever; não copie o conteúdo)
-Anotação: "FOI IDENTIFICADO QUE A RAMPA DE ACESSO POSSUI INCLINAÇÃO SUPERIOR A 8,33%, SENDO NECESSÁRIA A REVISÃO PARA ATENDIMENTO À NBR 9050."
-Linha: Rampa de acesso com inclinação acima de 8,33%; precisa ser refeita para atender à norma de acessibilidade.
-Anotação: "ENTRADA DE ENERGIA: INDIVIDUAL. POSSUI GERADOR: NÃO. SPDA: A VERIFICAR."
-Linha: Energia elétrica: entrada própria do imóvel, sem gerador; para-raios a confirmar.
+EXEMPLOS (mostram só o jeito de escrever; não copie o conteúdo)
+Levantamento: "ESCADAS INTERNAS: SIM. ELEVADORES: NÃO. NÚMERO DE PAVIMENTOS: 2."
+Linha fraca: Não possui elevador.
+Linha boa: Sem elevador: o pavimento superior só recebe público depois de instalar elevador ou plataforma.
+Levantamento: "SITUAÇÃO REGULAR PERANTE O CORPO DE BOMBEIROS?: NÃO. LARGURA DA ESCADA ≥ 1,10 m?: NÃO."
+Linha fraca: Bombeiros irregular e escada estreita.
+Linha boa: Sem AVCB e com escada abaixo de 1,10 m: a regularização nos Bombeiros depende de obra na escada.
+Levantamento: "POSSUI GERADOR?: SIM. INFRAESTRUTURA APROVEITÁVEL?: SIM."
+Linha boa: Energia elétrica: gerador e instalação existentes, aproveitáveis.
+
+MODELO DE BLOCO (outro imóvel, de oncologia; mostra só o nível esperado)
+[PONTOS NEGATIVOS]
+Impedimento potencial: uso de saúde não permitido pelo zoneamento; depende de aprovação da prefeitura.
+Imóvel tombado: obra na fachada depende de aprovação do órgão de patrimônio.
+Sem gerador: a sala de quimioterapia só funciona depois de instalar um.
+Subsolo sem rampa nem elevador: fica sem uso para atendimento.
+Piso e forro em estado ruim nos dois pavimentos: precisam ser trocados.
+A confirmar antes da decisão: Habite-se, para-raios e rede de gases medicinais.
 
 O QUE VAI EM CADA BLOCO
-[RESUMO]: um parágrafo de até 5 frases e até 600 caracteres, nesta ordem: o que é o imóvel (ocupação, área total, número de pavimentos) e a distância do hospital de referência; estado de conservação; uso pretendido e programa; grau de intervenção estimado (baixo, médio ou alto), em letra minúscula.
-[ACESSIBILIDADE E VAGAS]: até 6 linhas, até 25 palavras cada, nesta ordem: acesso principal e acessibilidade; elevador; escadas e rota de fuga; vagas existentes comparadas às exigidas, só quando os dois números estiverem no levantamento; embarque, desembarque e ambulância.
-[PAVIMENTO: nome]: um bloco para cada pavimento do formato abaixo, com o nome exatamente igual. A primeira linha é sempre "Área: X m². Pé-direito: Y m." (só com os dados que existirem). Depois, até 4 linhas de até 20 palavras: acabamentos e se dá para aproveitar, restrições físicas e o que precisa ser feito.
+[RESUMO]: um parágrafo de até 6 frases e até 700 caracteres, nesta ordem: o que é o imóvel (ocupação, área total, número de pavimentos) e a distância do hospital de referência; estado de conservação; uso pretendido e se o programa cabe; grau de intervenção estimado (baixo, médio ou alto), em letra minúscula; por fim duas frases curtas, uma começando por "A favor:" e outra por "Contra:", com o que mais pesa de cada lado.
+[ACESSIBILIDADE E VAGAS]: até 6 linhas, até 25 palavras cada, nesta ordem: acesso principal e acessibilidade; elevador e pavimentos sem acesso; escadas e rota de fuga; vagas existentes comparadas às exigidas, só quando os dois números estiverem no levantamento; embarque, desembarque e ambulância.
+[PAVIMENTO: nome]: um bloco para cada pavimento do formato abaixo, com o nome exatamente igual. A primeira linha é sempre "Área: X m². Pé-direito: Y m." (só com os dados que existirem). Depois, até 4 linhas de até 20 palavras: acabamentos e se dá para aproveitar; o que limita o uso do pavimento; o que precisa ser feito.
 [INFRAESTRUTURA E LICENCIAMENTO]: uma linha para cada tema que tiver informação no levantamento, até 25 palavras, começando pelo nome do tema e dois-pontos, nesta ordem: Estrutura; Energia elétrica; Água e esgoto; Ar-condicionado; Gases medicinais; Combate a incêndio; Licenciamento e documentação. Em cada linha: o que existe, se dá para aproveitar e o que falta fazer ou confirmar. Tema sem informação fica de fora.
-[PONTOS POSITIVOS]: até 6 linhas, até 12 palavras cada, da vantagem mais forte para a mais fraca. Só vantagens reais do imóvel para o uso pretendido; área, endereço ou programa sozinhos não são vantagem.
-[PONTOS NEGATIVOS]: até 6 linhas, até 15 palavras cada, do mais grave para o menos grave. Comece pelos impedimentos potenciais, uma linha para cada, com a justificativa resumida quando houver. Depois, o que pode travar a implantação (licenciamento, documentação, estrutura, desapropriação ou alargamento viário), o que aumenta a obra e, por último, os ajustes.
+[PONTOS POSITIVOS]: até 6 linhas, até 15 palavras cada, do mais forte para o mais fraco. Primeiro os pontos que a equipe anotou na seção 14. Depois, o que a análise encontrar que reduz obra, licenciamento ou risco para o uso pretendido, com o motivo na própria linha. Característica solta que a equipe não anotou (área, "imóvel novo") não é ponto positivo.
+[PONTOS NEGATIVOS]: até 6 linhas, até 15 palavras cada, do mais grave para o menos grave. Comece pelos impedimentos potenciais, uma linha para cada, com a medida encontrada e o limite que o levantamento cita (exemplo: "pé-direito de 2,38 m, abaixo de 2,50 m") e a justificativa resumida quando houver. Depois as travas, os limites e as obras, cada linha com o fato e o efeito. Cada linha trata de um assunto só: se não couber, deixe de fora o menos grave, que já aparece nos outros blocos. Junte as pendências numa única linha no fim, começando por "A confirmar antes da decisão:".
+[CONFERIR COM A EQUIPE]: recado para a equipe, que não entra na apresentação. Até 3 linhas, só com erro ou dúvida do próprio levantamento: dois dados que se contradizem, número que parece erro de digitação, medida ambígua que muda a leitura ou resposta essencial em branco. Não escreva tarefa, dúvida de projeto nem próximo passo. Na maioria das visitas a resposta certa é "Nada a conferir".
 
 REVISÃO FINAL
 Depois de escrever, releia a resposta linha por linha e corrija antes de enviar. Envie só a versão corrigida, sem comentar a revisão.
-- Para cada linha, ache no levantamento o item de onde ela saiu. Se não achar, apague a linha ou o trecho.
+- Para cada linha, ache no levantamento o fato de onde ela saiu. Se não achar, apague.
 - Todo número da resposta está no levantamento, com o mesmo valor.
-- Nenhuma linha traz consequência, risco ou necessidade que o levantamento não escreveu (trechos como "com possíveis restrições", "precisa ser avaliado", "pode exigir").
+- Todo efeito é de um dos quatro tipos e é direto. Se for vago ou incerto, corte o efeito e deixe o fato.
 - Nada que esteja "A VERIFICAR" foi escrito como fato.
 - Todo impedimento potencial do levantamento aparece nos pontos negativos.
-- Não há parecer de viabilidade nem recomendação.
+- Todo ponto positivo e negativo que a equipe anotou na seção 14 aparece.
+- Não há parecer de viabilidade, recomendação, custo, prazo nem conta nova.
 - Nenhuma linha passa do limite de palavras do bloco.
 - Alguém que não é engenheiro entende cada linha.
 - Os marcadores estão exatamente como no formato.
@@ -2911,6 +2977,7 @@ ${marcasPav}
 [INFRAESTRUTURA E LICENCIAMENTO]
 [PONTOS POSITIVOS]
 [PONTOS NEGATIVOS]
+[CONFERIR COM A EQUIPE]
 [FIM]
 
 DADOS DO IMÓVEL
@@ -2984,7 +3051,7 @@ function aprSemAcento(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/
 function aprLerResposta(txt){
   const t=String(txt||'').replace(/\r/g,'').replace(/\*\*|__/g,'');
   /* o Copilot às vezes escreve o texto na mesma linha do marcador: "[RESUMO] Imóvel de rua..." */
-  const re=/\[\s*(RESUMO|ACESSIBILIDADE E VAGAS|PAVIMENTO\s*:[^\]\n]{1,50}|INFRAESTRUTURA E LICENCIAMENTO|PONTOS POSITIVOS|PONTOS NEGATIVOS|PONTOS DE ATEN[CÇ][AÃ]O|FIM)\s*\][ \t:]*/gi,marcas=[];let m;
+  const re=/\[\s*(RESUMO|ACESSIBILIDADE E VAGAS|PAVIMENTO\s*:[^\]\n]{1,50}|INFRAESTRUTURA E LICENCIAMENTO|PONTOS POSITIVOS|PONTOS NEGATIVOS|PONTOS DE ATEN[CÇ][AÃ]O|CONFERIR COM A EQUIPE|FIM)\s*\][ \t:]*/gi,marcas=[];let m;
   while((m=re.exec(t)))marcas.push({nome:aprSemAcento(m[1]).replace(/\s*:\s*/,': '),ini:m.index,fim:re.lastIndex});
   const blocos={},pavs=[];
   marcas.forEach((k,i)=>{
@@ -3021,6 +3088,8 @@ function aprAplicarResposta(txt){
   poe('INFRAESTRUTURA E LICENCIAMENTO','infra','infraestrutura','\n');
   poe('PONTOS POSITIVOS','posi','positivos','\n');
   poe('PONTOS NEGATIVOS','nega','negativos','\n');
+  /* recado do Copilot para a equipe: aparece na tela e não vai para os slides */
+  a.conferir=(b['CONFERIR COM A EQUIPE']||[]).filter(l=>!/^nada a conferir\.?$/i.test(l)).slice(0,8);
   return feitos;
 }
 async function aprCopiarPrompt(btn){
