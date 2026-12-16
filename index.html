@@ -297,6 +297,10 @@ a.apr-b{text-decoration:none;display:inline-flex;align-items:center}
 .colab-rot{font-size:8.5px;font-weight:800;letter-spacing:.14em;color:#C6A27C;margin:0 0 7px}
 .colab-email{width:100%;box-sizing:border-box;margin:2px 0 12px;text-transform:none!important;letter-spacing:.02em!important}
 .ficha.convite{margin-bottom:12px}
+.mrow-dica{display:block;font-size:10px;font-weight:400;letter-spacing:0;text-transform:none;opacity:.7;margin-top:3px;line-height:1.35}
+.imp-sug{background:rgba(179,84,30,.12);border:1px solid rgba(232,150,100,.35);border-radius:8px;padding:10px 12px;margin:0 0 10px}
+.imp-sug small{display:block;font-size:9px;font-weight:700;letter-spacing:.12em;color:#F0A87A;margin-bottom:6px}
+.imp-sug textarea{width:100%;box-sizing:border-box;min-height:58px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:7px 9px;font-family:'Montserrat',sans-serif;font-size:11px;line-height:1.5;color:#E8EDF8}
 .colab-grupo{font-size:8px;font-weight:700;letter-spacing:.14em;color:rgba(200,214,240,.6);margin:0 0 5px}
 .colab-equipe{width:100%;box-sizing:border-box;min-height:120px;margin:2px 0 12px;background:rgba(141,180,255,.08);border:1px solid rgba(141,180,255,.25);border-radius:7px;padding:9px 11px;font-family:'Montserrat',sans-serif;font-size:11px;line-height:1.6;color:#E8EDF8}
 .colab-link{background:none;border:none;color:#8DB4FF;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-decoration:underline;cursor:pointer;padding:4px 0;margin:0 0 12px}
@@ -1308,7 +1312,7 @@ input,textarea,select{font-family:var(--f-txt)}
       <div class="mrow"><div class="mrow-label">Zoneamento verificado?</div><div class="mchips"><div class="mchip" data-g="zon-verif">SIM</div><div class="mchip" data-g="zon-verif">NÃO</div><div class="mchip" data-g="zon-verif">A VERIFICAR</div><div class="mchip" data-g="zon-verif">N/A</div></div></div>
       <div class="mrow"><div class="mrow-label">Uso de saúde permitido?</div><div class="mchips"><div class="mchip" data-g="zon-perm">SIM</div><div class="mchip" data-g="zon-perm">NÃO</div><div class="mchip" data-g="zon-perm">A VERIFICAR</div><div class="mchip" data-g="zon-perm">N/A</div></div></div>
       <div class="mrow"><div class="mrow-label">Possui alvará de funcionamento?</div><div class="mchips"><div class="mchip" data-g="lic-alvara">SIM</div><div class="mchip" data-g="lic-alvara">NÃO</div><div class="mchip" data-g="lic-alvara">A VERIFICAR</div><div class="mchip" data-g="lic-alvara">N/A</div></div></div>
-      <div class="mrow"><div class="mrow-label">Possui Habite-se?</div><div class="mchips"><div class="mchip" data-g="lic-hab">SIM</div><div class="mchip" data-g="lic-hab">NÃO</div><div class="mchip" data-g="lic-hab">A VERIFICAR</div><div class="mchip" data-g="lic-hab">N/A</div></div></div>
+      <div class="mrow"><div class="mrow-label">Habite-se compatível com uso de saúde?<small class="mrow-dica">Habite-se comercial ou de outro uso: marque NÃO e explique nas pendências.</small></div><div class="mchips"><div class="mchip" data-g="lic-hab">SIM</div><div class="mchip" data-g="lic-hab">NÃO</div><div class="mchip" data-g="lic-hab">A VERIFICAR</div><div class="mchip" data-g="lic-hab">N/A</div></div></div>
       <div class="field"><label>Pendências normativas conhecidas</label><textarea id="obs-norm" rows="3" placeholder="VISA, BOMBEIROS, USO NÃO CONFIRMADO..." spellcheck="true" lang="pt-BR"></textarea></div>
       <div class="field"><label>Restrições do condomínio / locador</label><textarea id="obs-cond" rows="2" placeholder="HORÁRIO DE OBRA, INTERVENÇÕES NA FACHADA..." spellcheck="true" lang="pt-BR"></textarea></div>
     </div>
@@ -2344,7 +2348,7 @@ function buildResumo(){
     row('ZONEAMENTO VERIFICADO',R['zon-verif']),
     row('USO DE SAÚDE PERMITIDO',R['zon-perm'],true),
     row('ALVARÁ DE FUNCIONAMENTO',R['lic-alvara'],true),
-    row('HABITE-SE',R['lic-hab'],true),
+    row('HABITE-SE COMPATÍVEL COM USO DE SAÚDE',R['lic-hab'],true),
     row('PENDÊNCIAS NORMATIVAS',R['obs-norm']),
     row('RESTRIÇÕES DO CONDOMÍNIO',R['obs-cond']));
 
@@ -2716,7 +2720,7 @@ function aprRascunhoInfra(){
   const zon={'SIM':'uso de saúde permitido pelo zoneamento','NÃO':'uso de saúde não permitido pelo zoneamento','A VERIFICAR':'uso de saúde no zoneamento a confirmar'}[R['zon-perm']]||'';
   const doc=(nome,k)=>({'SIM':'tem '+nome,'NÃO':'sem '+nome,'A VERIFICAR':nome+' a confirmar'}[R[k]]||'');
   const tomb={'SIM':'imóvel tombado ou em área de interesse histórico','A VERIFICAR':'tombamento a confirmar'}[R['tombamento']]||'';
-  linha('Licenciamento e documentação',[zon,doc('alvará de funcionamento','lic-alvara'),doc('Habite-se','lic-hab'),tomb]);
+  linha('Licenciamento e documentação',[zon,doc('alvará de funcionamento','lic-alvara'),({'SIM':'Habite-se compatível com uso de saúde','NÃO':'Habite-se ausente ou incompatível com uso de saúde','A VERIFICAR':'Habite-se para uso de saúde a confirmar'}[R['lic-hab']]||''),tomb]);
   return L.join('\n');
 }
 
@@ -3594,7 +3598,7 @@ async function aprMontarSlides(pptx,A,M){
   const docs=[
     {nome:'Consulta ao zoneamento',k:'zon-verif',naoRot:'A VERIFICAR',naoCor:'003BA5',passoNao:'Consultar o zoneamento na prefeitura',passoAv:'Consultar o zoneamento na prefeitura'},
     {nome:'Uso de saúde no zoneamento',k:'zon-perm',ok:'PERMITIDO',nao:'NÃO PERMITIDO',passoNao:'',passoAv:'Confirmar se o zoneamento permite uso de saúde'},
-    {nome:'Habite-se',k:'lic-hab',ok:'TEM',nao:'NÃO TEM',passoNao:'Obter o Habite-se',passoAv:'Confirmar se o imóvel tem Habite-se'},
+    {nome:'Habite-se para uso de saúde',k:'lic-hab',ok:'COMPATÍVEL',nao:'INCOMPATÍVEL',passoNao:'Obter Habite-se para uso de saúde',passoAv:'Confirmar se o Habite-se permite uso de saúde'},
     {nome:'Alvará de funcionamento',k:'lic-alvara',ok:'TEM',nao:'NÃO TEM',passoNao:'Obter o alvará de funcionamento',passoAv:'Confirmar o alvará de funcionamento'},
     {nome:'AVCB · Corpo de Bombeiros',k:'ci-regular',ok:'REGULAR',nao:'IRREGULAR',passoNao:'Regularizar o imóvel no Corpo de Bombeiros',passoAv:'Pedir o AVCB ao proprietário e conferir a validade'},
     {nome:'Tombamento · patrimônio histórico',k:'tombamento',ok:'NÃO TOMBADO',nao:'TOMBADO',inverso:true,passoNao:'Consultar o órgão de patrimônio antes da obra',passoAv:'Confirmar se o imóvel é tombado'}
@@ -3922,7 +3926,7 @@ function aprRenderRM(){
   aprContador();aprAtualizaMiniMapa();
 }
 /* texto digitado em caixa alta vira frase normal, mantendo siglas (AVCB, NR2, VISA...) */
-const APR_SIGLAS=/^(RM|EMI|SADT|TC|HVAC|CEMED|UTI|AVCB|CLCB|VISA|IPTU|CNPJ|LTA|CRF|ABNT|NBR|RDC|PCD|SPDA|CETESB|CVS|CMVS|ART|RRT|SP|RJ|MG|CAG|GE|TR)$/i;
+const APR_SIGLAS=/^(RM|EMI|SADT|TC|HVAC|CEMED|UTI|AVCB|CLCB|VISA|IPTU|CNPJ|LTA|CRF|ABNT|NBR|RDC|PCD|SPDA|CETESB|CVS|CMVS|ART|RRT|SP|RJ|MG|CAG|GE|TR|EVTL|EAS|NR\d*|PDE|LPUOS|SMUL|CET|ZER|ZEU|ZM|ZC)$/i;
 function aprFraseLic(v){let x=String(v||'').trim();if(!x)return x;
     if(x===x.toUpperCase())x=x.toLowerCase().replace(/[A-Za-zÀ-ÿ0-9\-]+/g,w=>APR_SIGLAS.test(w)||(/\d/.test(w)&&/[a-z]/i.test(w))?w.toUpperCase():w).replace(/\bpcd\b/gi,'PcD');
     x=x.replace(/\bhabite-se\b/gi,'Habite-se').replace(/([.!?]\s+)([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase());
@@ -4563,6 +4567,63 @@ document.addEventListener('click',e=>{if(e.target.closest('.chip,.mchip'))setTim
 document.addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('pd-pav'))atualizarImpedVisita();});
 document.addEventListener('DOMContentLoaded',()=>setTimeout(atualizarImpedVisita,300));
 
+/* pontos escritos nas anotações que costumam impedir a implantação e ainda não estão em "Outros impedimentos potenciais" */
+const IMPED_TERMOS=[
+  {nome:'ALARGAMENTO VIÁRIO',re:/alargamento vi[aá]rio|melhoramento vi[aá]rio|desapropria/i,prefere:/alargamento|melhoramento/i},
+  {nome:'FAIXA NÃO EDIFICÁVEL',re:/non[\s-]?aedificandi|faixa n[aã]o edific/i},
+];
+function impedSugeridos(){
+  try{collectText();}catch(e){}
+  const reg=String(D['imped-manual']||''),ign=Array.isArray(D['imped-ignorados'])?D['imped-ignorados']:[];
+  const textos=[];
+  const varre=(o,cam)=>{
+    if(typeof o==='string'){if(!o.startsWith('data:'))textos.push({cam,t:o});return;}
+    if(o&&typeof o==='object')Object.keys(o).forEach(k=>{if(k!=='imped-manual'&&!/-just$|^foto|imped-ignorados/.test(k))varre(o[k],cam||k);});
+  };
+  varre(D,'');
+  const rotulo=k=>{const el=document.getElementById(k);const l=el&&el.closest('.field')&&el.closest('.field').querySelector('label');return l?l.textContent.trim():(k==='apr'?'texto da apresentação':'anotações');};
+  const out=[];
+  IMPED_TERMOS.forEach(T=>{
+    if(T.re.test(reg)||ign.includes(T.nome))return;
+    let melhor=null;
+    textos.forEach(x=>String(x.t).split(/(?<=[.;!?])\s+|\n+/).forEach(f=>{
+      f=f.replace(/^\s*[\-•·*✕✓]+\s*/,'').replace(/^(contra|a favor|negativo|aten[cç][aã]o)\s*:\s*/i,'').trim();
+      if(!T.re.test(f))return;
+      const nota=(T.prefere&&T.prefere.test(f)?2:0)+(x.cam==='apr'?0:1);
+      if(!melhor||nota>melhor.nota)melhor={nota,f,cam:x.cam};
+    }));
+    if(!melhor)return;
+    const frase=melhor.f.replace(/[.;]+$/,'').slice(0,240).toUpperCase();
+    /* se a frase já começa com um nome ("ALARGAMENTO VIÁRIO COM IMPACTO...: ..."), ele vira o impedimento */
+    const m=/^([^:]{3,70}):\s*(.+)$/.exec(frase);
+    out.push({nome:T.nome,linha:(m&&T.re.test(m[1]))?m[1].trim()+': '+m[2].trim():T.nome+': '+frase,onde:rotulo(melhor.cam)});
+  });
+  return out;
+}
+function impedPerguntar(sug,seguir){
+  const html='<div class="mnuv-titulo">Isso pode impedir a implantação</div>'+
+    '<div class="colab-intro">Encontrei nas anotações da visita '+(sug.length>1?'pontos que não estão registrados':'um ponto que não está registrado')+' como impedimento potencial. Se registrar, '+(sug.length>1?'eles aparecem':'ele aparece')+' em destaque no slide de licenciamento e no PDF. Ajuste o texto se precisar.</div>'+
+    sug.map((x,i)=>'<div class="imp-sug"><small>'+colabEsc(x.nome)+' · ESCRITO EM: '+colabEsc(x.onde.toUpperCase())+'</small>'+
+      '<textarea id="imp-sug-'+i+'" spellcheck="true" lang="pt-BR">'+colabEsc(x.linha)+'</textarea></div>').join('')+
+    '<button class="mnuv-btn-salvar" id="imp-sug-sim">Registrar e continuar</button>'+
+    '<button class="colab-link" id="imp-sug-nao">CONTINUAR SEM REGISTRAR</button>';
+  abrirModalColab(html,null);
+  document.querySelectorAll('.imp-sug textarea').forEach(a=>{a.style.height='auto';a.style.height=(a.scrollHeight+2)+'px';});
+  document.getElementById('imp-sug-sim').onclick=()=>{
+    const el=document.getElementById('imped-manual');
+    const novas=sug.map((x,i)=>document.getElementById('imp-sug-'+i).value.trim().toUpperCase()).filter(Boolean);
+    if(el){el.value=[el.value.trim(),...novas].filter(Boolean).join('\n');el.dispatchEvent(new Event('input',{bubbles:true}));}
+    D['imped-manual']=el?el.value:[String(D['imped-manual']||'').trim(),...novas].filter(Boolean).join('\n');
+    try{atualizarImpedVisita();salvarRascunhoAutomatico();}catch(e){}
+    concluirModalColab();seguir();
+  };
+  document.getElementById('imp-sug-nao').onclick=()=>{
+    D['imped-ignorados']=[...new Set([...(Array.isArray(D['imped-ignorados'])?D['imped-ignorados']:[]),...sug.map(x=>x.nome)])];
+    try{salvarRascunhoAutomatico();}catch(e){}
+    concluirModalColab();seguir();
+  };
+}
+
 /* ═══ PDF — Relatório de Visita Técnica ═══ */
 function gerarPDF(){
   collectText();
@@ -4688,7 +4749,7 @@ function gerarPDF(){
       row('Largura da escada ≥ 1,10 m',R['ci-larg-esc']),obsR('Observações','obs-incendio')]);
     miolo+=secV('s13','Licenciamento',()=>[
       row('Tombamento / patrimônio histórico',R['tombamento'],'S'),row('Zoneamento verificado',R['zon-verif']),row('Uso de saúde permitido',R['zon-perm']),
-      row('Alvará de funcionamento',R['lic-alvara']),row('Habite-se',R['lic-hab']),
+      row('Alvará de funcionamento',R['lic-alvara']),row('Habite-se compatível com uso de saúde',R['lic-hab']),
       obsR('Pendências normativas','obs-norm'),obsR('Restrições de condomínio','obs-cond')]);
 
     const fotosH=ft.html?`<div class="quebra"><div class="sec-h"><div class="sec-eyebrow">Seção 15</div><div class="sec-tit">Registro Fotográfico</div></div><div class="fg">${ft.html}</div></div>`:'';
@@ -7258,6 +7319,10 @@ function abrirGerar(){document.getElementById('ger-menu').hidden=false;}
 function fecharGerar(){document.getElementById('ger-menu').hidden=true;}
 function gerarEscolhido(k){
   fecharGerar();
+  if(MODO!=='rm'&&!gerarEscolhido.conferido){
+    const sug=impedSugeridos();
+    if(sug.length){impedPerguntar(sug,()=>{gerarEscolhido.conferido=true;try{gerarEscolhido(k);}finally{gerarEscolhido.conferido=false;}});return;}
+  }
   if(k==='apr'){abrirApresentacao();return;}
   ((MODO==='rm'&&typeof gerarPDFRM==='function')?gerarPDFRM:gerarPDF)();
 }
