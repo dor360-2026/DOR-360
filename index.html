@@ -447,6 +447,16 @@ input,textarea,select{font-family:var(--f-txt)}
 #btn-mapa svg{width:17px;height:17px;fill:none;stroke:var(--champ);stroke-width:1.6;stroke-linejoin:round}
 .btn-next,.btn-export{flex:1.4;background:var(--champ);border:1px solid var(--champ);border-left:none;border-radius:0 5px 5px 0;color:#06204A;font-weight:800;font-size:11.5px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;transition:transform .15s var(--mola)}
 .btn-back:active,.btn-next:active,.btn-export:active,#btn-mapa:active{transform:scale(.95)}
+/* escolha do que gerar no fim da visita: PDF ou apresentação para a diretoria */
+#btn-export.duas{white-space:normal;line-height:1.25;font-size:10.5px;padding:6px 8px}
+#ger-menu{position:fixed;inset:0;z-index:9000;background:rgba(6,32,74,.5);display:flex;align-items:flex-end;justify-content:center}
+#ger-menu[hidden]{display:none}
+.ger-caixa{background:#fff;width:100%;max-width:520px;border-radius:14px 14px 0 0;padding:18px 16px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.ger-tit{font-size:12px;font-weight:800;letter-spacing:.05em;color:#06204A;text-transform:uppercase;margin-bottom:2px}
+.ger-op{padding:15px 14px;border-radius:8px;border:1px solid var(--champ);background:var(--champ);color:#06204A;font-weight:800;font-size:13px;letter-spacing:.03em;text-transform:uppercase;text-align:left;cursor:pointer;font-family:inherit}
+.ger-op.sec{background:#fff;color:#06204A}
+.ger-op:active{transform:scale(.98)}
+.ger-cancel{background:none;border:none;color:#5F5F5F;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:10px;cursor:pointer;font-family:inherit}
 
 /* ── TELAS CHEIAS (mesa) ── */
 .tela-senha,.modo-home,#tela-mapa{
@@ -1513,6 +1523,14 @@ input,textarea,select{font-family:var(--f-txt)}
   <button id="btn-mapa" onclick="abrirMapa()" aria-label="Mapa da vistoria"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z"/></svg></button>
   <button class="btn-next" id="btn-next" onclick="navTo(1)">Próximo →</button>
   <button class="btn-export" id="btn-export" onclick="gerarPDF()">Gerar PDF</button>
+</div>
+<div id="ger-menu" hidden onclick="if(event.target===this)fecharGerar()">
+  <div class="ger-caixa" role="dialog" aria-modal="true" aria-label="O que você quer gerar?">
+    <div class="ger-tit">O que você quer gerar?</div>
+    <button class="ger-op" onclick="gerarEscolhido('pdf')">Gerar PDF do relatório</button>
+    <button class="ger-op sec" onclick="gerarEscolhido('apr')">Gerar apresentação para a diretoria</button>
+    <button class="ger-cancel" onclick="fecharGerar()">Cancelar</button>
+  </div>
 </div>
 
 <script>
@@ -3169,7 +3187,7 @@ async function aprCopiarPrompt(btn){
 async function aprMontarSlides(pptx,A,M){
   const a=aprDados(),pavs=aprPavs();
   const cm=v=>v/2.54,dat=u=>String(u).replace(/^data:/,'');
-  const F='Verdana',AZ='003BA5',TX='262626';
+  const F='Verdana',AZ='003BA5',TX='5F5F5F';
   const titulo=(s,t)=>{
     s.addImage({data:dat(A.icone),x:cm(1.6),y:cm(1.0),w:cm(1.5),h:cm(1.5)});
     s.addText(t,{x:cm(3.1),y:cm(2.15),w:cm(28),h:cm(1.2),fontFace:F,fontSize:20,bold:true,color:AZ,margin:0,valign:'middle'});
@@ -3504,7 +3522,7 @@ function aprRenderRM(){
 async function aprMontarSlidesRM(pptx,A,M){
   const a=aprDados(),R=D;
   const cm=v=>v/2.54,dat=u=>String(u).replace(/^data:/,'');
-  const F='Verdana',AZ='003BA5',TX='262626';
+  const F='Verdana',AZ='003BA5',TX='5F5F5F';
   const titulo=(s,t)=>{
     s.addImage({data:dat(A.icone),x:cm(1.6),y:cm(1.0),w:cm(1.5),h:cm(1.5)});
     s.addText(t,{x:cm(3.1),y:cm(2.15),w:cm(28),h:cm(1.2),fontFace:F,fontSize:20,bold:true,color:AZ,margin:0,valign:'middle'});
@@ -5927,6 +5945,13 @@ document.addEventListener('click',e=>{if(e.target.closest('.chip,.mchip,.int-car
 document.addEventListener('input',e=>{if(e.target.closest('.section .card'))atualizarContadores();});
 
 /* ── RÉGUA DE NAVEGAÇÃO NOMEADA ── */
+function abrirGerar(){document.getElementById('ger-menu').hidden=false;}
+function fecharGerar(){document.getElementById('ger-menu').hidden=true;}
+function gerarEscolhido(k){
+  fecharGerar();
+  if(k==='apr'){abrirApresentacao();return;}
+  ((MODO==='rm'&&typeof gerarPDFRM==='function')?gerarPDFRM:gerarPDF)();
+}
 function navVoltar(){if(cur===0){abrirHome();}else{navTo(-1);}}
 function updateNav(){
   const S=secsAtual(),L=lblsAtual();
@@ -5940,8 +5965,9 @@ function updateNav(){
   next.style.display=last?'none':'block';
   if(!last)next.textContent=L[cur+1]+' →';
   exp.style.display=last?'block':'none';
-  exp.textContent='GERAR PDF →';
-  exp.onclick=(MODO==='rm'&&typeof gerarPDFRM==='function')?gerarPDFRM:gerarPDF;
+  exp.innerHTML='GERAR PDF OU<br>APRESENTAÇÃO →';exp.classList.add('duas');
+  exp.setAttribute('aria-label','Gerar PDF ou apresentação para a diretoria');
+  exp.onclick=abrirGerar;
   atualizarContadores();
 }
 
