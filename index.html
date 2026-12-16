@@ -4300,6 +4300,7 @@ async function gerarApresentacao(){
     const pptx=new PptxGenJS();
     pptx.layout='LAYOUT_WIDE';
     pptx.author="Projetos Especiais · Rede D'Or";pptx.company="Rede D'Or";
+    pptx.subject="Gerado no app D'OR 360 · desenvolvido por MG IA STUDIO";
     const rm=MODO==='rm',nomeCampo=rm?'rm-nome':'nome';
     pptx.title=(rm?'Estudo de viabilidade de RM · ':'Relatório de visita técnica · ')+(a.titulo||aprCru(nomeCampo)||(rm?'RM':'Imóvel'));
     if(rm)await aprMontarSlidesRM(pptx,A,M);else await aprMontarSlides(pptx,A,M);
