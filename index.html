@@ -2640,13 +2640,18 @@ function aprRascunhoInfra(){
   const R=D,L=[];
   /* pl: 1 quando o nome está no plural */
   const tem=(nome,k,kAp,pl)=>{
+    /* cada parte já sai com a etiqueta da sua situação e diz em palavras o que é e como está */
     const v=R[k],ap=kAp?R[kAp]:'',ex=pl?'existentes':'existente',apv=pl?'aproveitáveis':'aproveitável';
-    if(v==='A VERIFICAR')return nome+' a confirmar';
-    if(v==='NÃO')return 'sem '+nome;
+    if(v==='A VERIFICAR')return '[A VERIFICAR] '+nome+': existência não confirmada na visita';
+    if(v==='NÃO')return '[FALTA] '+nome+': não '+(pl?'existem':'existe')+' no imóvel';
+    if(v==='N/A')return '[NÃO SE APLICA] '+nome+': não se aplica ao programa';
     if(v!=='SIM')return '';
-    return {'SIM':nome+' '+ex+' e '+apv,'PARCIAL':nome+' '+ex+', '+apv+' em parte','NÃO':nome+' '+ex+', mas não '+apv,'A VERIFICAR':nome+' '+ex+', aproveitamento a confirmar'}[ap]||'tem '+nome;
+    return {'SIM':'[EXISTE] '+nome+' '+ex+' e '+apv,'PARCIAL':'[ADEQUAR] '+nome+' '+ex+', '+apv+' só em parte','NÃO':'[ADEQUAR] '+nome+' '+ex+', mas não '+apv,'A VERIFICAR':'[A VERIFICAR] '+nome+' '+ex+', aproveitamento não confirmado'}[ap]||'[EXISTE] '+nome+' '+ex;
   };
-  const linha=(tema,partes)=>{const p=partes.filter(Boolean);if(p.length)L.push(tema+': '+p.join('; ')+'.');};
+  /* partes na ordem de gravidade: o que falta primeiro, o que existe por último */
+  const ORD=['[FALTA]','[ADEQUAR]','[A VERIFICAR]','[EXISTE]','[NÃO SE APLICA]'];
+  const peso=x=>{const i=ORD.findIndex(o=>x.startsWith(o));return i<0?2.5:i;};
+  const linha=(tema,partes)=>{const p=partes.filter(Boolean).sort((a,b)=>peso(a)-peso(b));if(p.length)L.push(tema+': '+p.join('; ')+'.');};
   const material=(peca,k,fem)=>{
     const m=aprLista(R[k]).filter(x=>x!=='OUTRO').map(x=>x==='CONCRETO'?'de concreto':x==='METÁLICA'?(fem?'metálicas':'metálicos'):'de '+aprMin(x));
     return m.length?peca+' '+m.join(' e '):'';
@@ -2654,14 +2659,14 @@ function aprRascunhoInfra(){
   const cons=aprCru('est-vigas-pilares').replace(/[.\s]+$/,'');
   const mp=material('pilares','pilares'),mv=material('vigas','vigas',1);
   const igual=mp&&mv&&mp.replace('pilares ','')===mv.replace('vigas ','')&&!/metálic/.test(mp);
-  linha('Estrutura',(igual?[mp.replace('pilares','pilares e vigas')]:[mp,mv]).concat(cons?'conservação: '+aprMin(cons):''));
-  const ent=aprLista(R['el-entrada']).map(x=>({'INDIVIDUAL':'entrada de energia própria do imóvel','COLETIVA':'entrada de energia compartilhada com outros imóveis'}[x])).filter(Boolean).join(' e ');
+  linha('Estrutura',(igual?[mp.replace('pilares','pilares e vigas')]:[mp,mv]).filter(Boolean).map(x=>'[EXISTE] '+x).concat(cons?'Conservação: '+aprMin(cons).replace(/([.!?]\s+)([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase()):''));
+  const ent=aprLista(R['el-entrada']).map(x=>({'INDIVIDUAL':'[EXISTE] entrada de energia própria do imóvel','COLETIVA':'[EXISTE] entrada de energia compartilhada com outros imóveis'}[x])).filter(Boolean).join('; ');
   linha('Energia elétrica',[ent,tem('gerador','el-gerador','el-gerador-aprov'),tem('para-raios','el-spda','el-aprov')]);
   linha('Água e esgoto',[tem("caixa-d'água",'hi-reserv','hi-reserv-aprov'),tem('hidrômetro','hi-hidrometro','hi-hidrometro-aprov'),tem('caixa de esgoto e gordura','hi-esgoto','hi-esgoto-aprov')]);
   linha('Ar-condicionado',[tem('sistema de ar-condicionado','hv-existe','hv-aprov'),tem('renovação de ar','hv-renovacao','hv-renovacao-aprov-v'),tem('exaustão','hv-sist-exaust','hv-sist-exaust-aprov-v')]);
   linha('Gases medicinais',[tem('rede de gases','gas-rede','gas-aprov'),tem('central de gases','gas-central','gas-central-aprov')]);
-  const bomb={'SIM':'situação regular no Corpo de Bombeiros','NÃO':'situação irregular no Corpo de Bombeiros','A VERIFICAR':'situação no Corpo de Bombeiros a confirmar'}[R['ci-regular']]||'';
-  const rota={'NÃO':'rota de fuga inadequada','A VERIFICAR':'rota de fuga a confirmar'}[R['ci-rota-fuga']]||'';
+  const bomb={'SIM':'[EXISTE] AVCB: situação regular no Corpo de Bombeiros','NÃO':'[ADEQUAR] AVCB: situação irregular no Corpo de Bombeiros','A VERIFICAR':'[A VERIFICAR] AVCB: situação no Corpo de Bombeiros não confirmada'}[R['ci-regular']]||'';
+  const rota={'NÃO':'[ADEQUAR] rota de fuga: inadequada para a ocupação','A VERIFICAR':'[A VERIFICAR] rota de fuga: adequação não confirmada'}[R['ci-rota-fuga']]||'';
   linha('Combate a incêndio',[bomb,tem('instalações de combate a incêndio','ci-existe','ci-tipo-aprov',1),rota]);
   const zon={'SIM':'uso de saúde permitido pelo zoneamento','NÃO':'uso de saúde não permitido pelo zoneamento','A VERIFICAR':'uso de saúde no zoneamento a confirmar'}[R['zon-perm']]||'';
   const doc=(nome,k)=>({'SIM':'tem '+nome,'NÃO':'sem '+nome,'A VERIFICAR':nome+' a confirmar'}[R[k]]||'');
@@ -3073,7 +3078,7 @@ Embarque e desembarque: não existe, depende do centro comercial.
 Piso e forro em estado ruim: precisam ser trocados.
 Sem divisórias: planta livre para o programa.
 [INFRAESTRUTURA E LICENCIAMENTO]
-Energia elétrica: [ADEQUAR] entrada existe, sem gerador para a quimioterapia.
+Energia elétrica: [FALTA] gerador de emergência: necessário para a quimioterapia; [EXISTE] entrada de energia própria do imóvel, aproveitável.
 Gases medicinais: [FALTA] precisam ser instalados.
 Licenciamento e documentação: [A VERIFICAR] uso de saúde permitido, Habite-se a confirmar.
 [PONTOS POSITIVOS]
@@ -3089,7 +3094,7 @@ O QUE VAI EM CADA BLOCO
 [RESUMO]: exatamente 5 frases curtas, até 480 caracteres no total, nesta ordem e nada além delas: (1) o que é o imóvel e como é usado hoje (tipo de ocupação, uso atual); (2) estado de conservação e o tipo de obra que mais pesa; (3) se o programa cabe inteiro, em parte ou não cabe; (4) "A favor:" com o fato que mais pesa a favor, em até 10 palavras; (5) "Contra:" com o fato que mais pesa contra, em até 10 palavras. Em "A favor" e "Contra" vai o fato concreto, nunca adjetivo vago como "obras extensas" ou "boa localização". Pendências não entram no resumo: ficam na linha "A confirmar antes da decisão". Área total, número de pavimentos, distância até o hospital e grau de intervenção já aparecem em destaque no slide: não repita esses números no resumo.
 [ACESSIBILIDADE E VAGAS]: até 5 linhas de até 15 palavras: acesso principal; elevador e pavimentos sem acesso; escadas e rota de fuga; vagas existentes e exigidas, só quando os dois números estiverem no levantamento; embarque, desembarque e ambulância.
 [PAVIMENTO: nome]: um bloco para cada pavimento do formato abaixo, com o nome exatamente igual. Primeira linha: "Área: X m². Pé-direito: Y m." (só com os dados que existirem). Depois, até 3 linhas de até 12 palavras: acabamentos e se aproveitam; o que limita o uso do pavimento; o que precisa ser feito.
-[INFRAESTRUTURA E LICENCIAMENTO]: uma linha de até 18 palavras para cada tema com informação, começando pelo nome do tema e dois-pontos, nesta ordem: Estrutura; Energia elétrica; Água e esgoto; Ar-condicionado; Gases medicinais; Combate a incêndio; Licenciamento e documentação. Logo depois dos dois-pontos, a situação entre colchetes, uma destas cinco: [EXISTE] existe e aproveita; [ADEQUAR] existe, mas precisa de obra; [FALTA] não existe e precisa ser implantado; [A VERIFICAR] o levantamento não permite afirmar; [NÃO SE APLICA] o programa pretendido não precisa desse sistema. Depois, o que existe e o que falta fazer ou confirmar. Tema sem informação fica de fora.
+[INFRAESTRUTURA E LICENCIAMENTO]: uma linha de até 40 palavras para cada tema com informação, começando pelo nome do tema e dois-pontos, nesta ordem: Estrutura; Energia elétrica; Água e esgoto; Ar-condicionado; Gases medicinais; Combate a incêndio; Licenciamento e documentação. Depois dos dois-pontos, cada parte com a sua situação entre colchetes na frente, uma destas cinco: [EXISTE] existe e aproveita; [ADEQUAR] existe, mas precisa de obra; [FALTA] não existe e precisa ser implantado; [A VERIFICAR] o levantamento não permite afirmar; [NÃO SE APLICA] o programa pretendido não precisa desse sistema. Quando o tema tem partes em situações diferentes, separe com ponto e vírgula, cada parte com a sua etiqueta, nesta ordem: FALTA, ADEQUAR, A VERIFICAR, EXISTE. Exemplo: Água e esgoto: [A VERIFICAR] captação pluvial e caixa de esgoto; [EXISTE] caixa-d'água e hidrômetro. Cada parte diz só o que a sua etiqueta diz: nada de "a confirmar" dentro de [EXISTE], nem "sem gerador" dentro de [ADEQUAR]. Cada parte nomeia o item e diz a situação dele com palavras, de 4 a 10 palavras, para quem bate o olho entender sem ver a etiqueta. Fraca: [FALTA] gerador. Boa: [FALTA] gerador de emergência: não existe no imóvel. Fraca: [A VERIFICAR] para-raios. Boa: [A VERIFICAR] para-raios: não localizado na visita. Tema sem informação fica de fora.
 [PONTOS POSITIVOS]: até 5 linhas de até 12 palavras, do mais forte ao mais fraco. Primeiro os da seção 14. Depois o que a análise encontrar que reduz obra, licenciamento ou risco para o uso pretendido, com o motivo na própria linha. Característica solta que a equipe não anotou (área, "imóvel novo") não é ponto positivo.
 [PONTOS NEGATIVOS]: até 6 linhas de até 12 palavras, do mais grave ao menos grave. Primeiro cada impedimento potencial, numa linha de até 18 palavras, com a medida e o limite que o levantamento cita (exemplo: "pé-direito de 2,38 m, abaixo de 2,50 m"). Depois travas, limites e obras, com o fato e o efeito, um assunto por linha; se faltar espaço, sai o menos grave, que já aparece nos outros blocos. Por último, numa linha só, "A confirmar antes da decisão:" com as pendências.
 [CONFERIR COM A EQUIPE]: recado para a equipe, que não vai para os slides. Até 3 linhas, só com erro do próprio levantamento: dois dados que se contradizem, número com cara de erro de digitação, medida ambígua que muda a leitura ou resposta essencial em branco. Nada de tarefa, dúvida de projeto ou próximo passo. Na maioria das visitas a resposta certa é "Nada a conferir".
@@ -3130,43 +3135,40 @@ function aprPromptCopilotRM(){
   collectText();
   const a=aprDados(),al=alertasAtivosRM();
   const imped=al.length?al.map(x=>'- '+x.msg+(x.just?' (justificativa: '+x.just+')':'')).join('\n'):'- Nenhum sinalizado';
-  return `Você vai escrever os textos de uma apresentação sobre a instalação de uma ressonância magnética (RM) em uma unidade da Rede D'Or, a partir do estudo de viabilidade feito pela equipe de Projetos Especiais. Quem lê é a diretoria corporativa, que não é da área de obras nem de engenharia. Ela lê em poucos minutos e decide se a instalação segue ou não. Seu papel é organizar os fatos do estudo com precisão, em linguagem que essa diretoria entenda. O parecer técnico é da equipe e já tem slide próprio: não escreva parecer nem recomendação.
+  return `Você vai escrever o escopo da obra de uma apresentação sobre a instalação de uma ressonância magnética (RM) em uma unidade da Rede D'Or, a partir do estudo de viabilidade feito pela equipe de Projetos Especiais. Quem lê é a própria equipe de Projetos Especiais e a gerência, que usam a apresentação para decidir se a RM segue no local estudado e para fazer a estimativa de custo da obra. O detalhe fica no relatório em PDF; a apresentação mostra o que a obra vai ter que fazer. Seu papel é organizar os fatos do estudo com precisão técnica. O parecer técnico é da equipe e já tem slide próprio: não escreva parecer nem recomendação.
 
 ${APR_COPILOT_FONTE}
-- Os impedimentos potenciais já têm slide próprio, montado pelo aplicativo. Eles estão aqui só para dar contexto: não repita nos pontos de atenção.
+- Os impedimentos potenciais já entram no slide do parecer, montado pelo aplicativo. Eles estão aqui só para dar contexto: não repita no escopo.
 
-LINGUAGEM PARA QUEM NÃO É DA ÁREA TÉCNICA
-- Diga o efeito prático em vez do termo técnico: o que atende, o que precisa de obra, o que depende de terceiros (fabricante do equipamento, Vigilância Sanitária, concessionária de energia, outras áreas do hospital).
-- Explique o termo de RM na primeira vez em que aparecer: "tubo quench (exaustão de segurança do equipamento)", "isocentro (centro do equipamento)", "blindagem da sala".
-- Deixe de fora o detalhe que só interessa à obra: bitola de cabo, modelo de disjuntor, norma do painel.
-- Só afirme o efeito prático que está escrito no estudo. Não estime custo nem prazo.
-- Não deduza consequência, risco nem necessidade. Se o estudo diz só que um item não atende, escreva que não atende e pare aí, sem "pode exigir" nem "precisa ser avaliado".
+LINGUAGEM TÉCNICA
+- Use o vocabulário de projeto sem explicar: isocentro, CAG, TR, kVA, tubo quench, EMI, pré-ação, siteplanning.
+- Mantenha os números do estudo com a unidade: kVA, TR, °C, m.
+- Deixe de fora o detalhe que só interessa ao executivo da obra: bitola de cabo, modelo de disjuntor, norma do painel.
+- Não estime custo nem prazo.
+- Escreva só os serviços que o estudo indica. Não deduza consequência, risco nem serviço a mais, sem "pode exigir" nem "precisa ser avaliado".
 
 ${APR_COPILOT_ESTILO}
 
 EXEMPLO DE REESCRITA (mostra só o jeito de escrever; não copie o conteúdo)
-Anotação: "ELÉTRICA: CARGA DISPONÍVEL ATENDE O EQUIPAMENTO — NÃO"
-Linha: A energia disponível hoje não atende ao equipamento; será preciso aumentar a carga.
+Anotação: "ELÉTRICA: ESPAÇO PARA DISJUNTOR · RM — NÃO; TRANSFORMADOR ELEVADOR DE TENSÃO — SIM"
+Linha: Elétrica: [IMPLANTAR] transformador elevador de tensão; [ADEQUAR] ampliação do painel para o disjuntor da RM
 
 O QUE VAI EM CADA BLOCO
-[RESUMO]: até 8 linhas, até 20 palavras cada, nesta ordem: onde a RM será instalada e em que tipo de área; equipamento; pavimento e pé-direito da sala; licenciamento; entrada do equipamento; tubo quench; obra com ou sem faseamento; estimativa de custo. Só o que estiver no estudo.
-[PONTOS DE ATENÇÃO]: até 10 linhas, até 22 palavras cada, do mais grave para o menos grave. Junte numa linha os itens do mesmo tema. Em cada linha, diga o problema e o que ele exige. Termine com "(a confirmar)" as linhas que ainda dependem de verificação.
+[PONTOS DE ATENÇÃO]: o escopo da obra, uma linha por disciplina, só as que têm intervenção ou item a confirmar, na ordem do estudo (Espaço físico, Estrutura, Interferências, Elétrica, Climatização, Tubo quench, Gases, incêndio e hidráulica, Entrada do equipamento, Remanejamento e faseamento, Custo). Cada linha começa pelo nome da disciplina e dois-pontos. Depois, cada item com o tipo entre colchetes na frente, um destes três: [IMPLANTAR] elemento ou serviço novo (construir, instalar, contratar); [ADEQUAR] intervenção no que já existe (reforçar, desviar, remanejar, demolir, substituir); [A CONFIRMAR] o estudo não permite afirmar. Separe os itens com ponto e vírgula, nesta ordem: IMPLANTAR, ADEQUAR, A CONFIRMAR. Cada item é escrito como o serviço da obra, de 3 a 10 palavras, como "Reforço estrutural da laje" ou "Desvio das redes de gases medicinais". Licenciamento não entra: ele tem slide próprio. Exemplo: Elétrica: [IMPLANTAR] transformador elevador de tensão; [ADEQUAR] ampliação do painel para o disjuntor da RM; [A CONFIRMAR] espaço para o transformador elevador.
 
 REVISÃO FINAL
 Depois de escrever, releia a resposta linha por linha e corrija antes de enviar. Envie só a versão corrigida, sem comentar a revisão.
 - Para cada linha, ache no estudo o item de onde ela saiu. Se não achar, apague a linha ou o trecho.
 - Todo número da resposta está no estudo, com o mesmo valor.
-- Nenhuma linha traz consequência, risco ou necessidade que o estudo não escreveu (trechos como "pode exigir", "precisa ser avaliado").
+- Nenhuma linha traz serviço, consequência ou risco que o estudo não indicou (trechos como "pode exigir", "precisa ser avaliado").
 - Nada que esteja "A VERIFICAR" ou "a confirmar" foi escrito como fato.
 - Não há parecer de viabilidade nem recomendação.
-- Nenhuma linha passa do limite de palavras do bloco.
-- Alguém que não é engenheiro entende cada linha.
+- Cada item tem de 3 a 10 palavras, é escrito como serviço e começa pela etiqueta entre colchetes.
 - Os marcadores estão exatamente como no formato.
 
 FORMATO DA RESPOSTA
 Responda só com os blocos abaixo, com os marcadores entre colchetes exatamente como estão e um item por linha. Cada marcador fica sozinho na linha e o texto do bloco começa na linha de baixo. Nada antes do primeiro marcador nem depois de [FIM]. Sem negrito, tabela, título ou emoji.
 
-[RESUMO]
 [PONTOS DE ATENÇÃO]
 [FIM]
 
@@ -3180,7 +3182,7 @@ ${aprRMResumo()||'—'}
 IMPEDIMENTOS POTENCIAIS (contexto; não repetir)
 ${imped}
 
-PONTOS DESFAVORÁVEIS E A CONFIRMAR NO LEVANTAMENTO
+INTERVENÇÕES E ITENS A CONFIRMAR NO LEVANTAMENTO
 ${aprRMPontos()||'—'}`;
 }
 function aprSemAcento(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/\s+/g,' ').trim();}
@@ -3481,11 +3483,19 @@ async function aprMontarSlides(pptx,A,M){
   /* infraestrutura: um cartão por sistema (ícone, nome, situação e texto); licenciamento vai para slide próprio */
   const SIT={EXISTE:'1A7C40',ADEQUAR:'B26B00',FALTA:'C00000','A VERIFICAR':'003BA5','NÃO SE APLICA':'8A8F99'};
   const sitNorm=v=>{v=v.toUpperCase().replace(/\s+/g,' ').trim();return v==='CONFIRMAR'?'A VERIFICAR':/^(N[ÃA]O SE APLICA|N\/A)$/.test(v)?'NÃO SE APLICA':v;};
+  /* cada parte do texto traz a sua etiqueta; a etiqueta do cartão é a mais grave das partes, para o selo e o texto dizerem a mesma coisa */
+  const RE_TAG=/\[\s*(EXISTE|ADEQUAR|FALTA|CONFIRMAR|A VERIFICAR|N[ÃA]O SE APLICA|N\/A)\s*\]/i;
+  const GRAV=['FALTA','ADEQUAR','A VERIFICAR','EXISTE','NÃO SE APLICA'];
+  const limpa=v=>{v=String(v||'').replace(/^[\s:;,.\-–]+|[\s;,.\-–]+$/g,'').trim();return v?v.charAt(0).toUpperCase()+v.slice(1):'';};
   const temas=linhas(a.infra).map(t=>{
-    const m=t.match(/^([^:\[]{3,40}?)\s*:?\s*\[\s*(EXISTE|ADEQUAR|FALTA|CONFIRMAR|A VERIFICAR|N[ÃA]O SE APLICA|N\/A)\s*\]\s*:?\s*([\s\S]*)$/i);
-    if(m)return {tema:m[1].trim(),sit:sitNorm(m[2]),txt:m[3].trim()};
-    const k=t.match(/^([^:]{3,40}):\s*([\s\S]+)$/);
-    return k?{tema:k[1].trim(),sit:'',txt:k[2].trim()}:{tema:'',sit:'',txt:t};
+    const m=t.match(/^([^:\[]{3,40}?)\s*(?::|(?=\[))\s*([\s\S]*)$/);
+    if(!m)return {tema:'',sit:'',txt:t,itens:[{sit:'',txt:t}]};
+    const pedacos=m[2].split(new RegExp(RE_TAG.source,'gi')),itens=[];
+    if(limpa(pedacos[0]))itens.push({sit:'',txt:limpa(pedacos[0])});
+    for(let i=1;i<pedacos.length;i+=2){const tx=limpa(pedacos[i+1]);if(tx)itens.push({sit:sitNorm(pedacos[i]),txt:tx});}
+    const sits=itens.map(x=>x.sit).filter(Boolean);
+    const sit=GRAV.find(g=>sits.includes(g))||'';
+    return {tema:m[1].trim(),sit,txt:itens.map(x=>x.txt).join('; '),itens};
   });
   const ehLic=x=>/^licen|^documenta/i.test(x.tema);
   const infra=temas.filter(x=>!ehLic(x)),licTxt=temas.filter(ehLic);
@@ -3510,31 +3520,29 @@ async function aprMontarSlides(pptx,A,M){
       if(pg.some(x=>x.sit))legenda(s);
       const gap=0.4,cw=(28.6-2*gap)/3;
       /* altura de cada linha de cartões pelo maior texto da linha: sem sobra de fundo vazio */
-      const altL=[];pg.forEach((x,k)=>{const r=Math.floor(k/3),h=Math.max(3.4,Math.ceil((x.txt||'').length/40)*0.5+2.1);altL[r]=Math.max(altL[r]||0,h);});
+      const altL=[];pg.forEach((x,k)=>{const r=Math.floor(k/3),h=Math.max(3.4,x.itens.reduce((n,it)=>n+Math.ceil(it.txt.length/38)*0.5+0.12,0)+2.1);altL[r]=Math.max(altL[r]||0,h);});
       pg.forEach((x,k)=>{
         const r=Math.floor(k/3),ch=altL[r],cx=3.0+(k%3)*(cw+gap),cy=Y0+altL.slice(0,r).reduce((n,h)=>n+h+gap,0);
         s.addShape(pptx.ShapeType.rect,{x:cm(cx),y:cm(cy),w:cm(cw),h:cm(ch),fill:{color:'F4F6FA'},line:{type:'none'}});
         const ic=icone(x.tema);
         const tx0=ic?cx+1.45:cx+0.45;
         if(ic)s.addImage({data:dat(icoPng[ic]),x:cm(cx+0.45),y:cm(cy+0.45),w:cm(0.8),h:cm(0.8)});
-        s.addText(x.tema||'—',{x:cm(tx0),y:cm(cy+0.45),w:cm(cw-(tx0-cx)-(x.sit?3.35:0.45)),h:cm(0.8),fontFace:F,fontSize:(x.tema||'').length>16?11:12,bold:true,color:AZ,valign:'middle',margin:0});
-        if(x.sit){
-          s.addShape(pptx.ShapeType.roundRect,{x:cm(cx+cw-3.2),y:cm(cy+0.5),w:cm(2.8),h:cm(0.7),fill:{color:SIT[x.sit]},line:{type:'none'},rectRadius:0.08});
-          s.addText(x.sit,{x:cm(cx+cw-3.2),y:cm(cy+0.5),w:cm(2.8),h:cm(0.7),fontFace:F,fontSize:7,bold:true,color:'FFFFFF',align:'center',valign:'middle',margin:0});
-        }
-        const t=x.txt?x.txt.charAt(0).toUpperCase()+x.txt.slice(1):'—';
-        s.addText(medidas(t,{fontSize:11,color:TX}),{x:cm(cx+0.45),y:cm(cy+1.55),w:cm(cw-0.9),h:cm(ch-1.9),fontFace:F,valign:'top',margin:0,fit:'shrink'});
+        s.addText(x.tema||'—',{x:cm(tx0),y:cm(cy+0.45),w:cm(cw-(tx0-cx)-0.45),h:cm(0.8),fontFace:F,fontSize:12,bold:true,color:AZ,valign:'middle',margin:0});
+        /* uma parte por linha, com o quadradinho da cor da sua etiqueta */
+        const rr=[],its=x.itens.length?x.itens:[{sit:'',txt:'—'}],marcar=its.some(it=>it.sit);
+        its.forEach((it,k)=>{const ult=k===its.length-1;
+          /* marcador quadrado com recuo: a cor do marcador vem do primeiro trecho (invisível) da linha */
+          if(marcar)rr.push({text:'\u200B',options:{fontSize:11,color:SIT[it.sit]||'F4F6FA',bullet:{characterCode:'25A0',indent:13},paraSpaceBefore:k?4:0}});
+          const p=medidas(it.txt,{fontSize:11,color:TX});if(!marcar&&k)p[0].options=Object.assign({},p[0].options,{paraSpaceBefore:4});
+          p[p.length-1].options=Object.assign({},p[p.length-1].options,{breakLine:!ult});rr.push(...p);});
+        s.addText(rr,{x:cm(cx+0.45),y:cm(cy+1.55),w:cm(cw-0.9),h:cm(ch-1.9),fontFace:F,valign:'top',margin:0,fit:'shrink'});
       });
     }
   }
 
   /* licenciamento: situação geral, impedimentos de licenciamento, documentos, pendências e próximos passos */
   /* texto digitado em caixa alta vira frase normal, mantendo siglas (AVCB, NR2, VISA...) */
-  const SIGLAS=/^(AVCB|CLCB|VISA|IPTU|CNPJ|LTA|CRF|ABNT|NBR|RDC|PCD|SPDA|CETESB|CVS|CMVS|ART|RRT|SP|RJ|MG)$/i;
-  const fraseLic=v=>{let x=String(v||'').trim();if(!x)return x;
-    if(x===x.toUpperCase())x=x.toLowerCase().replace(/[A-Za-zÀ-ÿ0-9\-]+/g,w=>SIGLAS.test(w)||(/\d/.test(w)&&/[a-z]/i.test(w))?w.toUpperCase():w).replace(/\bpcd\b/gi,'PcD');
-    x=x.replace(/\bhabite-se\b/gi,'Habite-se').replace(/([.!?]\s+)([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase());
-    return x.charAt(0).toUpperCase()+x.slice(1);};
+  const fraseLic=aprFraseLic;
   const ehImpLic=x=>x.sid==='s13'||/zonea|uso do solo|habite|alvar|avcb|clcb|bombeir|tomba|patrim[oô]n|vigil[aâ]ncia sanit|\bvisa\b|licen|prefeitura|vi[aá]ri[oa]|desapropri|altura|gabarito|recuo|taxa de ocupa|coeficiente|outorga|potencial construtivo|uso e ocupa/i.test(x.msg||'');
   const impTodos=impedAtivosVisita(),impLic=impTodos.filter(ehImpLic);
   const marca=(k)=>String(D[k]||'').toUpperCase().trim();
@@ -3681,13 +3689,134 @@ function aprRMResumo(){
   return L.join('\n');
 }
 /* desfavoráveis e "a confirmar" do levantamento, com a mesma regra do PDF */
+/* pontos de atenção da RM: uma linha por disciplina, cada item com a etiqueta da sua situação
+   e uma frase que se explica sozinha. [situação, frase quando a resposta é desfavorável, nome para "a confirmar"] */
+const RM_PONTO={
+  'rm-esp-levantamento':['IMPLANTAR','Atualização do levantamento arquitetônico','necessidade de atualizar o levantamento'],
+  'rm-esp-plano':['A CONFIRMAR','Compatibilização com o Plano Diretor em andamento','Plano Diretor da unidade'],
+  'rm-esp-vedacao-mantida':['ADEQUAR','Substituição da vedação existente','manutenção da vedação existente'],
+  'rm-esp-reforco-madeira':['ADEQUAR','Reforço em madeira nas paredes existentes','reforço em madeira nas paredes'],
+  'rm-esp-melhor-local':['ADEQUAR','Estudo de local alternativo para o equipamento','adequação do local escolhido'],
+  'rm-ap-dml':['IMPLANTAR','DML na área de apoio','DML na área de apoio'],
+  'rm-ap-vest':['IMPLANTAR','Vestiários na área de apoio','vestiários na área de apoio'],
+  'rm-ap-expurgo':['IMPLANTAR','Expurgo na área de apoio','expurgo na área de apoio'],
+  'rm-ap-espera':['IMPLANTAR','Esperas na área de apoio','esperas na área de apoio'],
+  'rm-ap-rpa':['IMPLANTAR','RPA na área de apoio','RPA na área de apoio'],
+  'rm-ap-preparo':['IMPLANTAR','Preparo na área de apoio','preparo na área de apoio'],
+  'rm-ap-demais':['IMPLANTAR','Demais áreas de apoio','demais áreas de apoio'],
+  'rm-esp-vigas':['ADEQUAR','Compatibilização do layout com as vigas da sala','vigas na posição da sala'],
+  'rm-esp-nova-laje':['IMPLANTAR','Construção de nova laje','necessidade de nova laje'],
+  'rm-laje-inf-tem':['','','pavimento abaixo da sala'],
+  'rm-laje-inf-remoto':['IMPLANTAR','Piso remoto','necessidade de piso remoto'],
+  'rm-laje-inf-reforco':['ADEQUAR','Reforço estrutural da laje','necessidade de reforço estrutural'],
+  'rm-laje-sup-tem':['','','ocupação acima da sala'],
+  'rm-int-emi':['IMPLANTAR','Teste de EMI no local','realização do teste de EMI'],
+  'rm-int-emi-vale':['IMPLANTAR','Novo teste de EMI para o modelo e a posição atuais','validade do teste de EMI para este modelo'],
+  'rm-int-elev-tem':['','','elevador ou plataforma próximo à sala'],
+  'rm-int-carro-tem':['','','passagem de carros próxima'],
+  'rm-int-caminhao-tem':['','','passagem de caminhões próxima'],
+  'rm-int-metro-tem':['','','trem ou metrô próximo'],
+  'rm-int-evap-tem':['','','evaporador de HVAC próximo'],
+  'rm-int-chiller-tem':['','','chiller de criogenia próximo'],
+  'rm-int-cond-tem':['','','condensadoras próximas'],
+  'rm-int-sub-tem':['','','subestação ou linha de transmissão próxima'],
+  'rm-int-outra-rm-tem':['','','outra RM próxima'],
+  'rm-int-imagem-tem':['','','outro equipamento de imagem próximo'],
+  'rm-el-trafo-elevador':['IMPLANTAR','Transformador elevador de tensão','necessidade de transformador elevador'],
+  'rm-el-trafo-elevador-espaco':['IMPLANTAR','Área para o transformador elevador, hoje sem espaço','espaço para o transformador elevador'],
+  'rm-el-outra-rm-ger':['ADEQUAR','Revisão da carga do gerador, que já alimenta outra RM','outra RM no mesmo gerador'],
+  'rm-el-nobreak-sala-espaco':['ADEQUAR','Ampliação da sala do nobreak, hoje sem espaço','espaço na sala do nobreak'],
+  'rm-el-nova-nobreak':['','','nobreak exclusivo para a nova RM'],
+  'rm-el-painel-condicoes':['ADEQUAR','Recuperação do painel de alimentação da RM','condições do painel de alimentação'],
+  'rm-el-esp-disj-rm':['ADEQUAR','Ampliação do painel para o disjuntor da RM','espaço para o disjuntor da RM'],
+  'rm-el-esp-disj-chiller':['ADEQUAR','Ampliação do painel para o disjuntor do chiller','espaço para o disjuntor do chiller'],
+  'rm-el-esp-disj-clima':['ADEQUAR','Ampliação do painel para o disjuntor da climatização','espaço para o disjuntor da climatização'],
+  'rm-el-disj-rm':['IMPLANTAR','Disjuntor da RM','disjuntor disponível para a RM'],
+  'rm-el-disj-chiller':['IMPLANTAR','Disjuntor do chiller','disjuntor disponível para o chiller'],
+  'rm-el-disj-clima':['IMPLANTAR','Disjuntor da climatização','disjuntor disponível para a climatização'],
+  'rm-el-eletrocalhas-sala':['ADEQUAR','Remanejamento das eletrocalhas da sala','eletrocalhas na sala proposta'],
+  'rm-el-redes-principais':['ADEQUAR','Desvio das redes elétricas principais da sala','redes elétricas principais na sala'],
+  'rm-el-eletrocalha-espaco':['IMPLANTAR','Nova eletrocalha para os cabos da RM','espaço na eletrocalha para os cabos'],
+  'rm-el-medicao-demanda':['IMPLANTAR','Medição de demanda no painel','medição de demanda no painel'],
+  'rm-el-medicao-aterramento':['IMPLANTAR','Medição do aterramento da subestação','medição do aterramento'],
+  'rm-el-qualidade-energia':['IMPLANTAR','Medição da qualidade de energia','medição da qualidade de energia'],
+  'rm-cl-cag':['','','central de água gelada (CAG)'],
+  'rm-cl-cag-redund':['ADEQUAR','Redundância de equipamentos na CAG','redundância da CAG'],
+  'rm-cl-cag-carga':['ADEQUAR','Ampliação da capacidade da CAG para a nova RM','carga disponível na CAG'],
+  'rm-cl-condensacao':['ADEQUAR','Correção do histórico de condensação','histórico de condensação'],
+  'rm-cl-rede-frig':['ADEQUAR','Recuperação da rede frigorígena','condição da rede frigorígena'],
+  'rm-cl-rede-sobre-sala':['ADEQUAR','Desvio da água gelada ou dos dutos sobre a sala','redes de clima sobre a sala'],
+  'rm-cl-rede-principal':['ADEQUAR','Desvio de rede principal de clima, de execução complexa','se a rede sobre a sala é principal'],
+  'rm-cl-rede-desvio':['ADEQUAR','Solução para as redes de clima sobre a sala, sem desvio possível','possibilidade de desviar as redes de clima'],
+  'rm-cl-chiller-espaco':['IMPLANTAR','Área para chiller de criogenia dedicado, hoje sem espaço','espaço para chiller de criogenia'],
+  'rm-cl-integrado-espaco':['IMPLANTAR','Área para o sistema integrado, hoje sem espaço','espaço para o sistema integrado'],
+  'rm-cl-hvac-upgrade':['ADEQUAR','Ampliação do HVAC existente','capacidade do HVAC existente'],
+  'rm-cl-casa-maq':['IMPLANTAR','Nova casa de máquinas, hoje sem espaço','espaço para casa de máquinas'],
+  'rm-cl-entreforro':['ADEQUAR','Solução para os equipamentos sem espaço no entreforro','espaço no entreforro'],
+  'rm-tq-viavel':['IMPLANTAR','Solução para a passagem do tubo quench, sem local viável hoje','local para o tubo quench'],
+  'rm-tq-espaco':['ADEQUAR','Abertura de espaço no trajeto do tubo quench','espaço no trajeto do tubo quench'],
+  'rm-gas-redes':['ADEQUAR','Interferência das redes de gases medicinais na sala','redes de gases na área da sala'],
+  'rm-gas-principal':['ADEQUAR','Desvio de rede principal de gases, de execução complexa','se a rede de gases é principal'],
+  'rm-gas-desvio-nec':['ADEQUAR','Desvio das redes de gases medicinais','necessidade de desviar os gases'],
+  'rm-gas-desvio-pos':['ADEQUAR','Solução para as redes de gases, sem desvio possível','possibilidade de desviar os gases'],
+  'rm-ci-spk-projeto':['IMPLANTAR','Sprinkler na sala, exigido pelo projeto de bombeiros','exigência de sprinkler no projeto'],
+  'rm-ci-spk-nivel':['IMPLANTAR','Sprinkler na sala, exigido pelo nível de segurança','exigência de sprinkler pela segurança'],
+  'rm-ci-derivacao':['ADEQUAR','Adequação do combate a incêndio para derivar a pré-ação','derivação para pré-ação'],
+  'rm-ci-redes':['ADEQUAR','Interferência das redes de combate a incêndio na sala','redes de combate na área da sala'],
+  'rm-ci-principal':['ADEQUAR','Desvio de rede principal de combate, de execução complexa','se a rede de combate é principal'],
+  'rm-ci-desvio-nec':['ADEQUAR','Desvio das redes de combate a incêndio','necessidade de desviar o combate'],
+  'rm-ci-desvio-pos':['ADEQUAR','Solução para as redes de combate, sem desvio possível','possibilidade de desviar o combate'],
+  'rm-hi-redes':['ADEQUAR','Interferência das redes hidráulicas na sala','redes hidráulicas na área da sala'],
+  'rm-hi-desvio':['ADEQUAR','Desvio das redes hidráulicas','necessidade de desviar a hidráulica'],
+  'rm-ent-facil':['ADEQUAR','Adequação do acesso para a entrada do equipamento','acesso para a entrada do equipamento'],
+  'rm-ent-avaliado':['A CONFIRMAR','Melhor caminho de entrada do equipamento','avaliação do caminho de entrada'],
+  'rm-ent-escoramento':['IMPLANTAR','Escoramento no pavimento inferior','necessidade de escoramento'],
+  'rm-ent-escoramento-pos':['ADEQUAR','Solução para o escoramento, que não é executável','viabilidade do escoramento'],
+  'rm-ent-forro':['ADEQUAR','Remoção e recomposição do forro no trajeto','remoção de forro no trajeto'],
+  'rm-ent-paredes':['ADEQUAR','Demolição e reconstrução de paredes no trajeto','demolição de paredes no trajeto'],
+  'rm-ent-desmontar':['ADEQUAR','Desmontagem e remontagem de portas, catracas ou marcenarias','desmontagem de portas e marcenarias'],
+  'rm-ent-icamento':['IMPLANTAR','Içamento do equipamento','necessidade de içamento'],
+  'rm-ent-rua':['IMPLANTAR','Fechamento de rua para a entrada','necessidade de fechar a rua'],
+  'rm-ent-fds':['ADEQUAR','Trabalho em fins de semana','execução em fins de semana'],
+  'rm-ent-noturno':['ADEQUAR','Trabalho em horário noturno','execução em horário noturno'],
+  'rm-ent-fachada':['ADEQUAR','Abertura e recomposição da fachada','necessidade de abrir a fachada'],
+  'rm-ent-ancoragem':['IMPLANTAR','Pontos de ancoragem','necessidade de pontos de ancoragem'],
+  'rm-ent-desmont-equip':['ADEQUAR','Desmontagem de equipamentos no trajeto','desmontagem de equipamentos no trajeto'],
+  'rm-laje-inf-reman':['ADEQUAR','Remanejamento de áreas ou instalações no pavimento inferior','remanejamento no pavimento inferior'],
+  'rm-laje-sup-reman':['ADEQUAR','Remanejamento de áreas ou instalações no pavimento superior','remanejamento no pavimento superior'],
+  'rm-fase':['ADEQUAR','Execução da obra em fases','necessidade de faseamento'],
+  'rm-custo-estimativa':['','','Relatório Técnico de Estimativa'],
+  'rm-custo-extras':['ADEQUAR','Inclusão das intervenções deste estudo na estimativa','inclusão das intervenções na estimativa']
+};
+const RM_TEMA={'Espaço Físico':'Espaço físico','Tubo Quench':'Tubo quench','Gases, Incêndio e Hidráulica':'Gases, incêndio e hidráulica','Entrada do Equipamento':'Entrada do equipamento','Remanejamentos e Faseamento':'Remanejamento e faseamento','Custo':'Custo'};
 function aprRMPontos(){
   collectText();
-  const desfav=[],pend=[];
-  RM_DEF.forEach(sec=>{const ctx={secRot:sec.titulo,desfav,pend,ax:[],ocultos:0};sec.cards.forEach(c=>pdfLinhasRM(c.itens,D,ctx,0));});
-  const limpa=h=>String(h).replace(/<span class="li-v">/,' — ').replace(/<[^>]+>/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
-  const raio=/menos de [\d,]+ ?m\b/i;   /* distâncias ao isocentro já saem como impedimento potencial */
-  return desfav.filter(x=>!raio.test(limpa(x.html))).map(x=>x.sec+': '+limpa(x.html)).concat(pend.map(x=>x.sec+': '+limpa(x.html)+' (a confirmar)')).join('\n');
+  const ORD=['IMPLANTAR','ADEQUAR','A CONFIRMAR'],L=[];
+  /* a pergunta só conta se estiver aberta na tela (condicional escondida fica de fora) */
+  const visivel=id=>{let el=document.querySelector('#rm-container [data-g="'+id+'"]');if(!el)return true;
+    for(el=el.closest('.cond-field');el;el=el.parentElement&&el.parentElement.closest('.cond-field'))if(el.style.display==='none')return false;return true;};
+  RM_DEF.forEach(sec=>{
+    if(/^(Dados Gerais|Licenciamento)$/.test(sec.titulo))return;
+    const itens=[];
+    const walk=lista=>lista.forEach(it=>{
+      if(it.itens)walk(it.itens);
+      if(it.t!=='chips'||!RM_PONTO[it.id]||!visivel(it.id))return;
+      const v=String(D[it.id]||'').toUpperCase().trim();if(!v)return;
+      /* resposta que abre um alerta já vai para impedimentos potenciais */
+      if(it.show&&/^rm-al-/.test(it.show[v]||''))return;
+      /* quando a pergunta do desvio foi respondida, ela já diz o que fazer com a rede */
+      const desvio={'rm-gas-redes':'rm-gas-desvio-nec','rm-ci-redes':'rm-ci-desvio-nec','rm-hi-redes':'rm-hi-desvio'}[it.id];
+      if(desvio&&D[desvio])return;
+      const [sit,frase,nome]=RM_PONTO[it.id],ruim=(PDF_RM[it.id]||[])[0];
+      if(v==='A VERIFICAR')itens.push({sit:'A CONFIRMAR',txt:nome+': a confirmar'});
+      else if(frase&&((ruim==='S'&&v==='SIM')||(ruim==='N'&&v==='NÃO')||(!ruim&&it.id==='rm-esp-plano'&&v==='SIM')))itens.push({sit,txt:frase});
+    });
+    sec.cards.forEach(c=>walk(c.itens));
+    if(!itens.length)return;
+    itens.sort((a,b)=>ORD.indexOf(a.sit)-ORD.indexOf(b.sit));
+    L.push((RM_TEMA[sec.titulo]||sec.titulo)+': '+itens.map(x=>'['+x.sit+'] '+x.txt).join('; ')+'.');
+  });
+  return L.join('\n');
 }
 function aprRMParecer(){
   const v=D['rm-veredito']||'';
@@ -3721,34 +3850,38 @@ function aprRenderRM(){
   const ufs='<option value="">Escolha o estado</option>'+Object.keys(APR_UFS).sort((x,y)=>APR_UFS[x].localeCompare(APR_UFS[y],'pt-BR')).map(k=>`<option value="${k}"${a.uf===k?' selected':''}>${APR_UFS[k]} (${k})</option>`).join('');
   const al=alertasAtivosRM(),par=aprRMParecer(),grau=['BAIXO','MÉDIO','ALTO'].includes(D['rm-criticidade'])?D['rm-criticidade']:'';
   let h=`<p class="apr-intro">Confira o que vai em cada slide. Os textos já vêm do estudo; ajuste o que quiser. Tudo fica salvo neste rascunho e pode ser gerado de novo depois.</p>`;
-  h+=aprCartaoCopilot('O Copilot reescreve o resumo e os pontos de atenção em linguagem para a diretoria, usando só os dados deste estudo. O parecer técnico continua sendo o da equipe.');
+  h+=aprCartaoCopilot('O Copilot reescreve o escopo da obra em linguagem técnica, usando só os dados deste estudo. O parecer técnico continua sendo o da equipe.');
   h+=card('Capa','Slide 1',
     campo('Título',inp('data-k="titulo"',a.titulo,'EX: 2ª RM HOSPITAL BRASIL'))+
     `<div class="apr-mapa-uf"><div id="apr-minimapa" aria-hidden="true"></div><div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:14px">`+
     campo('Estado destacado no mapa',`<select data-k="uf">${ufs}</select>`,a.uf?'Lido do endereço. Troque se estiver errado.':'<b style="color:#B3261E">O endereço não diz o estado. Escolha na lista.</b>')+
     campo('Mês / ano',inp('data-k="mesano"',a.mesano))+`</div></div>`);
-  h+=card('Resumo','Slide 2',
-    campo('Resumo do estudo · uma linha por item',txt('data-k="resumo"',a.resumo,7)+refaz('resumo'))+
-    campo('Foto principal',fotos.length?`<div class="apr-grade apr-fachada">${aprGradeFachada()}</div>`:'<div class="apr-hint">Nenhuma foto no estudo. O slide sai com o espaço para inserir a foto.</div>'));
-  h+=card('Layout da sala','Slide 3',
+  h+=card('Parecer técnico','Slide 2',
+    `<div class="apr-hint">Parecer: <b>${par||'não marcado'}</b> · Grau de intervenção: <b>${grau||'não marcado'}</b>. Os dois são marcados na seção Análise Técnica. O slide traz também a justificativa e os impedimentos potenciais.</div>`+
+    campo('Síntese da equipe',txt('data-campo="rm-parecer"',aprCru('rm-parecer'),4,'SÍNTESE DA AVALIAÇÃO'))+
+    campo('Foto da área proposta',fotos.length?`<div class="apr-grade apr-fachada">${aprGradeFachada()}</div>`:'<div class="apr-hint">Nenhuma foto no estudo. O slide sai com o espaço para inserir a foto.</div>'));
+  h+=card('Sala proposta e equipamento','Slide 3',
     campo('Planta ou layout da sala de exames',anexo('planta1',a.plantas[1],'Anexar layout'),'Print ou foto do layout com a RM posicionada. Sem imagem, o slide sai com o espaço "INSERIR LAYOUT".'));
   h+=card('Fotos','Slides de fotos',
     `<div class="apr-linha" style="align-items:center;justify-content:space-between"><div class="apr-cont" id="apr-cont"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="apr-b leve" data-acao="limpar">Limpar escolha</button></div></div>`+
-    `<div class="apr-hint">Toque nas fotos que vão para a diretoria. A ordem do toque é a ordem nos slides, 4 por slide. A foto principal já está no resumo.</div>`+
+    `<div class="apr-hint">Toque nas fotos que vão para a apresentação. A ordem do toque é a ordem nos slides, 4 por slide. A foto da área já está no slide do parecer.</div>`+
     (fotos.length?`<div class="apr-grade" id="apr-grade">${aprGradeFotos()}</div>`:'<div class="apr-hint">Nenhuma foto no estudo.</div>'));
   h+=card('Impedimentos potenciais','Análise técnica',
-    (al.length?al.map(x=>`<div class="apr-hint"><b>${E(x.msg)}</b>${x.origem?' · '+E(x.origem):''}<br>${x.just?E(x.just):(x.manual?'Escrito pela equipe na seção 14.':'<b style="color:#B3261E">Sem justificativa. Preencha no item da seção.</b>')}</div>`).join(''):'<div class="apr-hint">Nenhum impedimento potencial sinalizado. O slide informa isso à diretoria.</div>')+
-    `<div class="apr-hint">Esta lista vem dos alertas do estudo. A justificativa é escrita no próprio item, dentro da seção.</div>`);
-  h+=card('Pontos de atenção','Análise técnica',
-    campo('Pontos desfavoráveis e a confirmar · uma linha por item',txt('data-k="pontos"',a.pontos,8)+refaz('pontos'),'Vem do levantamento. Para a diretoria, deixe só o que pesa na decisão.'));
-  h+=card('Parecer técnico','Último slide',
-    `<div class="apr-hint">Parecer: <b>${par||'não marcado'}</b> · Grau de intervenção: <b>${grau||'não marcado'}</b>. Os dois são marcados na seção Análise Técnica.</div>`+
-    campo('Parecer final',txt('data-campo="rm-parecer"',aprCru('rm-parecer'),4,'SÍNTESE DA AVALIAÇÃO')));
+    (al.length?al.map(x=>`<div class="apr-hint"><b>${E(x.msg)}</b>${x.origem?' · '+E(x.origem):''}<br>${x.just?E(x.just):(x.manual?'Escrito pela equipe na seção 14.':'<b style="color:#B3261E">Sem justificativa. Preencha no item da seção.</b>')}</div>`).join(''):'<div class="apr-hint">Nenhum impedimento potencial sinalizado.</div>')+
+    `<div class="apr-hint">Esta lista vem dos alertas do estudo e aparece no slide 2. A justificativa é escrita no próprio item, dentro da seção.</div>`);
+  h+=card('Escopo da obra','Disciplinas, entrada e obra, o que pode mudar a estimativa',
+    campo('Uma linha por disciplina',txt('data-k="pontos"',a.pontos,10)+refaz('pontos'),'Vem do levantamento. Cada item é um serviço da obra e leva [IMPLANTAR], [ADEQUAR] ou [A CONFIRMAR] na frente. A etiqueta define a cor do quadradinho no slide.'));
   const corpo=document.getElementById('apr-corpo');
   corpo.innerHTML=h;
   corpo.querySelectorAll('textarea').forEach(t=>{if(typeof autoResizeTextarea==='function')autoResizeTextarea(t);});
   aprContador();aprAtualizaMiniMapa();
 }
+/* texto digitado em caixa alta vira frase normal, mantendo siglas (AVCB, NR2, VISA...) */
+const APR_SIGLAS=/^(RM|EMI|SADT|TC|HVAC|CEMED|UTI|AVCB|CLCB|VISA|IPTU|CNPJ|LTA|CRF|ABNT|NBR|RDC|PCD|SPDA|CETESB|CVS|CMVS|ART|RRT|SP|RJ|MG|CAG|GE|TR)$/i;
+function aprFraseLic(v){let x=String(v||'').trim();if(!x)return x;
+    if(x===x.toUpperCase())x=x.toLowerCase().replace(/[A-Za-zÀ-ÿ0-9\-]+/g,w=>APR_SIGLAS.test(w)||(/\d/.test(w)&&/[a-z]/i.test(w))?w.toUpperCase():w).replace(/\bpcd\b/gi,'PcD');
+    x=x.replace(/\bhabite-se\b/gi,'Habite-se').replace(/([.!?]\s+)([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase());
+    return x.charAt(0).toUpperCase()+x.slice(1);}
 async function aprMontarSlidesRM(pptx,A,M){
   const a=aprDados(),R=D;
   const cm=v=>v/2.54,dat=u=>String(u).replace(/^data:/,'');
@@ -3776,31 +3909,124 @@ async function aprMontarSlidesRM(pptx,A,M){
   const mapaPng=await aprSvgParaPng(aprSvgMapa(M,a.uf,true),5);
   s.addImage({data:dat(mapaPng),x:cm(2.963),y:cm(8.855),w:cm(7.549),h:cm(7.408)});
 
-  /* 2 · resumo: itens do estudo, grau e parecer, foto principal */
-  s=novo(A.padrao);titulo(s,'RESUMO');
+  /* ── apresentação para a gerência: ela decide se a RM segue neste local; é o único material que recebe ── */
+  const fraseLic=aprFraseLic,Y0=4.4,HC=11.8;
+  const mRM=k=>String(R[k]||'').toUpperCase().trim();
+  /* valor digitado com a unidade certa: "350" vira "350 kVA"; "380/220 V" fica como está */
+  const un=(k,u)=>{let v=String(aprCru(k)||'').trim();if(!v)return '';
+    if(/^\d+([.,]\d+)?$/.test(v)){const [i,d]=v.split(/[.,]/);return i.replace(/\B(?=(\d{3})+$)/g,'.')+(d?','+d:'')+(u?' '+u:'');}
+    return fraseLic(v).replace(/\bkva\b/gi,'kVA').replace(/\btr\b/gi,'TR').replace(/°\s*c\b/gi,'°C').replace(/(\d)\s*m\b/g,'$1 m');};
+  const pd=k=>{const v=String(aprCru(k)||'').trim();if(!v)return '';const n=parseFloat(v.replace(',','.'));return isNaN(n)?v:n.toFixed(2).replace('.',',')+' m';};
+  const SITP={IMPLANTAR:'0A2240',ADEQUAR:'4F7CC9','A CONFIRMAR':'9DB6E0','SEM INTERVENÇÃO':'1A7C40'};
+  const legenda=(sl,ks)=>{const leg=[];ks.forEach((k,j)=>{leg.push({text:'■ ',options:{color:SITP[k],fontSize:9}});leg.push({text:k+(j<ks.length-1?'     ':''),options:{color:TX,fontSize:7.5,bold:true}});});
+    sl.addText(leg,{x:cm(3.0),y:cm(3.6),w:cm(28.6),h:cm(0.5),fontFace:F,margin:0,valign:'middle',align:'right'});};
+  const pill=(sl,x,y,w,h,rot,cor,fs)=>{const vazio=!cor;
+    sl.addShape(pptx.ShapeType.roundRect,{x:cm(x),y:cm(y),w:cm(w),h:cm(h),fill:{color:vazio?'FFFFFF':cor},line:vazio?{color:'8A8F99',width:1}:{type:'none'},rectRadius:0.08});
+    sl.addText(rot,{x:cm(x),y:cm(y),w:cm(w),h:cm(h),fontFace:F,fontSize:fs||7.5,bold:true,color:vazio?'8A8F99':'FFFFFF',align:'center',valign:'middle',margin:0});};
+  const rotulo=(sl,t,x,y,w)=>sl.addText(t,{x:cm(x),y:cm(y),w:cm(w),h:cm(0.5),fontFace:F,fontSize:8.5,bold:true,color:AZ,charSpacing:0.5,valign:'top',margin:0});
+  /* pontos de atenção do estudo (texto editável na tela), lidos por disciplina com a etiqueta de cada item */
+  const RE_T=/\[\s*(IMPLANTAR|FALTA|ADEQUAR|A CONFIRMAR|A VERIFICAR|CONFIRMAR|SEM INTERVENÇÃO|ATENDE)\s*\]/i;
+  /* etiquetas antigas de rascunhos salvos viram as de hoje */
+  const normT=x=>{x=String(x||'').toUpperCase().trim();return x==='FALTA'?'IMPLANTAR':/CONFIRMAR|VERIFICAR/.test(x)?'A CONFIRMAR':/ATENDE|SEM INTERV/.test(x)?'SEM INTERVENÇÃO':x;};
+  const lc=v=>String(v||'').replace(/^([A-ZÀ-Ú])(?=[a-zà-ú])/,c=>c.toLowerCase());
+  const cur=(v,n)=>{v=fraseLic(v);if(v.length<=(n||110))return v;const c=v.slice(0,n||110);return c.slice(0,c.lastIndexOf(' '))+'…';};
+  const lp=v=>{v=String(v||'').replace(/^[\s:;,.\-–]+|[\s;,.\-–]+$/g,'').trim();return v?v.charAt(0).toUpperCase()+v.slice(1):'';};
+  const temasP=linhas(a.pontos).filter(t=>!/^licenciamento\s*:/i.test(t)).map(t=>{
+    const m=t.match(/^([^:\[]{3,40}?)\s*(?::|(?=\[))\s*([\s\S]*)$/);
+    if(!m)return {tema:'',itens:[{sit:'',txt:fraseLic(t)}]};
+    const p=m[2].split(new RegExp(RE_T.source,'gi')),itens=[];
+    if(lp(p[0]))itens.push({sit:'',txt:fraseLic(lp(p[0]))});
+    for(let i=1;i<p.length;i+=2){const x=lp(p[i+1]);if(x)itens.push({sit:normT(p[i]),txt:x});}
+    return {tema:m[1].trim(),itens};
+  });
+  const temaDe=re=>temasP.find(x=>re.test(x.tema));
+  const alR=alertasAtivosRM(),par=aprRMParecer(),grau=['BAIXO','MÉDIO','ALTO'].includes(R['rm-criticidade'])?R['rm-criticidade']:'';
+  const corPar={'VIÁVEL':'1A7C40','VIÁVEL COM RESSALVAS':'B26B00','INVIÁVEL':'C00000'}[par];
+  /* tudo que está a confirmar, por tema: o total vai para o parecer e a lista para o slide do que pode mudar a estimativa */
+  const aConfirmar=[];
+  {
+    const add=(tema,txt)=>{let g=aConfirmar.find(x=>x.tema===tema);if(!g){g={tema,itens:[]};aConfirmar.push(g);}g.itens.push(txt);};
+    if(mRM('rm-equip-campo')==='A VERIFICAR'||!mRM('rm-equip-campo'))add('Equipamento','Intensidade do campo magnético');
+    if(mRM('rm-equip-siteplan')==='A VERIFICAR')add('Equipamento','Recebimento do projeto de instalação do fabricante');
+    [['rm-lic-permite','Uso para exame de imagem no licenciamento'],['rm-lic-altera','Alteração de fluxos ou áreas aprovadas'],['rm-lic-visa','Necessidade de novo protocolo na Vigilância Sanitária'],['rm-lic-alvara','Necessidade de alvará de reforma'],['rm-lic-bombeiros','Necessidade de novo protocolo no Corpo de Bombeiros']].forEach(([k,tx])=>{if(mRM(k)==='A VERIFICAR')add('Licenciamento',tx);});
+    temasP.forEach(x=>x.itens.filter(it=>it.sit==='A CONFIRMAR').forEach(it=>add(x.tema||'Geral',it.txt.replace(/:\s*a confirmar$/i,''))));
+  }
+  const nConf=aConfirmar.reduce((n,g)=>n+g.itens.length,0);
+  /* intervenções que entram no custo da obra (o cartão de custo fala da estimativa, não da obra) */
+  const obra=temasP.filter(x=>!/^custo/i.test(x.tema)).flatMap(x=>x.itens.filter(it=>it.sit==='IMPLANTAR'||it.sit==='ADEQUAR'));
+
+  /* 2 · parecer técnico: só a decisão, com a foto da área */
+  s=novo(A.padrao);titulo(s,'PARECER TÉCNICO');
   const end=aprCru('rm-endereco');
   if(end)s.addText(end,{x:cm(3.1),y:cm(3.3),w:cm(29),h:cm(0.8),fontFace:F,fontSize:12,bold:true,color:AZ,margin:0,valign:'middle'});
-  const rl=linhas(a.resumo),tam=rl.join(' ').length,fr=tam<=420?11:tam<=650?10:9;
-  s.addText([{text:'RESUMO DO ESTUDO',options:{bold:true,fontSize:12,breakLine:true}},{text:' ',options:{fontSize:5,breakLine:true}}].concat(rl.length?bala(rl,fr):[{text:'—',options:{fontSize:fr}}]),{x:cm(3.0),y:cm(4.6),w:cm(13.4),h:cm(7.6),fontFace:F,color:TX,valign:'top',margin:0,paraSpaceBefore:2});
-  const par=aprRMParecer(),grau=['BAIXO','MÉDIO','ALTO'].includes(R['rm-criticidade'])?R['rm-criticidade']:'';
-  const bloco=(x,w,t,v,cor)=>s.addText([{text:t,options:{bold:true,fontSize:10.5,breakLine:true}},{text:v||'A DEFINIR',options:{fontSize:12,bold:true,color:cor||TX}}],{x:cm(x),y:cm(12.6),w:cm(w),h:cm(2.2),fontFace:F,color:TX,align:'center',valign:'top',margin:0});
-  const corPar={'VIÁVEL':'1A7C40','VIÁVEL COM RESSALVAS':'B26B00','INVIÁVEL':'C00000'}[par];
-  bloco(3.0,6.4,'GRAU DE INTERVENÇÃO',grau);
-  bloco(9.8,6.6,'PARECER TÉCNICO',par,corPar);
-  s.addShape(pptx.ShapeType.rect,{x:cm(16.85),y:cm(4.6),w:cm(0.17),h:cm(9.9),fill:{color:'003DA5'},line:{type:'none'}});
-  const fp=aprFoto(a.fachada);
-  if(fp){
-    const im=await aprImg(fp.dataUrl);
-    if(im.naturalWidth/im.naturalHeight>=1.2)s.addImage({data:dat(await aprRecortar(fp.dataUrl,14.6/9.0)),x:cm(17.15),y:cm(4.6),w:cm(14.6),h:cm(9.0)});
-    else{const r=await aprCaber(fp.dataUrl,cm(17.15),cm(4.6),cm(14.6),cm(9.0));s.addImage({data:dat(fp.dataUrl),x:cm(17.15),y:cm(4.6),w:r.w,h:r.h});}
-  }else espaco(s,17.15,4.6,14.6,9.0,'INSERIR FOTO DA ÁREA PROPOSTA');
-  s.addText(fp?aprLegendaPadrao(fp):'ÁREA PROPOSTA',{x:cm(17.15),y:cm(13.75),w:cm(14.6),h:cm(0.7),fontFace:F,fontSize:10.5,color:AZ,align:'right',margin:0});
+  {
+    const X0=3.0,W0=13.4;
+    s.addShape(pptx.ShapeType.rect,{x:cm(X0),y:cm(Y0),w:cm(W0),h:cm(2.2),fill:{color:'0A2240'},line:{type:'none'}});
+    s.addShape(pptx.ShapeType.rect,{x:cm(X0+0.5),y:cm(Y0+0.85),w:cm(0.5),h:cm(0.5),fill:{color:corPar||'9AA5B8'},line:{type:'none'}});
+    s.addText(par||'PARECER NÃO MARCADO',{x:cm(X0+1.3),y:cm(Y0),w:cm(W0-6.0),h:cm(2.2),fontFace:F,fontSize:par.length>12?15:18,bold:true,color:'FFFFFF',valign:'middle',margin:0});
+    s.addText([{text:'GRAU DE INTERVENÇÃO',options:{fontSize:7.5,color:'C6A27C',bold:true,breakLine:true}},{text:grau||'A DEFINIR',options:{fontSize:13,bold:true,color:'FFFFFF',paraSpaceBefore:2}}],{x:cm(X0+W0-4.9),y:cm(Y0),w:cm(4.5),h:cm(2.2),fontFace:F,align:'right',valign:'middle',margin:0});
+    const r=[],sec=(t,first)=>r.push({text:t,options:{fontSize:8.5,bold:true,color:AZ,charSpacing:0.5,breakLine:true,paraSpaceBefore:first?0:12}});
+    const just=fraseLic(par==='VIÁVEL COM RESSALVAS'?aprCru('rm-just-ress'):par==='INVIÁVEL'?aprCru('rm-just-nao'):'');
+    if(just){sec(par==='INVIÁVEL'?'JUSTIFICATIVA DA NEGATIVA':'JUSTIFICATIVA DAS RESSALVAS',true);r.push({text:just,options:{fontSize:12,color:TX,breakLine:true}});}
+    if(alR.length){sec(alR.length>1?'IMPEDIMENTOS POTENCIAIS':'IMPEDIMENTO POTENCIAL',!r.length);
+      alR.forEach(x=>{r.push({text:'​',options:{fontSize:12,color:'C00000',bullet:{characterCode:'25A0',indent:14},paraSpaceBefore:4}});
+        r.push({text:x.msg,options:{fontSize:12,bold:true,color:TX,breakLine:!x.just}});
+        if(x.just)r.push({text:'. '+fraseLic(x.just),options:{fontSize:12,color:TX,breakLine:true}});});}
+    if(mRM('rm-esp-melhor-local')==='NÃO'){sec('LOCAL ALTERNATIVO',!r.length);r.push({text:fraseLic(aprCru('rm-esp-outro-local'))||'A equipe indicou que este não é o melhor local, sem descrever a alternativa',options:{fontSize:12,color:TX,breakLine:true}});}
+    const pf=fraseLic(aprCru('rm-parecer'));
+    if(pf){sec('SÍNTESE DA EQUIPE',!r.length);r.push({text:pf,options:{fontSize:12,color:TX,breakLine:true}});}
+    if(r.length){r[r.length-1].options=Object.assign({},r[r.length-1].options,{breakLine:false});
+      s.addText(r,{x:cm(X0),y:cm(Y0+2.7),w:cm(W0),h:cm(HC-2.7),fontFace:F,valign:'top',margin:0,fit:'shrink'});}
+    const FX=17.15,FY=Y0,FW=14.6,FH=10.6;
+    s.addShape(pptx.ShapeType.rect,{x:cm(FX-0.3),y:cm(FY),w:cm(0.17),h:cm(FH),fill:{color:'003DA5'},line:{type:'none'}});
+    const fp=aprFoto(a.fachada);
+    if(fp){
+      const im=await aprImg(fp.dataUrl);
+      if(im.naturalWidth/im.naturalHeight>=1.0)s.addImage({data:dat(await aprRecortar(fp.dataUrl,FW/FH)),x:cm(FX),y:cm(FY),w:cm(FW),h:cm(FH)});
+      else{const rr=await aprCaber(fp.dataUrl,cm(FX),cm(FY),cm(FW),cm(FH));s.addImage({data:dat(fp.dataUrl),x:rr.x,y:rr.y,w:rr.w,h:rr.h});}
+    }else espaco(s,FX,FY,FW,FH,'INSERIR FOTO DA ÁREA PROPOSTA');
+    s.addText(fp?aprLegendaPadrao(fp):'ÁREA PROPOSTA',{x:cm(FX),y:cm(FY+FH+0.15),w:cm(FW),h:cm(0.7),fontFace:F,fontSize:10.5,color:AZ,align:'right',margin:0});
+  }
 
-  /* 3 · layout da sala */
-  s=novo(A.padrao);titulo(s,'LAYOUT DA SALA DE EXAMES');
-  if(a.plantas&&a.plantas[1])await imagem(s,a.plantas[1],3.0,3.8,28.6,13.0);else espaco(s,3.0,3.8,28.6,13.0,'INSERIR LAYOUT DA SALA DE EXAMES');
+  /* 3 · sala proposta: equipamento, pé-direito, o que tem acima e abaixo, e o layout */
+  s=novo(A.padrao);titulo(s,'SALA PROPOSTA E EQUIPAMENTO');
+  {
+    const X0=3.0,W0=13.4;
+    rotulo(s,'EQUIPAMENTO',X0,Y0,W0);
+    const eq=[];
+    const desc=fraseLic(aprCru('rm-equip-desc'));
+    eq.push({text:desc||'Equipamento não descrito',options:{fontSize:12,bold:true,color:desc?TX:'8A8F99',breakLine:true}});
+    const campo=mRM('rm-equip-campo'),st=mRM('rm-equip-status');
+    const linha2=[campo&&campo!=='A VERIFICAR'?'Campo de '+campo:'Campo magnético a confirmar',st?(st==='JÁ DEFINIDO'?'modelo já definido':'usado como referência'):''].filter(Boolean).join(' · ');
+    eq.push({text:linha2,options:{fontSize:11,color:TX,breakLine:true,paraSpaceBefore:3}});
+    const sp=mRM('rm-equip-siteplan');
+    const spT={SIM:['ATENDE','Projeto de instalação do fabricante recebido'],'NÃO':['FALTA','Projeto de instalação do fabricante não recebido'],'A VERIFICAR':['A VERIFICAR','Projeto de instalação do fabricante a confirmar']}[sp]||['','Projeto de instalação do fabricante não informado'];
+    eq.push({text:'​',options:{fontSize:11,color:({ATENDE:'1A7C40',FALTA:'0A2240','A VERIFICAR':'9DB6E0'}[spT[0]]||'BFC8D6'),bullet:{characterCode:'25A0',indent:13},paraSpaceBefore:3}});
+    eq.push({text:spT[1],options:{fontSize:11,color:TX}});
+    s.addText(eq,{x:cm(X0),y:cm(Y0+0.6),w:cm(W0),h:cm(2.5),fontFace:F,valign:'top',margin:0,fit:'shrink'});
+    /* pé-direito da sala: número no topo e descrição na base, iguais nos três cartões */
+    const pav=fraseLic(aprCru('rm-esp-pav'));
+    rotulo(s,'SALA PROPOSTA'+(pav?' · '+pav.toUpperCase():''),X0,Y0+3.4,W0);
+    const nums=[[un('rm-esp-area','m²'),'ÁREA DE INTERVENÇÃO'],[pd('rm-esp-pd-viga'),'PISO A FUNDO DE VIGA'],[pd('rm-esp-pd-laje'),'PISO A FUNDO DE LAJE'],[pd('rm-esp-pd-forro'),'PISO A FORRO']];
+    const gapN=0.25,wc=(W0-3*gapN)/4;
+    nums.forEach(([v,r],k)=>{const x=X0+k*(wc+gapN),y=Y0+4.0;
+      s.addShape(pptx.ShapeType.rect,{x:cm(x),y:cm(y),w:cm(wc),h:cm(2.0),fill:{color:'EEF2F8'},line:{type:'none'}});
+      s.addText(v||'—',{x:cm(x+0.25),y:cm(y+0.2),w:cm(wc-0.4),h:cm(0.8),fontFace:F,fontSize:14,bold:true,color:v?AZ:'8A8F99',valign:'top',align:'left',margin:0,wrap:false});
+      s.addText(r,{x:cm(x+0.25),y:cm(y+0.9),w:cm(wc-0.4),h:cm(0.9),fontFace:F,fontSize:7,bold:true,color:TX,charSpacing:0.5,valign:'bottom',align:'left',margin:0});});
+    rotulo(s,'ENTORNO DA SALA',X0,Y0+6.4,W0);
+    const laje=(t,o,e)=>{const tp=mRM(t)==='OUTRA'?fraseLic(aprCru(o)).toLowerCase():aprCru(t)?fraseLic(aprCru(t)).toLowerCase():'';const es=un(e,'cm');return [tp?'laje '+tp:'',es].filter(Boolean).join(' de ');};
+    const ab=mRM('rm-laje-inf-tem'),ac=mRM('rm-laje-sup-tem');
+    const abT=ab==='SIM'?[fraseLic(aprCru('rm-laje-inf-ocup'))||'Pavimento ocupado',pd('rm-laje-inf-pd')?'pé-direito '+pd('rm-laje-inf-pd'):'',laje('rm-laje-inf-tipo','rm-laje-inf-tipo-outra','rm-laje-inf-esp')].filter(Boolean).join(' · '):ab==='NÃO'?'Sem pavimento abaixo da sala':ab==='A VERIFICAR'?'A confirmar':'Não informado';
+    const acT=ac==='SIM'?[fraseLic(aprCru('rm-laje-sup-ocup'))||'Pavimento ocupado',laje('rm-laje-sup-tipo','rm-laje-sup-tipo-outra','rm-laje-sup-esp')].filter(Boolean).join(' · '):ac==='NÃO'?'Sem ocupação acima da sala':ac==='A VERIFICAR'?'A confirmar':'Não informado';
+    const ent=[{text:'Abaixo: ',options:{fontSize:11,bold:true,color:TX}},{text:abT,options:{fontSize:11,color:TX,breakLine:true}},
+      {text:'Acima: ',options:{fontSize:11,bold:true,color:TX,paraSpaceBefore:4}},{text:acT,options:{fontSize:11,color:TX}}];
+    s.addText(ent,{x:cm(X0),y:cm(Y0+7.0),w:cm(W0),h:cm(HC-7.0),fontFace:F,valign:'top',margin:0,fit:'shrink'});
+    const LX=17.15,LW=14.6,LH=10.6;
+    if(a.plantas&&a.plantas[1])await imagem(s,a.plantas[1],LX,Y0,LW,LH);else espaco(s,LX,Y0,LW,LH,'INSERIR LAYOUT DA SALA DE EXAMES');
+    s.addText('LAYOUT DA SALA DE EXAMES',{x:cm(LX),y:cm(Y0+LH+0.15),w:cm(LW),h:cm(0.7),fontFace:F,fontSize:10.5,color:AZ,align:'right',margin:0});
+  }
 
-  /* 4+ · fotos, 4 por slide */
+  /* fotos, 4 por slide, logo depois da sala */
   const sel=a.fotos.map(x=>Object.assign({},x,{f:aprFoto(x.sig)})).filter(x=>x.f);
   const QUAD=[[3.1,3.7],[17.9,3.7],[3.1,11.2],[17.9,11.2]];
   for(let i=0;i<sel.length;i+=4){
@@ -3816,50 +4042,233 @@ async function aprMontarSlidesRM(pptx,A,M){
     }
   }
 
-  /* análise técnica · impedimentos potenciais (4 por slide) */
-  const al=alertasAtivosRM();
-  if(!al.length){
-    s=novo(A.padrao);titulo(s,'ANÁLISE TÉCNICA');
-    s.addText([{text:'IMPEDIMENTOS POTENCIAIS',options:{bold:true,fontSize:12,color:TX,breakLine:true}},{text:' ',options:{fontSize:6,breakLine:true}},{text:'Nenhum impedimento potencial sinalizado nesta avaliação.',options:{fontSize:12,color:'1A7C40',bold:true}}],{x:cm(3.0),y:cm(3.8),w:cm(28.6),h:cm(3.0),fontFace:F,valign:'top',margin:0});
-  }else{
-    for(let i=0;i<al.length;i+=4){
-      s=novo(A.padrao);titulo(s,'ANÁLISE TÉCNICA');
-      s.addText(`IMPEDIMENTOS POTENCIAIS (${al.length})`+(i?' · CONTINUAÇÃO':''),{x:cm(3.0),y:cm(3.5),w:cm(28.6),h:cm(0.8),fontFace:F,fontSize:12,bold:true,color:TX,margin:0,valign:'middle'});
-      al.slice(i,i+4).forEach((x,k)=>{
-        const y=4.6+k*3.15;
-        s.addShape(pptx.ShapeType.rect,{x:cm(3.0),y:cm(y),w:cm(28.6),h:cm(2.85),fill:{color:'FBF3EC'},line:{type:'none'}});
-        s.addShape(pptx.ShapeType.rect,{x:cm(3.0),y:cm(y),w:cm(0.17),h:cm(2.85),fill:{color:'B3541E'},line:{type:'none'}});
-        const r=[];
-        if(x.origem)r.push({text:x.origem,options:{fontSize:8,color:'8F6F3F',bold:true,breakLine:true}});
-        r.push({text:x.msg,options:{fontSize:11.5,bold:true,color:'9A4518',breakLine:true}});
-        if(x.just)r.push({text:x.just,options:{fontSize:10,color:TX}});else if(!x.manual)r.push({text:'Sem justificativa registrada',options:{fontSize:10,color:'C00000',italic:true}});
-        s.addText(r,{x:cm(3.6),y:cm(y+0.15),w:cm(27.6),h:cm(2.55),fontFace:F,valign:'middle',margin:0,paraSpaceAfter:2});
-      });
+  /* interferências magnéticas: cada fonte com o raio mínimo ao isocentro e a situação, mais o teste de EMI */
+  {
+    const FONTES=[
+      ['Elevador ou plataforma elevatória','8 m','rm-int-elev-tem','rm-int-elev-8m'],
+      ['Passagem de carros (≈ 900 kg)','5,5 m','rm-int-carro-tem','rm-int-carro-55'],
+      ['Passagem de caminhões (≈ 4.500 kg)','6,5 m','rm-int-caminhao-tem','rm-int-caminhao-65'],
+      ['Trem ou metrô','40 m','rm-int-metro-tem','rm-int-metro-40'],
+      ['Subestação ou linha de transmissão','20 m','rm-int-sub-tem','rm-int-sub-20m'],
+      ['Evaporador de HVAC','6 m','rm-int-evap-tem','rm-int-evap-6m'],
+      ['Condensadoras','8 m','rm-int-cond-tem','rm-int-cond-8m'],
+      ['Chiller de criogenia','4 m','rm-int-chiller-tem','rm-int-chiller-4m'],
+      ['Outra ressonância magnética','6 m','rm-int-outra-rm-tem','rm-int-outra-rm-6m'],
+      ['Outro equipamento de imagem','6 m','rm-int-imagem-tem','rm-int-imagem-6m'],
+      ['Ferragem no piso ou na laje','1,25 m','rm-int-reforco','']
+    ].map(([nome,raio,kt,kd])=>{
+      const t=mRM(kt),d=kd?mRM(kd):'';
+      let rot;
+      if(!kd)rot=t==='SIM'?'DENTRO DO RAIO':t==='NÃO'?'NÃO HÁ':t==='A VERIFICAR'?'A VERIFICAR':'NÃO INFORMADO';
+      else if(t==='SIM')rot=d==='SIM'?'DENTRO DO RAIO':d==='NÃO'?'FORA DO RAIO':'A VERIFICAR';
+      else rot=t==='NÃO'?'NÃO HÁ':t==='A VERIFICAR'?'A VERIFICAR':'NÃO INFORMADO';
+      const cor={'DENTRO DO RAIO':'C00000','FORA DO RAIO':'1A7C40','NÃO HÁ':'1A7C40','A VERIFICAR':'003BA5'}[rot]||'';
+      return {nome,raio,rot,cor,t};
+    });
+    const emi=mRM('rm-int-emi');
+    /* só entram as fontes que existem no entorno; as que não existem não ocupam linha, e as a confirmar vão para o slide do que falta */
+    const tem=FONTES.filter(f=>f.t==='SIM'),nAv=FONTES.filter(f=>f.t==='A VERIFICAR').length;
+    if(FONTES.some(f=>f.rot!=='NÃO INFORMADO')||emi){
+      s=novo(A.padrao);titulo(s,'INTERFERÊNCIAS MAGNÉTICAS');
+      const X0=3.0,W0=19.2,rh=0.92,cN=10.6,cR=3.2;
+      const BH=Math.max(tem.length*rh,5.0);
+      if(tem.length){rotulo(s,'FONTE NO ENTORNO',X0+0.4,Y0,cN);rotulo(s,'RAIO MÍNIMO',X0+cN,Y0,cR+1.5);rotulo(s,'SITUAÇÃO',X0+W0-3.9,Y0,3.6);}
+      else{rotulo(s,'FONTES NO ENTORNO',X0,Y0,W0);
+        s.addShape(pptx.ShapeType.rect,{x:cm(X0),y:cm(Y0+0.6),w:cm(W0),h:cm(BH),fill:{color:'F4F6FA'},line:{type:'none'}});
+        s.addText([{text:'\u200B',options:{fontSize:12,color:nAv?'003BA5':'1A7C40',bullet:{characterCode:'25A0',indent:15}}},{text:nAv?'Nenhuma fonte de interferência confirmada no entorno da sala':'Nenhuma fonte de interferência magnética no entorno da sala',options:{fontSize:12,bold:true,color:TX}}],
+          {x:cm(X0+0.5),y:cm(Y0+1.1),w:cm(W0-1.0),h:cm(1.6),fontFace:F,valign:'top',margin:0});}
+      const nota=tem.length?(nAv?(nAv>1?nAv+' outras fontes ainda estão a confirmar.':'Uma outra fonte ainda está a confirmar.'):'Não há outras fontes de interferência no entorno.'):(nAv?(nAv>1?nAv+' fontes ainda estão a confirmar.':'Uma fonte ainda está a confirmar.'):'');
+      if(nota)s.addText(nota,{x:cm(tem.length?X0+0.4:X0+0.5),y:cm(tem.length?Y0+0.6+tem.length*rh+0.3:Y0+2.3),w:cm(W0-0.8),h:cm(0.7),fontFace:F,fontSize:10,italic:true,color:TX,valign:'top',margin:0});
+      tem.forEach((f,k)=>{const y=Y0+0.6+k*rh;
+        if(k%2===0)s.addShape(pptx.ShapeType.rect,{x:cm(X0),y:cm(y),w:cm(W0),h:cm(rh),fill:{color:'F4F6FA'},line:{type:'none'}});
+        s.addText(f.nome,{x:cm(X0+0.4),y:cm(y),w:cm(cN-0.4),h:cm(rh),fontFace:F,fontSize:10.5,color:TX,valign:'middle',margin:0});
+        s.addText(f.raio,{x:cm(X0+cN),y:cm(y),w:cm(cR),h:cm(rh),fontFace:F,fontSize:10.5,bold:true,color:TX,valign:'middle',margin:0});
+        pill(s,X0+W0-3.9,y+(rh-0.62)/2,3.6,0.62,f.rot,f.cor,7);});
+      /* teste de EMI ao lado da tabela */
+      const BX=X0+W0+0.8,BW=31.6-BX;
+      s.addShape(pptx.ShapeType.rect,{x:cm(BX),y:cm(Y0+0.6),w:cm(BW),h:cm(BH),fill:{color:'FFFFFF'},line:{color:'D5DCE6',width:1}});
+      const res=mRM('rm-int-emi-res'),vale=mRM('rm-int-emi-vale');
+      const st=emi==='SIM'?[res||'FEITO',{'DENTRO DO LIMITE':'1A7C40','COM RESSALVAS':'B26B00','FORA DO LIMITE':'C00000'}[res]||'003BA5']:emi==='NÃO'?['NÃO REALIZADO','0A2240']:emi==='A VERIFICAR'?['A VERIFICAR','003BA5']:['NÃO INFORMADO',''];
+      rotulo(s,'TESTE DE EMI',BX+0.45,Y0+1.05,BW-0.9);
+      pill(s,BX+0.45,Y0+1.7,BW-0.9,0.8,st[0],st[1],9);
+      const tx=[];
+      if(emi==='SIM')tx.push({text:{SIM:'Vale para o modelo e a posição do isocentro deste estudo','NÃO':'Feito para outro modelo ou posição: precisa ser refeito','A VERIFICAR':'Validade para este modelo e posição a confirmar'}[vale]||'Validade para este modelo e posição não informada',options:{fontSize:10.5,color:TX,breakLine:true}});
+      const campo=mRM('rm-equip-campo');
+      tx.push({text:'Equipamento: ',options:{fontSize:10.5,bold:true,color:TX,paraSpaceBefore:8}},{text:campo&&campo!=='A VERIFICAR'?'campo de '+campo:'campo magnético a confirmar',options:{fontSize:10.5,color:TX,breakLine:true}});
+      const md=un('rm-int-metro-dist','m');
+      if(md)tx.push({text:'Trem ou metrô: ',options:{fontSize:10.5,bold:true,color:TX,paraSpaceBefore:8}},{text:'a '+md+' do isocentro',options:{fontSize:10.5,color:TX,breakLine:true}});
+      const ob=fraseLic(aprCru('rm-obs-interf'));
+      if(ob)tx.push({text:ob,options:{fontSize:10,italic:true,color:TX,paraSpaceBefore:8}});
+      tx[tx.length-1].options=Object.assign({},tx[tx.length-1].options,{breakLine:false});
+      s.addText(tx,{x:cm(BX+0.45),y:cm(Y0+2.85),w:cm(BW-0.9),h:cm(BH-2.55),fontFace:F,valign:'top',margin:0,fit:'shrink'});
     }
   }
 
-  /* análise técnica · pontos de atenção */
-  const pts=linhas(a.pontos);
-  if(pts.length){
-    const pgs=paginas(pts,120,20,0.25);
+  /* cartões por disciplina: dados medidos no topo, depois cada item com o quadradinho da sua situação */
+  const IC={
+    espaco:'<path d="M6 6h36v36H6z M6 24h14 M28 24h14 M24 6v12" stroke="#003BA5" stroke-width="4" fill="none" stroke-linejoin="round"/>',
+    estrutura:'<path d="M7 9h34M12 9v31M36 9v31M7 40h34" stroke="#003BA5" stroke-width="4" fill="none" stroke-linecap="round"/>',
+    energia:'<polygon points="27,3 9,27 21,27 17,45 39,19 27,19 31,3" fill="#003BA5"/>',
+    ar:'<path d="M24 5v38M8 14l32 20M8 34l32-20" stroke="#003BA5" stroke-width="4" fill="none" stroke-linecap="round"/>',
+    quench:'<path d="M14 44V22a8 8 0 0 1 8-8h18" stroke="#003BA5" stroke-width="7" fill="none"/><path d="M36 6l8 8-8 8" stroke="#003BA5" stroke-width="4" fill="none" stroke-linejoin="round"/>',
+    incendio:'<path d="M24 3c2 9 13 13 13 25a13 13 0 0 1-26 0c0-7 3-10 6-13 0 5 2 8 4 9-1-9 2-15 3-21z" fill="#003BA5"/>',
+    entrada:'<path d="M26 6h16v36H26" stroke="#003BA5" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M4 24h26M20 14l10 10-10 10" stroke="#003BA5" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    fase:'<path d="M6 16h30M28 8l8 8-8 8M42 32H12M20 24l-8 8 8 8" stroke="#003BA5" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    custo:'<circle cx="24" cy="24" r="19" stroke="#003BA5" stroke-width="4" fill="none"/><text x="24" y="31" font-family="Verdana" font-size="18" font-weight="bold" fill="#003BA5" text-anchor="middle">R$</text>'
+  };
+  const icP={};for(const k of Object.keys(IC))icP[k]=await aprSvgParaPng('<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">'+IC[k]+'</svg>',4);
+  const SIMNAO=(k,sim,nao,av)=>({SIM:sim,'NÃO':nao,'A VERIFICAR':av}[mRM(k)]||'');
+  const juntar=(...x)=>x.filter(Boolean).join(' · ');
+  const tensao=()=>mRM('rm-el-tensao-unidade')==='OUTRA'?un('rm-el-tensao-outra'):aprCru('rm-el-tensao-unidade');
+  /* [nome no slide, como achar nos pontos, ícone, dados medidos] */
+  const DISC=[
+    ['Espaço físico',/^espa/i,'espaco',()=>[mRM('rm-esp-vedacao')?'Vedação: '+(mRM('rm-esp-vedacao')==='OUTRA'?fraseLic(aprCru('rm-esp-vedacao-outra')).toLowerCase():aprCru('rm-esp-vedacao').toLowerCase()):'',un('rm-esp-contrapiso','cm')?'Contrapiso: '+un('rm-esp-contrapiso','cm'):'']],
+    ['Estrutura',/^estrut/i,'estrutura',()=>[SIMNAO('rm-esp-vigas','Há vigas na posição da sala','Sem vigas na posição da sala',''),SIMNAO('rm-esp-nova-laje','','Sem laje nova','')]],
+    ['Elétrica',/^el[ée]tr/i,'energia',()=>[
+      juntar(tensao()?'Tensão '+tensao():'',un('rm-el-demanda-contratada','kVA')?'contratada '+un('rm-el-demanda-contratada','kVA'):''),
+      (un('rm-el-trafo-disp','kVA')||un('rm-el-ger-disp','kVA'))?'Disponível: '+juntar(un('rm-el-trafo-disp','kVA')?un('rm-el-trafo-disp','kVA')+' trafo':'',un('rm-el-ger-disp','kVA')?un('rm-el-ger-disp','kVA')+' gerador':''):'']],
+    ['Climatização',/^climat/i,'ar',()=>[
+      SIMNAO('rm-cl-cag','CAG'+(un('rm-cl-cag-qtd')?' com '+un('rm-cl-cag-qtd')+' equipamentos':' existente'),'Sem CAG','CAG a confirmar'),
+      juntar(un('rm-cl-carga-disp','TR')?un('rm-cl-carga-disp','TR')+' disponíveis':'',un('rm-cl-prumada-temp','°C')?'água gelada a '+un('rm-cl-prumada-temp','°C'):''),
+      SIMNAO('rm-cl-chiller-criogenia','Chiller de criogenia'+(aprCru('rm-cl-chiller-fab')?' ('+fraseLic(aprCru('rm-cl-chiller-fab'))+')':''),'Sem chiller de criogenia','')]],
+    ['Tubo quench',/quench/i,'quench',()=>[un('rm-tq-distancia','m')?'Percurso até a saída externa: '+un('rm-tq-distancia','m'):'',SIMNAO('rm-tq-viavel','Há local viável para a passagem','',''),SIMNAO('rm-tq-reuso','Reaproveita o trajeto existente','Trajeto novo','')]],
+    ['Gases, incêndio e hidráulica',/gases|inc[êe]nd|hidr/i,'incendio',()=>[aprLista(R['rm-gas-quais']).length?'Gases na área: '+aprLista(R['rm-gas-quais']).join(', ').toLowerCase():'',SIMNAO('rm-ci-preacao','Pré-ação existente na unidade','Sem pré-ação na unidade','')]],
+    ['Entrada do equipamento',/^entrada/i,'entrada',()=>[
+      pd('rm-ent-larg')||pd('rm-ent-pd')?'Trajeto: '+juntar(pd('rm-ent-larg')?pd('rm-ent-larg')+' de largura':'',pd('rm-ent-pd')?pd('rm-ent-pd')+' de pé-direito':''):'',
+      aprCru('rm-ent-desmontar-desc')?'Desmontar: '+lc(cur(aprCru('rm-ent-desmontar-desc'),90)):'',
+      aprCru('rm-ent-desmont-equip-desc')?'Equipamentos no trajeto: '+lc(cur(aprCru('rm-ent-desmont-equip-desc'),80)):'',
+      aprCru('rm-ent-salas')?'Salas com intervenção: '+lc(cur(aprCru('rm-ent-salas'),80)):'',
+      aprCru('rm-ent-caminho')?'Entrada da RM existente: '+lc(cur(aprCru('rm-ent-caminho'),80)):'']],
+    ['Remanejamento e faseamento',/remanej|fase/i,'fase',()=>[
+      aprCru('rm-fase-desc')?'Fases: '+lc(cur(aprCru('rm-fase-desc'),110)):SIMNAO('rm-fase','','Obra sem faseamento',''),
+      aprCru('rm-laje-inf-reman-desc')?'Pavimento inferior: '+lc(cur(aprCru('rm-laje-inf-reman-desc'),90)):'',
+      aprCru('rm-laje-sup-reman-desc')?'Pavimento superior: '+lc(cur(aprCru('rm-laje-sup-reman-desc'),90)):'',
+      aprCru('rm-aprov-desc')?'Reaproveitar: '+lc(cur(aprCru('rm-aprov-desc'),90)):'']],
+    ['Custo',/^custo/i,'custo',()=>[{SIM:'Relatório Técnico de Estimativa elaborado','EM ANDAMENTO':'Relatório Técnico de Estimativa em andamento'}[mRM('rm-custo-estimativa')]||'',SIMNAO('rm-custo-extras','Estimativa inclui as intervenções do estudo','','')]]
+  ];
+  const cartoes=async(tit,lista,extras)=>{
+    const cards=lista.map(([nome,re,ic,dadosFn])=>{
+      const tp=temaDe(re),dados=dadosFn().filter(Boolean);
+      let itens=tp?tp.itens.filter(it=>it.sit!=='A CONFIRMAR'):[];
+      if(!itens.length&&!dados.length)return null;
+      if(!itens.length)itens=[{sit:'SEM INTERVENÇÃO',txt:'Sem intervenção prevista no estudo'}];
+      return {nome,ic,dados,itens};
+    }).filter(Boolean);
+    /* pontos escritos para uma disciplina fora da lista também aparecem */
+    if(extras)temasP.filter(x=>x.tema&&!DISC.some(d=>d[1].test(x.tema))&&!/interf/i.test(x.tema)).forEach(x=>{const it=x.itens.filter(i=>i.sit!=='A CONFIRMAR');if(it.length)cards.push({nome:x.tema,ic:'',dados:[],itens:it});});
+    if(!cards.length)return;
+    const gap=0.4,cw=(28.6-2*gap)/3;
+    const altC=x=>Math.max(2.8,x.itens.reduce((n,it)=>n+Math.ceil(it.txt.length/37)*0.47+0.14,0)+x.dados.reduce((n,d)=>n+Math.ceil(d.length/44)*0.41,0)+(x.dados.length?0.35:0)+1.9);
+    const pgs=[];let pg=[],yAc=0;
+    for(let i=0;i<cards.length;i+=3){const ln=cards.slice(i,i+3),h=Math.max(...ln.map(altC));
+      if(pg.length&&yAc+h>HC+0.4){pgs.push(pg);pg=[];yAc=0;}pg.push({ln,h});yAc+=h+gap;}
+    if(pg.length)pgs.push(pg);
     pgs.forEach((pg,pi)=>{
-      s=novo(A.padrao);titulo(s,'ANÁLISE TÉCNICA');
-      s.addText([{text:'PONTOS DE ATENÇÃO'+(pi?' (CONTINUAÇÃO)':''),options:{bold:true,fontSize:12,breakLine:true}},{text:' ',options:{fontSize:5,breakLine:true}}].concat(bala(pg,pts.length>14?10:11)),{x:cm(3.0),y:cm(3.6),w:cm(28.6),h:cm(13.4),fontFace:F,color:TX,valign:'top',margin:0,paraSpaceBefore:3});
+      s=novo(A.padrao);titulo(s,tit+(pi?' · CONTINUAÇÃO':''));
+      legenda(s,['IMPLANTAR','ADEQUAR','SEM INTERVENÇÃO']);
+      let cy=Y0;
+      pg.forEach(({ln,h})=>{
+        ln.forEach((x,k)=>{
+          const cx=3.0+k*(cw+gap);
+          s.addShape(pptx.ShapeType.rect,{x:cm(cx),y:cm(cy),w:cm(cw),h:cm(h),fill:{color:'F4F6FA'},line:{type:'none'}});
+          const tx0=x.ic?cx+1.45:cx+0.45;
+          if(x.ic)s.addImage({data:dat(icP[x.ic]),x:cm(cx+0.45),y:cm(cy+0.45),w:cm(0.8),h:cm(0.8)});
+          s.addText(x.nome,{x:cm(tx0),y:cm(cy+0.45),w:cm(cw-(tx0-cx)-0.45),h:cm(0.8),fontFace:F,fontSize:12,bold:true,color:AZ,valign:'middle',margin:0});
+          const rr=[];
+          x.dados.forEach((d,j)=>rr.push({text:d,options:{fontSize:9.5,bold:true,color:'3D4B63',breakLine:true,paraSpaceBefore:j?2:0}}));
+          x.itens.forEach((it,j)=>{
+            rr.push({text:'​',options:{fontSize:11,color:SITP[it.sit]||'F4F6FA',bullet:{characterCode:'25A0',indent:13},paraSpaceBefore:j?4:(x.dados.length?9:0)}});
+            rr.push({text:it.txt,options:{fontSize:11,color:TX,breakLine:j<x.itens.length-1}});
+          });
+          s.addText(rr,{x:cm(cx+0.45),y:cm(cy+1.55),w:cm(cw-0.9),h:cm(h-1.85),fontFace:F,valign:'top',margin:0,fit:'shrink'});
+        });
+        cy+=h+gap;
+      });
     });
+  };
+  await cartoes('ESCOPO POR DISCIPLINA',DISC.slice(0,6),true);
+  await cartoes('ENTRADA DO EQUIPAMENTO E OBRA',DISC.slice(6),false);
+
+  /* licenciamento: conformidade do uso e aprovações que a obra exige, com o selo de situação geral */
+  const tagRM=(v,tipo)=>{
+    if(v==='A VERIFICAR')return ['A VERIFICAR','003BA5'];
+    if(v==='N/A')return ['NÃO SE APLICA','8A8F99'];
+    if(!v)return ['NÃO INFORMADO',''];
+    if(tipo==='conf')return v==='SIM'?['CONFORME','1A7C40']:['NÃO CONFORME','C00000'];
+    return v==='SIM'?['NECESSÁRIO','B26B00']:['DISPENSADO','1A7C40'];
+  };
+  const docsRM=[
+    {nome:'Uso para exame de imagem no licenciamento',k:'rm-lic-permite',tipo:'conf'},
+    {nome:'Ajuste de fluxos ou áreas do projeto aprovado',k:'rm-lic-altera'},
+    {nome:'Novo protocolo na Vigilância Sanitária',k:'rm-lic-visa'},
+    {nome:'Alvará de reforma',k:'rm-lic-alvara'},
+    {nome:'Novo protocolo no Corpo de Bombeiros',k:'rm-lic-bombeiros'}
+  ].map(d=>{const v=mRM(d.k),[rot,cor]=tagRM(v,d.tipo);return Object.assign(d,{v,rot,cor});});
+  const notasRM=[];
+  if(aprCru('rm-lic-restricao'))notasRM.push('Restrição: '+fraseLic(aprCru('rm-lic-restricao')).replace(/^./,c=>c.toLowerCase()));
+  if(aprCru('rm-lic-altera-desc'))notasRM.push('Alteração prevista: '+fraseLic(aprCru('rm-lic-altera-desc')).replace(/^./,c=>c.toLowerCase()));
+  const escVisa=aprLista(R['rm-lic-visa-escopo']).join(', ');
+  if(escVisa&&mRM('rm-lic-visa')==='SIM')notasRM.push('Escopo na Vigilância Sanitária: '+escVisa.toLowerCase());
+  if(docsRM.some(d=>d.v)||notasRM.length){
+    s=novo(A.padrao);titulo(s,'LICENCIAMENTO');
+    const perm=docsRM[0].v;
+    const geral=perm==='NÃO'?['COM IMPEDIMENTO','C00000']:(perm==='A VERIFICAR'||!perm)?['A VERIFICAR','003BA5']:docsRM.some(d=>d.v==='SIM'&&d.tipo!=='conf')?['COM PENDÊNCIAS','B26B00']:docsRM.some(d=>d.v==='A VERIFICAR')?['A VERIFICAR','003BA5']:['CONFORME','1A7C40'];
+    s.addText('SITUAÇÃO GERAL',{x:cm(18.0),y:cm(2.35),w:cm(8.1),h:cm(0.8),fontFace:F,fontSize:8.5,bold:true,color:TX,align:'right',valign:'middle',margin:0,charSpacing:0.5});
+    s.addShape(pptx.ShapeType.roundRect,{x:cm(26.4),y:cm(2.35),w:cm(5.2),h:cm(0.8),fill:{color:geral[1]},line:{type:'none'},rectRadius:0.08});
+    s.addText(geral[0],{x:cm(26.4),y:cm(2.35),w:cm(5.2),h:cm(0.8),fontFace:F,fontSize:10,bold:true,color:'FFFFFF',align:'center',valign:'middle',margin:0});
+    const wL=notasRM.length?15.0:28.6,xR=3.0+15.0+0.6,wR=28.6-15.0-0.6,rh=1.3,gapL=0.15;
+    const rot=(t,x,yy,w)=>s.addText(t,{x:cm(x),y:cm(yy),w:cm(w),h:cm(0.5),fontFace:F,fontSize:8.5,bold:true,color:AZ,charSpacing:0.5,valign:'top',margin:0});
+    rot('CONFORMIDADE E APROVAÇÕES',3.0,Y0,wL);
+    const y1=Y0+0.7;
+    docsRM.forEach((d,k)=>{
+      const yy=y1+k*(rh+gapL);
+      s.addShape(pptx.ShapeType.rect,{x:cm(3.0),y:cm(yy),w:cm(wL),h:cm(rh),fill:{color:'F4F6FA'},line:{type:'none'}});
+      s.addText(d.nome,{x:cm(3.45),y:cm(yy),w:cm(wL-4.5),h:cm(rh),fontFace:F,fontSize:11,bold:true,color:TX,valign:'middle',margin:0});
+      const vazio=!d.cor;
+      s.addShape(pptx.ShapeType.roundRect,{x:cm(3.0+wL-3.85),y:cm(yy+(rh-0.7)/2),w:cm(3.4),h:cm(0.7),fill:{color:vazio?'FFFFFF':d.cor},line:vazio?{color:'8A8F99',width:1}:{type:'none'},rectRadius:0.08});
+      s.addText(d.rot,{x:cm(3.0+wL-3.85),y:cm(yy+(rh-0.7)/2),w:cm(3.4),h:cm(0.7),fontFace:F,fontSize:7.5,bold:true,color:vazio?'8A8F99':'FFFFFF',align:'center',valign:'middle',margin:0});
+    });
+    const yBase=y1+docsRM.length*(rh+gapL)-gapL;
+    if(notasRM.length){
+      s.addShape(pptx.ShapeType.rect,{x:cm(xR),y:cm(y1),w:cm(wR),h:cm(yBase-y1),fill:{color:'FFFFFF'},line:{color:'D5DCE6',width:1}});
+      const r=[{text:'RESTRIÇÕES E OBSERVAÇÕES',options:{fontSize:8.5,bold:true,color:AZ,charSpacing:0.5,breakLine:true}}];
+      notasRM.forEach((t,k)=>r.push({text:t,options:{fontSize:11,color:TX,bullet:{indent:14},paraSpaceBefore:5,breakLine:k<notasRM.length-1}}));
+      s.addText(r,{x:cm(xR+0.45),y:cm(y1+0.4),w:cm(wR-0.9),h:cm(yBase-y1-0.7),fontFace:F,valign:'top',margin:0,fit:'shrink'});
+    }
   }
 
-  /* parecer técnico */
-  s=novo(A.padrao);titulo(s,'PARECER TÉCNICO');
-  s.addShape(pptx.ShapeType.rect,{x:cm(3.0),y:cm(3.8),w:cm(28.6),h:cm(2.6),fill:{color:'0A2240'},line:{type:'none'}});
-  s.addShape(pptx.ShapeType.rect,{x:cm(3.9),y:cm(4.85),w:cm(0.5),h:cm(0.5),fill:{color:corPar||'9AA5B8'},line:{type:'none'}});
-  s.addText(par||'PARECER NÃO MARCADO',{x:cm(4.9),y:cm(3.8),w:cm(18),h:cm(2.6),fontFace:F,fontSize:24,bold:true,color:'FFFFFF',valign:'middle',margin:0});
-  if(grau)s.addText([{text:'GRAU DE INTERVENÇÃO',options:{fontSize:9,color:'C6A27C',bold:true,breakLine:true}},{text:grau,options:{fontSize:16,bold:true,color:'FFFFFF'}}],{x:cm(23.0),y:cm(3.8),w:cm(8.0),h:cm(2.6),fontFace:F,align:'right',valign:'middle',margin:0});
-  const tx=[];
-  const just=par==='VIÁVEL COM RESSALVAS'?aprCru('rm-just-ress'):par==='INVIÁVEL'?aprCru('rm-just-nao'):'';
-  if(just)tx.push({text:par==='INVIÁVEL'?'JUSTIFICATIVA DA NEGATIVA':'JUSTIFICATIVA DAS RESSALVAS',options:{bold:true,fontSize:11,breakLine:true}},{text:just,options:{fontSize:11,breakLine:true}},{text:' ',options:{fontSize:8,breakLine:true}});
-  const pf=aprCru('rm-parecer');
-  if(pf)tx.push({text:'PARECER FINAL',options:{bold:true,fontSize:11,breakLine:true}},{text:pf,options:{fontSize:11}});
-  if(tx.length)s.addText(tx,{x:cm(3.0),y:cm(7.2),w:cm(28.6),h:cm(9.6),fontFace:F,color:TX,align:'justify',valign:'top',margin:0,paraSpaceBefore:2});
+  /* o que pode mudar a estimativa: tudo que ficou a confirmar, no mesmo desenho do mapa do escopo */
+  {
+    const linhas=[];aConfirmar.forEach((g,gi)=>g.itens.forEach((x,k)=>linhas.push({tema:k?'':g.tema,txt:x.charAt(0).toUpperCase()+x.slice(1),gi})));
+    const novoSlide=pi=>{s=novo(A.padrao);titulo(s,'O QUE PODE MUDAR A ESTIMATIVA'+(pi?' · CONTINUAÇÃO':''));};
+    if(!linhas.length){novoSlide(0);
+      s.addShape(pptx.ShapeType.rect,{x:cm(3.0),y:cm(Y0),w:cm(28.6),h:cm(1.9),fill:{color:'EEF2F8'},line:{type:'none'}});
+      s.addText([{text:'​',options:{fontSize:13,color:'1A7C40',bullet:{characterCode:'25A0',indent:16}}},{text:'Nenhum item do estudo ficou a confirmar',options:{fontSize:13,bold:true,color:TX}}],{x:cm(3.4),y:cm(Y0),w:cm(27.8),h:cm(1.9),fontFace:F,valign:'middle',margin:0});
+    }else{
+      const X0=3.0,cT=7.6,rh=0.82,TY=Y0+2.5,porPag=Math.floor((HC-2.5-0.6)/rh);
+      for(let pi=0;pi*porPag<linhas.length;pi++){
+        novoSlide(pi);
+        if(!pi){
+          /* números no topo, descrição na base */
+          const nums=[[String(nConf),nConf===1?'ITEM A CONFIRMAR':'ITENS A CONFIRMAR'],[String(aConfirmar.length),aConfirmar.length===1?'TEMA ENVOLVIDO':'TEMAS ENVOLVIDOS']];
+          const gN=0.4,wN=(28.6-gN)/2;
+          nums.forEach(([v,r],k)=>{const x=X0+k*(wN+gN);
+            s.addShape(pptx.ShapeType.rect,{x:cm(x),y:cm(Y0),w:cm(wN),h:cm(1.9),fill:{color:'EEF2F8'},line:{type:'none'}});
+            s.addText(v,{x:cm(x+0.4),y:cm(Y0+0.2),w:cm(wN-0.8),h:cm(0.9),fontFace:F,fontSize:18,bold:true,color:AZ,valign:'top',margin:0});
+            s.addText(r,{x:cm(x+0.4),y:cm(Y0+1.1),w:cm(wN-0.8),h:cm(0.6),fontFace:F,fontSize:7.5,bold:true,color:TX,charSpacing:0.5,valign:'bottom',margin:0});});
+        }
+        const ty=pi?Y0:TY;
+        rotulo(s,'TEMA',X0+0.4,ty,cT);rotulo(s,'O QUE FALTA CONFIRMAR',X0+cT,ty,28.6-cT);
+        linhas.slice(pi*porPag,(pi+1)*porPag).forEach((l,k)=>{const y=ty+0.6+k*rh;
+          /* a faixa muda a cada tema, para o grupo ficar visível */
+          if(l.gi%2===0)s.addShape(pptx.ShapeType.rect,{x:cm(X0),y:cm(y),w:cm(28.6),h:cm(rh),fill:{color:'F4F6FA'},line:{type:'none'}});
+          const tema=l.tema||(k===0&&pi?aConfirmar[l.gi].tema:'');
+          if(tema)s.addText(tema,{x:cm(X0+0.4),y:cm(y),w:cm(cT-0.6),h:cm(rh),fontFace:F,fontSize:10.5,bold:true,color:TX,valign:'middle',margin:0});
+          s.addText([{text:'​',options:{fontSize:11,color:SITP['A CONFIRMAR'],bullet:{characterCode:'25A0',indent:13}}},{text:l.txt,options:{fontSize:11,color:TX}}],{x:cm(X0+cT),y:cm(y),w:cm(28.6-cT-0.4),h:cm(rh),fontFace:F,valign:'middle',margin:0});
+        });
+      }
+    }
+  }
 
   /* encerramento */
   novo(A.fim);
@@ -4964,6 +5373,8 @@ const RM_DEF=[
  {hdr:'Equipamento',itens:[
   {t:'chips',id:'rm-equip-status',lbl:'Equipamento',excl:1,ops:['JÁ DEFINIDO','USADO COMO REFERÊNCIA']},
   {t:'txt',id:'rm-equip-desc',lbl:'Descrição do equipamento',ph:'EX: RM 1,5T — REFERÊNCIA POR EXPERIÊNCIA'},
+  {t:'chips',id:'rm-equip-campo',lbl:'Intensidade do campo magnético',excl:1,ops:['0,5T','1,5T','3,0T','A VERIFICAR']},
+  {t:'chips',id:'rm-equip-siteplan',lbl:'O fabricante já enviou o projeto de instalação (siteplanning) deste equipamento?',ops:SNA},
   {t:'area',id:'rm-obs-ctx',lbl:'Comentários — Dados Gerais',ph:'HISTÓRICO DA DEMANDA, QUEM SOLICITOU, PREMISSAS...'},
  ]},
 ]},
@@ -4991,6 +5402,7 @@ const RM_DEF=[
   {t:'chips',id:'rm-esp-levantamento',lbl:'Será necessário contratar a atualização do levantamento arquitetônico?',hint:'para iniciar o estudo da solução',ops:SNA},
   {t:'chips',id:'rm-esp-plano',lbl:'A unidade tem Plano Diretor em andamento?',ops:SNA},
   {t:'txt',id:'rm-esp-pav',lbl:'Qual pavimento será instalado o equipamento?',ph:'EX: 1º PAVIMENTO'},
+  {t:'num',id:'rm-esp-area',lbl:'Área de intervenção (m²)',ph:'EX: 85'},
   {t:'num',id:'rm-esp-pd-viga',lbl:'Pé-direito da sala — piso a fundo de viga (m)',ph:'EX: 2,55'},
   {t:'num',id:'rm-esp-pd-laje',lbl:'Pé-direito da sala — piso a fundo de laje (m)',ph:'EX: 3,10'},
   {t:'num',id:'rm-esp-pd-forro',lbl:'Pé-direito da sala — piso a forro (m)',ph:'EX: 2,60'},
@@ -5055,6 +5467,12 @@ const RM_DEF=[
 ]},
 {id:'rm-s5',eyebrow:'Seção 05',titulo:'Interferências',desc:'Distâncias tendo como referência o isocentro do equipamento (0,5T, 1,5T e 3,0T).',pdfTag:'V5',pdfTitulo:'Interferências (referência: isocentro)',cards:[
  {hdr:'Interferências',preench:'rm-prf-interf',itens:[
+  {t:'chips',id:'rm-int-emi',lbl:'O teste de EMI (interferência eletromagnética) já foi feito no local?',ops:SNA,show:{'SIM':'rm-int-emi-wrap'}},
+  {t:'cond',id:'rm-int-emi-wrap',itens:[
+   {t:'chips',id:'rm-int-emi-res',lbl:'Resultado do teste de EMI',excl:1,ops:['DENTRO DO LIMITE','COM RESSALVAS','FORA DO LIMITE']},
+   {t:'chips',id:'rm-int-emi-vale',lbl:'O teste vale para o modelo e a posição do isocentro deste estudo?',ops:SNA},
+  ]},
+  {t:'sub',lbl:'Fontes de interferência'},
   {t:'chips',id:'rm-int-elev-tem',lbl:'Há elevador / plataforma elevatória próximo à sala de exames?',ops:SNA,show:{'SIM':'rm-int-elev-wrap'}},
   {t:'cond',id:'rm-int-elev-wrap',itens:[
    {t:'chips',id:'rm-int-elev-8m',lbl:'Está a menos de 8 m do isocentro?',hint:'mínimo: 8 m',ops:['SIM','NÃO'],show:{'SIM':'rm-al-elev'}},
@@ -5588,6 +6006,11 @@ const PDF_RM={
   'rm-laje-sup-tipo':['','Tipo da laje superior'],
   'rm-laje-sup-tipo-outra':['','Tipo da laje'],
   'rm-laje-sup-esp':['','Espessura da laje superior'],
+  'rm-equip-campo':['','Campo magnético'],
+  'rm-equip-siteplan':['N','Projeto de instalação do fabricante recebido'],
+  'rm-int-emi':['N','Teste de EMI feito'],
+  'rm-int-emi-res':['','Resultado do teste de EMI'],
+  'rm-int-emi-vale':['N','Teste de EMI vale para este modelo e posição'],
   'rm-int-elev-tem':['','Elevador ou plataforma próximo'],
   'rm-int-elev-8m':['S','A menos de 8 m do isocentro'],
   'rm-int-carro-tem':['','Passagem de carros (≈ 900 kg)'],
