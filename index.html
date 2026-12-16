@@ -276,10 +276,41 @@ a.apr-b{text-decoration:none;display:inline-flex;align-items:center}
 .mnuv-b.principal{border-color:#C6A27C;color:#C6A27C}
 .mnuv-b.perigo{border-color:rgba(255,130,100,.4);color:#FF9F86}
 .mnuv-b.conf{background:#B3541E;border-color:#B3541E;color:#fff}
+/* visita por partes */
+.mnuv-partes{font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#C6A27C;margin:-4px 0 8px;line-height:1.6}
+.colab-intro{font-size:11px;line-height:1.55;color:rgba(232,237,248,.85);margin:4px 0 14px}
+.colab-sec{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
+.colab-sec button{background:rgba(141,180,255,.08);border:1px solid rgba(141,180,255,.3);border-radius:6px;padding:8px 10px;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.08em;color:#DCE6F7;cursor:pointer;text-transform:uppercase}
+.colab-sec button.sel{background:#C6A27C;border-color:#C6A27C;color:#071F42}
+.colab-conf{border:1px solid rgba(141,180,255,.22);border-radius:8px;padding:11px 13px;margin-bottom:10px;background:rgba(10,36,82,.35)}
+.colab-conf .cc-sec{font-size:8.5px;font-weight:800;letter-spacing:.14em;color:#C6A27C;text-transform:uppercase}
+.colab-conf .cc-campo{font-size:12px;font-weight:700;margin:3px 0 9px;color:#fff}
+.colab-op{display:flex;gap:9px;align-items:flex-start;padding:8px 10px;border:1px solid rgba(141,180,255,.25);border-radius:6px;margin-bottom:6px;cursor:pointer;font-size:11px;line-height:1.45;color:#E8EDF8}
+.colab-op input{margin-top:2px;accent-color:#C6A27C;flex:none}
+.colab-op b{display:block;font-size:8.5px;letter-spacing:.12em;color:#8DB4FF;margin-bottom:2px}
+.colab-faixa{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px;padding:8px 10px;border:1px solid rgba(198,162,124,.55);border-radius:4px;background:rgba(198,162,124,.12)}
+.colab-faixa[hidden]{display:none}
+.colab-faixa .cf-txt small.alerta{color:#FFC98A}
+.colab-faixa .hdr-btn.forte{background:var(--champ);border-color:var(--champ);color:#071F42}
+.colab-intro b{color:#fff}
+.colab-aviso{font-size:10.5px;line-height:1.5;padding:9px 11px;margin:0 0 14px;border-left:3px solid #FFC98A;background:rgba(255,201,138,.1);color:#FFDFB8}
+.colab-rot{font-size:8.5px;font-weight:800;letter-spacing:.14em;color:#C6A27C;margin:0 0 7px}
+.colab-email{width:100%;box-sizing:border-box;margin:2px 0 12px;text-transform:none!important;letter-spacing:.02em!important}
+.ficha.convite{margin-bottom:12px}
+.colab-grupo{font-size:8px;font-weight:700;letter-spacing:.14em;color:rgba(200,214,240,.6);margin:0 0 5px}
+.colab-equipe{width:100%;box-sizing:border-box;min-height:120px;margin:2px 0 12px;background:rgba(141,180,255,.08);border:1px solid rgba(141,180,255,.25);border-radius:7px;padding:9px 11px;font-family:'Montserrat',sans-serif;font-size:11px;line-height:1.6;color:#E8EDF8}
+.colab-link{background:none;border:none;color:#8DB4FF;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-decoration:underline;cursor:pointer;padding:4px 0;margin:0 0 12px}
+.ficha.convite .fi-corpo{display:block}
+.colab-faixa .hdr-btn{flex:1;text-align:center;white-space:nowrap;letter-spacing:.02em;padding:8px 6px}
+.colab-faixa .cf-txt{flex:1 1 100%;font-size:9.5px;font-weight:700;letter-spacing:.08em;color:#F3E6D6;line-height:1.45}
+.colab-faixa .cf-txt small{display:block;font-weight:600;font-size:9px;letter-spacing:.04em;color:rgba(243,230,214,.7)}
+.section.minha-parte .sec-eyebrow::after{content:' · SUA PARTE';color:#B08A5C}
+.tile.minha{border-color:var(--champ);box-shadow:inset 0 0 0 1px var(--champ)}
+.tile .t-minha{align-self:flex-start;font-size:8px;font-weight:800;letter-spacing:.14em;color:#071F42;background:var(--champ);border-radius:2px;padding:2px 6px}
 .mnuv-lixtoggle{background:none;border:none;color:rgba(200,214,240,.55);font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;padding:10px 0 4px;width:100%;text-align:left}
 .nuvem-vazio{text-align:center;padding:22px 10px;color:rgba(200,214,240,.5);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1.7}
 .mnuv-fechar{position:absolute;top:12px;right:14px;background:none;border:none;font-size:20px;cursor:pointer;color:rgba(200,214,240,.55);line-height:1}
-.toast-app{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:1300;background:#06204A;color:#E8EDF8;border:1px solid rgba(198,162,124,.55);border-left:3px solid #C6A27C;padding:11px 16px;font-family:'Montserrat',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 8px 24px rgba(2,10,30,.45);max-width:calc(100vw - 32px)}
+.toast-app{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:10001;background:#06204A;color:#E8EDF8;border:1px solid rgba(198,162,124,.55);border-left:3px solid #C6A27C;padding:11px 16px;font-family:'Montserrat',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 8px 24px rgba(2,10,30,.45);max-width:calc(100vw - 32px)}
 .fi-sync{font-size:8.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#C6A27C;margin-top:9px}
 .fi-sync.pendente{color:#FFC98A}
 .sec-foto-btn{margin-left:auto;background:none;border:1px solid rgba(143,111,63,.4);border-radius:8px;padding:5px 8px;cursor:pointer;flex:none;line-height:0}
@@ -568,6 +599,11 @@ input,textarea,select{font-family:var(--f-txt)}
     <div class="proj-name" id="proj-lbl">NOVO IMÓVEL</div>
     <div class="prog-bar"><div class="prog-fill" id="prog" style="width:6%"></div></div>
     <div class="prog-linha"><div class="prog-label" id="prog-lbl">DADOS GERAIS</div><span class="salvo-ind" id="salvo-ind" aria-live="polite"></span></div>
+    <div class="colab-faixa" id="colab-faixa" hidden>
+      <span class="cf-txt"><span id="cf-tit">SUA PARTE NESTA VISITA</span><small id="cf-sub"></small></span>
+      <button class="hdr-btn" id="cf-b1" onclick="colabBotao(1)">ENVIAR MINHA PARTE</button>
+      <button class="hdr-btn" id="cf-b2" onclick="colabBotao(2)">JUNTAR O QUE CHEGOU</button>
+    </div>
     <div class="hdr-acoes">
       <button class="hdr-btn" id="btn-trocar-modo" onclick="abrirHome()">⇄ TROCAR MODO</button>
       <button class="hdr-btn" id="btn-limpar-form" onclick="limparFormulario()">🗑 LIMPAR</button>
@@ -1455,6 +1491,8 @@ input,textarea,select{font-family:var(--f-txt)}
       <span class="fi-cta">CONTINUAR <em>→</em></span>
     </button>
 
+    <div id="home-convites"></div>
+
     <div class="novas">
       <button class="nova" onclick="novoRelatorio('visita')">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 27 V9 H18 V27 M18 15 H26 V27 M3 27 H29 M9.5 13 H14 M9.5 17.5 H14 M9.5 22 H14 M21 19 H23 M21 23 H23 M10 9 V6 H14 V9"/></svg>
@@ -1502,6 +1540,9 @@ input,textarea,select{font-family:var(--f-txt)}
 <button class="btn-nuvem-float" onclick="abrirModalNuvem()"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.3 4 4 0 0 1 17.5 18Z"/></svg>NUVEM</button>
 
 <!-- Modal Nuvem -->
+<div id="modal-colab" class="modal-nuvem-bg" style="z-index:10000" onclick="if(event.target===this)fecharModalColab()">
+  <div class="modal-nuvem-box" id="modal-colab-box"></div>
+</div>
 <div id="modal-nuvem" class="modal-nuvem-bg" onclick="if(event.target===this)fecharModalNuvem()">
   <div class="modal-nuvem-box">
     <button class="mnuv-fechar" onclick="fecharModalNuvem()" aria-label="Fechar">✕</button>
@@ -1593,6 +1634,8 @@ function capturarEstadoCompleto(){
     camposTexto,
     chipsSelecionados,
     fotos:fotos.map(f=>({label:f.label,dataUrl:f.dataUrl})),
+    partesAplicadas:window._partesAplicadas||{},
+    convidados:window._convidados||[],
     curSecao:cur
   };
 }
@@ -1604,6 +1647,8 @@ const CHIP_ANTIGO={'rm-veredito':{'SIM':'VIÁVEL','SIM COM RESSALVAS':'VIÁVEL C
 function aplicarEstadoCompleto(estado){
   if(!estado)return false;
   try{
+    window._partesAplicadas=estado.partesAplicadas||{};
+    window._convidados=estado.convidados||[];
     // Define o modo do rascunho (visita ou RM) antes de restaurar os campos
     if(typeof escolherModo==='function')escolherModo(estado.modo||'visita',true);
     // 1. Reconstrói pavimentos primeiro, se houver, para que os campos existam no DOM
@@ -4816,6 +4861,7 @@ const SYNC_KEY='dor360_cloud_sync';
 function abrirModalNuvem(){
   document.getElementById('modal-nuvem').style.display='block';
   nuvemMsg('');
+  colabRotuloSalvar();
   carregarListaNuvem();
 }
 function fecharModalNuvem(){
@@ -4859,6 +4905,7 @@ function doisToques(btn,txtConfirma,acao){
 }
 
 async function salvarRascunhoNuvem(){
+  if(souParticipante())return salvarParteNuvem();
   const btn=document.getElementById('btn-salvar-nuvem');
   const rotulo='Salvar rascunho atual na nuvem';
   btn.textContent='Salvando...';btn.disabled=true;
@@ -4897,6 +4944,7 @@ async function salvarRascunhoNuvem(){
       if(res&&res[0])localStorage.setItem(CLOUD_ID_KEY,res[0].id);
     }
     if(res&&res[0]&&res[0].updated_at)localStorage.setItem(SYNC_KEY,res[0].updated_at);
+    colabMarcarDono(localStorage.getItem(CLOUD_ID_KEY),estado);
     try{localStorage.setItem('dor360_local_mtime',String(Date.now()));}catch(e){}
     nuvemMsg('Relatório salvo na nuvem.');
     btn.textContent=rotulo;btn.disabled=false;
@@ -4913,12 +4961,17 @@ async function carregarListaNuvem(){
   const el=document.getElementById('lista-nuvem');
   el.innerHTML='<div class="nuvem-vazio">Carregando...</div>';
   try{
-    const rows=await sbReq('relatorios?select=id,updated_at,responsavel,nome_imovel,status,salvo_por,modo:estado->>modo&order=updated_at.desc');
+    const todas=await sbReq('relatorios?select=id,updated_at,responsavel,nome_imovel,status,salvo_por,modo:estado->>modo,parte:estado->>parteDe,convidados:estado->convidados,tipo:estado->>tipo,pessoas:estado->pessoas&order=updated_at.desc');
+    const eq=(todas||[]).find(r=>r.tipo==='equipe');
+    if(eq){window._equipeId=eq.id;window._equipe=Array.isArray(eq.pessoas)?eq.pessoas:[];}
+    const rows=(todas||[]).filter(r=>!r.parte&&r.tipo!=='equipe');
+    _nuvemPartes={};
+    (todas||[]).filter(r=>r.parte).forEach(r=>{(_nuvemPartes[r.parte]=_nuvemPartes[r.parte]||[]).push(r);});
     const limite=Date.now()-30*864e5;
-    _nuvemRows=(rows||[]).filter(r=>r.status!=='lixeira');
-    _nuvemLixeira=(rows||[]).filter(r=>r.status==='lixeira'&&new Date(r.updated_at).getTime()>=limite);
+    _nuvemRows=rows.filter(r=>r.status!=='lixeira');
+    _nuvemLixeira=rows.filter(r=>r.status==='lixeira'&&new Date(r.updated_at).getTime()>=limite);
     // lixeira com mais de 30 dias é removida em silêncio
-    (rows||[]).filter(r=>r.status==='lixeira'&&new Date(r.updated_at).getTime()<limite)
+    rows.filter(r=>r.status==='lixeira'&&new Date(r.updated_at).getTime()<limite)
       .forEach(r=>{sbReq('relatorios?id=eq.'+r.id,{method:'DELETE',prefer:'return=minimal'}).catch(()=>{});});
     renderListaNuvem();
   }catch(err){
@@ -4949,12 +5002,13 @@ function renderListaNuvem(){
       return `<div class="mnuv-card${ativo?' ativo':''}">
         <div class="mnuv-nome">${r.nome_imovel||'Sem nome'}${badgeModo}${badgeOk}</div>
         <div class="mnuv-meta">Por ${quem} · ${dt}</div>
-        ${ativo?'<div class="mnuv-tag">● ABERTO AGORA NESTE APARELHO</div>':''}
+        ${colabLinhaPartes(r)}
+        ${ativo?'<div class="mnuv-tag">● '+(souParticipante()?'VOCÊ PREENCHE UMA PARTE DESTA VISITA':'ABERTO AGORA NESTE APARELHO')+'</div>':''}
         <div class="mnuv-acoes">
-          <button class="mnuv-b principal" onclick="abrirRelatorioNuvem(this,'${r.id}')">${ativo?'RECARREGAR':'ABRIR'}</button>
+          ${colabBotoesCartao(r,ativo)}
           <button class="mnuv-b" onclick="duplicarRelatorioNuvem(this,'${r.id}')">DUPLICAR</button>
-          <button class="mnuv-b" onclick="alternarConcluido('${r.id}','${r.status==='concluido'?'rascunho':'concluido'}')">${r.status==='concluido'?'REABRIR':'CONCLUIR'}</button>
-          <button class="mnuv-b perigo" onclick="doisToques(this,'CONFIRMAR?',()=>enviarLixeira('${r.id}'))">LIXEIRA</button>
+          ${ativo&&souParticipante()?'':`<button class="mnuv-b" onclick="alternarConcluido('${r.id}','${r.status==='concluido'?'rascunho':'concluido'}')">${r.status==='concluido'?'REABRIR':'CONCLUIR'}</button>
+          <button class="mnuv-b perigo" onclick="doisToques(this,'CONFIRMAR?',()=>enviarLixeira('${r.id}'))">LIXEIRA</button>`}
         </div>
       </div>`;
     }).join('');
@@ -5020,9 +5074,15 @@ function abrirRelatorioNuvem(btn,id){
   const cloudId=localStorage.getItem(CLOUD_ID_KEY);
   const nomeLocal=((MODO==='rm'?(document.getElementById('rm-nome')||{}).value:(document.getElementById('nome')||{}).value)||'').trim();
   const precisaAvisar=nomeLocal&&cloudId!==id;
-  if(precisaAvisar&&btn.dataset.conf!=='1'){
-    nuvemMsg('Isto substitui o que está aberto agora ('+nomeLocal.toUpperCase()+'). Se ainda não salvou essas alterações na nuvem, elas serão perdidas.','alerta');
-    doisToques(btn,'TOQUE DE NOVO',()=>{});
+  // visita de outra pessoa: ABRIR passa a visita para quem abriu (quem vai fechar o relatório)
+  const r=(_nuvemRows||[]).find(x=>x.id===id),eu=meuEmail();
+  const deOutro=!!(r&&r.salvo_por&&eu&&r.salvo_por!==eu);
+  if((precisaAvisar||deOutro)&&btn.dataset.conf!=='1'){
+    const m=[];
+    if(deOutro)m.push('Esta visita é de '+nomeDoEmail(r.salvo_por)+'. ABRIR passa a visita para você, para fechar o relatório. Para só preencher a sua parte, toque em PREENCHER MINHA PARTE.');
+    if(precisaAvisar)m.push(colabAvisoPerda().replace(/\n/g,' ')+'Isto substitui o que está aberto agora ('+nomeLocal.toUpperCase()+'). Se ainda não salvou essas alterações na nuvem, elas serão perdidas.');
+    nuvemMsg(m.join(' '),'alerta');
+    doisToques(btn,deOutro?'ABRIR MESMO ASSIM':'TOQUE DE NOVO',()=>{});
     return;
   }
   btn.dataset.conf='';
@@ -5033,18 +5093,601 @@ async function carregarRelatorioNuvem(id){
   el.innerHTML='<div class="nuvem-vazio">Carregando relatório...</div>';
   try{
     const rows=await sbReq('relatorios?id=eq.'+id+'&select=*');
-    if(rows&&rows[0]){
-      localStorage.setItem(CLOUD_ID_KEY,id);
-      if(rows[0].updated_at)localStorage.setItem(SYNC_KEY,rows[0].updated_at);
-      try{localStorage.setItem('dor360_local_mtime',String(Date.now()));}catch(e){}
-      fecharModalNuvem();
-      aplicarEstadoCompleto(rows[0].estado);
-      toastApp('Relatório carregado — continue de onde parou.');
-    }
+    const principal=rows&&rows[0];
+    if(!principal)throw new Error('não encontrado');
+    let partes=[];
+    try{partes=await colabBuscarPartes(id);}catch(e){}
+    const r=colabJuntar({inicio:principal.estado,principal,partes,todos:true});
+    colabResolver(r,esc=>{
+      if(esc===false){carregarListaNuvem();return;}
+      colabFinalizar(r,esc,{id,papel:'dono',sync:principal.updated_at,participantes:colabNomes(partes)});
+    });
   }catch(err){
-    nuvemMsg(erroHumano(err),'erro');
+    colabMsg(erroHumano(err),'erro');
     carregarListaNuvem();
   }
+}
+
+/* ═══ VISITA POR PARTES ═══
+   Várias pessoas preenchem a mesma visita, cada uma no seu celular, mesmo sem sinal.
+   Quem toca em PARTICIPAR envia só o que mudou: a "parte" fica num registro próprio na
+   nuvem, ligado à visita (estado.parteDe), e nunca grava por cima da visita principal.
+   Ao abrir ou atualizar a visita, o app junta as partes. Nenhuma seção fica travada.
+   Se duas pessoas deixaram valores diferentes no mesmo campo, o app mostra as versões
+   e a pessoa escolhe qual fica.
+   Chaves: 'c:id' para campo de texto e 'g:grupo' para grupo de botões. */
+const COLAB_KEY='dor360_colab',COLAB_POS='dor360_colab_pos';
+var _nuvemPartes={};
+function colabLer(){try{return JSON.parse(localStorage.getItem(COLAB_KEY)||'null');}catch(e){return null;}}
+function colabGravar(c){try{if(c)localStorage.setItem(COLAB_KEY,JSON.stringify(c));else localStorage.removeItem(COLAB_KEY);}catch(e){}}
+/* só vale para o relatório que está aberto neste aparelho */
+function colabAtual(){const c=colabLer();return c&&c.rel&&c.rel===localStorage.getItem(CLOUD_ID_KEY)?c:null;}
+function souParticipante(){const c=colabAtual();return !!(c&&c.papel==='parte');}
+function meuEmail(){const s=sessaoAtual();return (s&&s.email)||'';}
+function colabEsc(s){return String(s==null?'':s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));}
+function horaCurta(t){if(!t)return '';const d=new Date(t);return isNaN(d)?'':d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});}
+function nomeImovelDe(est){const D0=(est&&est.D)||{};return (est&&est.modo==='rm'?D0['rm-nome']:D0['nome'])||D0['nome']||'SEM NOME';}
+
+/* retrato de um estado: cada campo e cada grupo de botões vira um texto */
+function colabSnap(est){
+  const m={},g={};
+  Object.entries((est&&est.camposTexto)||{}).forEach(([id,v])=>{m['c:'+id]=v==null?'':String(v);});
+  ((est&&est.chipsSelecionados)||[]).forEach(s=>{(g[s.g]=g[s.g]||[]).push(s.texto);});
+  Object.entries(g).forEach(([k,a])=>{m['g:'+k]=a.slice().sort().join('|');});
+  return m;
+}
+function colabDif(a,b){const out={};new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{if((a[k]||'')!==(b[k]||''))out[k]=a[k]||'';});return out;}
+function colabSigs(lista){return (lista||[]).map(aprSig);}
+function colabD(est,k){return ((est&&est.D)||{})[k.slice(2)];}
+
+/* onde fica cada chave na tela */
+function colabElem(k){
+  const id=k.slice(2);
+  if(k[0]==='c')return document.getElementById(id);
+  const q=CSS.escape(id);
+  return document.querySelector('.chip[data-g="'+q+'"],.mchip[data-g="'+q+'"]');
+}
+function colabSecao(k){const el=colabElem(k),s=el&&el.closest('.section');return s?s.id:'';}
+function colabNomeSecao(id){
+  for(const [S,L] of [[SECS,LBLS],[RM_SECS,RM_LBLS]]){const i=S.indexOf(id);if(i>=0)return L[i];}
+  return 'OUTROS';
+}
+function colabNomeCampo(k){
+  const el=colabElem(k),f=el&&el.closest('.field,.mrow'),l=f&&f.querySelector('label,.mrow-label');
+  return ((l&&l.textContent)||k.slice(2)).replace(/\s+/g,' ').trim();
+}
+function colabMostra(k,v){if(!v)return '(em branco)';return k[0]==='g'?v.split('|').join(', '):v;}
+
+/* grava um valor dentro de um estado salvo */
+function colabAplicarChave(est,k,v,d){
+  const id=k.slice(2);
+  est.D=est.D||{};
+  if(k[0]==='c'){
+    est.camposTexto=est.camposTexto||{};
+    est.camposTexto[id]=v;
+    est.D[id]=d!==undefined?d:(v?v.toUpperCase():'');
+  }else{
+    const tx=v?v.split('|'):[];
+    est.chipsSelecionados=(est.chipsSelecionados||[]).filter(s=>s.g!==id).concat(tx.map(t=>({g:id,texto:t})));
+    est.D[id]=d!==undefined?d:(tx.length===1?tx[0]:tx);
+  }
+}
+
+async function colabBuscarPartes(id){
+  return (await sbReq('relatorios?select=id,updated_at,salvo_por,estado&estado->>parteDe=eq.'+id))||[];
+}
+
+/* Junta tudo a partir de "inicio" (a visita principal, ou o que está neste aparelho).
+   o.base / o.fotosBase: o que todos já tinham na última sincronização deste aparelho.
+   o.baseMain / o.fotosMain: como estava a visita principal na última sincronização.
+   o.minhas / o.minhasFotos: a parte que esta pessoa já tinha enviado (ao entrar de novo).
+   o.hist: valores que esta pessoa já enviou em cada campo (para não perguntar sobre o próprio valor).
+   o.todos: quem fecha a visita (o arquiteto) é perguntado sobre qualquer diferença. Quem só preenche
+   uma parte nunca é perguntado: o que ele já enviou e o arquiteto trocou fica como o arquiteto deixou
+   (com aviso); o que ele mudou e ainda não enviou fica com ele, e o arquiteto decide ao juntar.
+   Devolve o estado montado e a lista de campos com versões diferentes. */
+function colabJuntar(o){
+  const ini=JSON.parse(JSON.stringify(o.inicio||{}));
+  ini.fotos=ini.fotos||[];
+  const snapIni=colabSnap(ini),base=o.base||snapIni;
+  const princ=o.principal&&o.principal.estado;
+  const agora=new Date().toISOString(),log=o.log||{};
+  const apl=Object.assign({},(princ&&princ.partesAplicadas)||{});
+  Object.entries(ini.partesAplicadas||{}).forEach(([p,t])=>{if(!apl[p]||t>apl[p])apl[p]=t;});
+  const cand={},add=(k,x)=>{(cand[k]=cand[k]||[]).push(x);};
+  const autores=new Map(),marca=(q,t)=>{if(!autores.has(q)||(t||'')>autores.get(q))autores.set(q,t||'');};
+
+  // 1. o que mudou na visita principal desde a última sincronização
+  if(o.base&&princ){
+    const sp=colabSnap(princ),q=nomeDoEmail(o.principal.salvo_por)||'VISITA';
+    const hist=o.hist||{};
+    Object.keys(colabDif(sp,o.baseMain||base)).forEach(k=>add(k,{v:sp[k]||'',d:colabD(princ,k),quem:q,t:o.principal.updated_at||'',eco:(hist[k]||[]).includes(sp[k]||'')}));
+  }
+  // 2. o que as outras pessoas enviaram e ainda não entrou
+  const usadas={};
+  (o.partes||[]).forEach(p=>{
+    const e=p.estado||{},ap=apl[p.id]||'',q=nomeDoEmail(e.autor||p.salvo_por)||'PARTICIPANTE';
+    Object.entries(e.campos||{}).forEach(([k,x])=>{if((x.t||'')>ap)add(k,{v:x.v||'',d:x.d,quem:q,t:x.t||''});});
+    usadas[p.id]=e.salvoEm||p.updated_at||'';
+  });
+  // 3. o que esta pessoa mudou e os outros ainda não têm
+  const meus={};
+  if(o.base)Object.entries(colabDif(snapIni,base)).forEach(([k,v])=>{const p=log[k],env=!!(p&&p.v===v);meus[k]={v,d:colabD(ini,k),t:(env&&p.t)?p.t:agora,enviado:env};});
+  // ao entrar de novo: o que o arquiteto já juntou da parte desta pessoa já está na visita do jeito que ele deixou
+  Object.entries(o.minhas||{}).forEach(([k,x])=>{if(!(k in meus)&&!(o.minhaAp&&(x.t||'')<=o.minhaAp))meus[k]={v:x.v||'',d:x.d,t:x.t||'',extra:true};});
+
+  const final={},conflitos=[],vencidos=[];
+  new Set([...Object.keys(cand),...Object.keys(meus)]).forEach(k=>{
+    // um valor que a própria pessoa enviou e que já voltou na visita não conta como mudança de outra pessoa
+    const todas=(cand[k]||[]).filter(x=>!(x.eco&&meus[k]&&x.v!==meus[k].v));
+    if(meus[k])todas.push(Object.assign({quem:'VOCÊ',meu:true},meus[k]));
+    todas.sort((a,b)=>(a.t||'')<(b.t||'')?-1:1);
+    // valores iguais viram uma opção só; entre iguais vale a de outra pessoa, a mais recente
+    const ops=[];
+    todas.forEach(x=>{const i=ops.findIndex(u=>u.v===x.v);if(i<0)ops.push(x);else if((ops[i].meu&&!x.meu)||(!x.meu&&(x.t||'')>(ops[i].t||'')))ops[i]=x;});
+    const remotas=(cand[k]||[]).slice().sort((a,b)=>(a.t||'')<(b.t||'')?-1:1);
+    let padrao=0;ops.forEach((x,i)=>{if((x.t||'')>(ops[padrao].t||''))padrao=i;});
+    if(!o.todos&&ops.length>1){
+      const im=ops.findIndex(x=>x.meu);
+      if(im>=0&&meus[k].enviado){padrao=ops.indexOf(ops.filter(x=>!x.meu).pop());vencidos.push(k);}   // já enviado e o arquiteto trocou: vale o dele
+      else if(im>=0)padrao=im;                                                                   // mudou depois de enviar: fica com a pessoa
+    }
+    final[k]={ops,padrao,remota:remotas.length?remotas[remotas.length-1]:null};
+    if(ops.length>1&&o.todos)conflitos.push(k);
+  });
+
+  // fotos: entram somadas, sem repetir
+  // fotos desta pessoa que a visita principal ainda não tem continuam pendentes de envio
+  const sigs=new Set(ini.fotos.map(aprSig)),excl=[],naVisita=new Set(colabSigs(princ&&princ.fotos));
+  if(o.base){const fb=new Set(o.fotosBase||[]);ini.fotos.forEach(f=>{const s=aprSig(f);if(!fb.has(s)&&!naVisita.has(s))excl.push(s);});}
+  if(o.base&&princ){
+    const fm=new Set(o.fotosMain||o.fotosBase||[]),pf=princ.fotos||[],ps=new Set(pf.map(aprSig));
+    pf.forEach(f=>{const s=aprSig(f);if(!fm.has(s)&&!sigs.has(s)){ini.fotos.push({label:f.label,dataUrl:f.dataUrl});sigs.add(s);}});
+    ini.fotos=ini.fotos.filter(f=>{const s=aprSig(f);return !(fm.has(s)&&!ps.has(s));});   // apagada na visita principal
+  }
+  (o.partes||[]).forEach(p=>{
+    const e=p.estado||{},ap=apl[p.id]||'',q=nomeDoEmail(e.autor||p.salvo_por)||'PARTICIPANTE';
+    (e.fotos||[]).forEach(f=>{const s=aprSig(f);if((f.t||'')>ap&&!sigs.has(s)){ini.fotos.push({label:f.label,dataUrl:f.dataUrl});sigs.add(s);marca(q,f.t);}});
+  });
+  (o.minhasFotos||[]).forEach(f=>{const s=aprSig(f);if(!naVisita.has(s))excl.push(s);if(!sigs.has(s)){ini.fotos.push({label:f.label,dataUrl:f.dataUrl});sigs.add(s);}});
+
+  Object.assign(apl,usadas);
+  return {ini,base,final,conflitos,vencidos,apl,autores,marca,excl,baseMain:princ?colabSnap(princ):(o.baseMain||base),fotosMain:princ?colabSigs(princ.fotos):(o.fotosMain||[])};
+}
+
+/* aplica as escolhas; devolve o estado final e o que esta pessoa ainda precisa enviar */
+function colabConcluir(r,escolhas){
+  const est=r.ini,over={},logMud={},agora=new Date().toISOString();
+  Object.entries(r.final).forEach(([k,f])=>{
+    const i=escolhas&&escolhas[k]!=null?escolhas[k]:f.padrao,x=f.ops[i];
+    if(x.meu){
+      if(x.extra)colabAplicarChave(est,k,x.v,x.d);
+      over[k]=f.remota?f.remota.v:(r.base[k]||'');
+      logMud[k]={v:x.v,d:x.d,t:f.remota?agora:x.t};   // venceu a versão de outra pessoa: conta como alteração nova
+    }else{
+      colabAplicarChave(est,k,x.v,x.d);
+      r.marca(x.quem,x.t);
+      if(f.ops.some(y=>y.meu))logMud[k]=null;   // ficou a versão de outra pessoa: não conta mais como alteração desta
+    }
+  });
+  est.partesAplicadas=r.apl;
+  return {est,over,logMud};
+}
+
+/* grava o resultado neste aparelho e recarrega a tela com tudo junto */
+function colabFinalizar(r,escolhas,o){
+  const {est,over,logMud}=colabConcluir(r,escolhas);
+  const c={rel:o.id,papel:o.papel,secoes:o.secoes||[],parteId:o.parteId||null,
+    log:Object.fromEntries(Object.entries(Object.assign({},o.log||{},logMud)).filter(([,x])=>x)),hist:o.hist||{},fotosT:o.fotosT||{},enviadoEm:o.enviadoEm||null,
+    baseMain:r.baseMain,fotosMain:r.fotosMain,dono:o.dono||'',participantes:o.participantes||[],
+    juntadoSemSalvar:o.papel==='dono'&&(r.autores.size>0||!!o.juntadoSemSalvar)};
+  const nomes=[...r.autores].filter(([q])=>q!=='VOCÊ').map(([q,t])=>q+(t?' ('+horaCurta(t)+')':''));
+  let msg=o.msgVazia||'Relatório carregado. Continue de onde parou.';
+  if(nomes.length)msg='Juntei o que chegou de: '+nomes.join(', ')+'.'+(o.papel==='dono'?' Salve na nuvem para guardar no relatório.':'');
+  if((r.vencidos||[]).length)msg+=' '+(o.dono||'O arquiteto')+' ficou com outra versão em: '+r.vencidos.map(colabNomeCampo).join(', ')+'.';
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(est));
+    localStorage.setItem(CLOUD_ID_KEY,o.id);
+    if(o.sync)localStorage.setItem(SYNC_KEY,o.sync);
+    localStorage.setItem('dor360_local_mtime',String(Date.now()));
+    colabGravar(c);
+    sessionStorage.setItem(COLAB_POS,JSON.stringify({over,excl:r.excl,msg}));
+    sessionStorage.setItem('dor360_novo_modo',est.modo||'visita');
+  }catch(e){
+    colabMsg('Não coube no armazenamento deste aparelho. Apague fotos que não usa mais e tente de novo.','erro');
+    return;
+  }
+  location.reload();
+}
+
+/* depois de recarregar: guarda como ficou, para saber depois o que mudou */
+function colabPosRecarga(){
+  let pos=null;
+  try{pos=JSON.parse(sessionStorage.getItem(COLAB_POS)||'null');sessionStorage.removeItem(COLAB_POS);}catch(e){}
+  const c=colabAtual();
+  if(pos&&c){
+    const est=capturarEstadoCompleto(),b=colabSnap(est),ex=new Set(pos.excl||[]);
+    Object.entries(pos.over||{}).forEach(([k,v])=>{b[k]=v;});
+    c.base=b;
+    c.fotosBase=colabSigs(est.fotos).filter(s=>!ex.has(s));
+    colabGravar(c);
+  }
+  if(pos&&pos.msg)colabAviso(pos.msg);
+  colabFaixa();
+}
+
+/* quem salva a visita principal passa a ser a referência deste aparelho */
+function colabMarcarDono(id,est){
+  if(!id)return;
+  const s=colabSnap(est),f=colabSigs(est.fotos),ant=colabLer();
+  const part=(ant&&ant.rel===id&&ant.participantes)||[];
+  colabGravar({rel:id,papel:'dono',secoes:[],parteId:null,log:{},fotosT:{},base:s,baseMain:s,fotosBase:f,fotosMain:f,participantes:part,juntadoSemSalvar:false});
+  colabFaixa();
+}
+
+/* ── janelas ── */
+function abrirModalColab(html,aoCancelar){
+  const b=document.getElementById('modal-colab-box');
+  b.innerHTML='<button class="mnuv-fechar" onclick="fecharModalColab()" aria-label="Fechar">✕</button>'+html;
+  fecharModalColab.cancelar=aoCancelar||null;
+  document.getElementById('modal-colab').style.display='block';
+}
+function fecharModalColab(){
+  document.getElementById('modal-colab').style.display='none';
+  const cb=fecharModalColab.cancelar;fecharModalColab.cancelar=null;
+  if(cb)cb();
+}
+function concluirModalColab(){fecharModalColab.cancelar=null;document.getElementById('modal-colab').style.display='none';}
+function colabAviso(txt){
+  const v=document.querySelector('.toast-app');if(v)v.remove();
+  const d=document.createElement('div');d.className='toast-app';d.textContent=txt;d.style.maxWidth='88vw';
+  document.body.appendChild(d);
+  setTimeout(()=>d.remove(),7000);
+}
+function colabMsg(txt,tipo){
+  const m=document.getElementById('modal-nuvem');
+  if(m&&m.style.display==='block')nuvemMsg(txt,tipo);else colabAviso(txt);
+}
+
+/* campos com versões diferentes: a pessoa escolhe qual fica */
+function colabResolver(r,cb){
+  if(!r.conflitos.length){cb(null);return;}
+  const html='<div class="mnuv-titulo">Versões diferentes</div>'+
+    '<div class="colab-intro">O resto já foi juntado. Nestes campos, duas pessoas escreveram coisas diferentes. Escolha qual versão fica.</div>'+
+    r.conflitos.map((k,i)=>{
+      const f=r.final[k];
+      return '<div class="colab-conf"><div class="cc-sec">'+colabEsc(colabNomeSecao(colabSecao(k)))+'</div><div class="cc-campo">'+colabEsc(colabNomeCampo(k))+'</div>'+
+        f.ops.map((x,j)=>'<label class="colab-op"><input type="radio" name="cf'+i+'" value="'+j+'"'+(j===f.padrao?' checked':'')+'><span><b>'+colabEsc(x.meu?'VOCÊ, NESTE APARELHO':x.quem+' · '+horaCurta(x.t))+'</b>'+colabEsc(colabMostra(k,x.v))+'</span></label>').join('')+
+        '</div>';
+    }).join('')+
+    '<button class="mnuv-btn-salvar" id="colab-ok">Juntar com essas escolhas</button>';
+  abrirModalColab(html,()=>cb(false));
+  document.getElementById('colab-ok').onclick=()=>{
+    const box=document.getElementById('modal-colab-box'),esc={};
+    r.conflitos.forEach((k,i)=>{const s=box.querySelector('input[name="cf'+i+'"]:checked');esc[k]=s?+s.value:r.final[k].padrao;});
+    concluirModalColab();
+    cb(esc);
+  };
+}
+
+/* qual é a sua parte (só destaca; nada fica travado) */
+function colabEscolherSecoes(modo,marcadas,info,cb){
+  const S=modo==='rm'?RM_SECS:SECS,L=modo==='rm'?RM_LBLS:LBLS,fora=['s-resumo','rm-fim'];
+  const perda=colabAvisoPerda().replace(/\n/g,' ');
+  const aviso=info.trocar?'<div class="colab-aviso">'+colabEsc(perda)+'O que está aberto neste celular ('+colabEsc(info.trocar)+') vai ser trocado por esta visita. O que já está salvo na nuvem continua lá.</div>':'';
+  const html='<div class="mnuv-titulo">Preencher minha parte</div>'+
+    '<div class="colab-intro"><b>'+colabEsc(info.nome)+'</b>'+(info.dono?', visita de '+colabEsc(info.dono):'')+'.<br>Marque o que você vai preencher. Isso só destaca as seções: todas continuam abertas.</div>'+
+    aviso+
+    '<div class="colab-sec">'+S.map((id,i)=>fora.includes(id)?'':'<button type="button" class="'+((marcadas||[]).includes(id)?'sel':'')+'" data-s="'+id+'" onclick="this.classList.toggle(\'sel\')">'+colabEsc(L[i])+'</button>').join('')+'</div>'+
+    '<button class="mnuv-btn-salvar" id="colab-ok">Começar</button>';
+  abrirModalColab(html,()=>cb(null));
+  document.getElementById('colab-ok').onclick=()=>{
+    const sel=[...document.querySelectorAll('#modal-colab-box .colab-sec .sel')].map(b=>b.dataset.s);
+    concluirModalColab();
+    cb(sel);
+  };
+}
+
+/* ── ações ── */
+function participarRelatorioNuvem(btn,id){colabParticipar(id);}
+async function colabParticipar(id){
+  const el=document.getElementById('lista-nuvem');
+  if(el)el.innerHTML='<div class="nuvem-vazio">Abrindo a visita...</div>';
+  try{
+    const rows=await sbReq('relatorios?id=eq.'+id+'&select=*');
+    const principal=rows&&rows[0];
+    if(!principal)throw new Error('não encontrado');
+    const eu=meuEmail();
+    if(principal.salvo_por&&principal.salvo_por===eu){carregarRelatorioNuvem(id);return;}   // a visita é sua: abre normalmente
+    const partes=await colabBuscarPartes(id);
+    const minha=partes.find(p=>eu&&p.salvo_por===eu)||null,me=(minha&&minha.estado)||{};
+    const cloudId=localStorage.getItem(CLOUD_ID_KEY);
+    const nomeLocal=((MODO==='rm'?(document.getElementById('rm-nome')||{}).value:(document.getElementById('nome')||{}).value)||'').trim();
+    const info={nome:(principal.nome_imovel||'SEM NOME').toUpperCase(),dono:nomeDoEmail(principal.salvo_por),trocar:(nomeLocal&&cloudId!==id)?nomeLocal.toUpperCase():''};
+    colabEscolherSecoes((principal.estado&&principal.estado.modo)||'visita',me.secoes,info,secoes=>{
+      if(secoes===null){carregarListaNuvem();return;}
+      const outras=partes.filter(p=>p!==minha);
+      const minhaAp=minha&&((principal.estado||{}).partesAplicadas||{})[minha.id];
+      const r=colabJuntar({inicio:principal.estado,principal,partes:outras,minhas:me.campos,minhasFotos:me.fotos,minhaAp});
+      const fotosT={},hist={};(me.fotos||[]).forEach(f=>{fotosT[aprSig(f)]=f.t;});
+      Object.entries(me.campos||{}).forEach(([k,x])=>{hist[k]=[x.v||''];});
+      colabResolver(r,esc=>{
+        if(esc===false){carregarListaNuvem();return;}
+        colabFinalizar(r,esc,{id,papel:'parte',secoes,parteId:minha&&minha.id,log:me.campos,hist,fotosT,enviadoEm:me.salvoEm,sync:principal.updated_at,
+          dono:info.dono,participantes:colabNomes(outras),
+          msgVazia:'Pronto. Preencha a sua parte. O topo da tela mostra o que ainda falta enviar.'});
+      });
+    });
+  }catch(err){colabMsg(erroHumano(err),'erro');carregarListaNuvem();}
+}
+
+/* traz o que os outros enviaram sem perder o que está neste aparelho */
+async function colabAtualizar(){
+  const id=localStorage.getItem(CLOUD_ID_KEY),c=colabAtual();
+  if(!id)return;
+  if(!c||!c.base){carregarRelatorioNuvem(id);return;}
+  colabMsg('Buscando o que chegou...');
+  try{
+    const est=capturarEstadoCompleto();
+    const rows=await sbReq('relatorios?id=eq.'+id+'&select=*');
+    const principal=rows&&rows[0];
+    if(!principal)throw new Error('não encontrado');
+    const eu=meuEmail();
+    const partes=(await colabBuscarPartes(id)).filter(p=>p.id!==c.parteId&&!(c.papel==='parte'&&p.salvo_por===eu));
+    const r=colabJuntar({inicio:est,base:c.base,fotosBase:c.fotosBase,baseMain:c.baseMain,fotosMain:c.fotosMain,log:c.log,hist:c.hist,principal,partes,todos:c.papel!=='parte'});
+    colabResolver(r,esc=>{
+      if(esc===false)return;
+      colabFinalizar(r,esc,{id,papel:c.papel,secoes:c.secoes,parteId:c.parteId,log:c.log,hist:c.hist,fotosT:c.fotosT,enviadoEm:c.enviadoEm,sync:principal.updated_at,
+        dono:c.papel==='parte'?nomeDoEmail(principal.salvo_por):'',participantes:colabNomes(partes),juntadoSemSalvar:c.juntadoSemSalvar,
+        msgVazia:'Tudo em dia. Ninguém enviou nada novo.'});
+    });
+  }catch(err){console.error(err);colabMsg(erroHumano(err),'erro');}
+}
+
+/* envia só o que esta pessoa mudou, com as fotos que ela tirou */
+async function salvarParteNuvem(){
+  const c=colabAtual();if(!c)return;
+  const btn=document.getElementById('btn-salvar-nuvem');
+  if(btn){btn.disabled=true;btn.textContent='Enviando...';}
+  try{
+    const est=capturarEstadoCompleto(),agora=new Date().toISOString(),eu=meuEmail();
+    const dif=colabDif(colabSnap(est),c.base||{}),log=c.log||{},campos={};
+    Object.entries(dif).forEach(([k,v])=>{
+      const s=colabSecao(k);if(!s)return;
+      const p=log[k];
+      campos[k]={v,d:colabD(est,k),t:(p&&p.v===v&&p.t)?p.t:agora,s};
+    });
+    const fb=new Set(c.fotosBase||[]),ft=c.fotosT||{},nft={},fotosP=[];
+    (est.fotos||[]).forEach(f=>{const s=aprSig(f);if(fb.has(s))return;nft[s]=ft[s]||agora;fotosP.push({label:f.label,dataUrl:f.dataUrl,t:nft[s]});});
+    const estado={versao:1,parteDe:c.rel,modo:est.modo,autor:eu,salvoEm:agora,secoes:c.secoes||[],campos,fotos:fotosP};
+    const payload={responsavel:nomeDoEmail(eu)||'PARTICIPANTE',nome_imovel:'PARTE · '+nomeImovelDe(est),status:'rascunho',updated_at:agora,estado,salvo_por:eu||null};
+    let id=c.parteId;
+    if(!id&&eu){const ex=await sbReq('relatorios?select=id&estado->>parteDe=eq.'+c.rel+'&salvo_por=eq.'+encodeURIComponent(eu));if(ex&&ex[0])id=ex[0].id;}
+    if(id)await sbReq('relatorios?id=eq.'+id,{method:'PATCH',body:payload});
+    else{const res=await sbReq('relatorios',{method:'POST',body:payload});id=res&&res[0]&&res[0].id;}
+    c.parteId=id||null;c.log=campos;c.fotosT=nft;c.enviadoEm=agora;
+    c.hist=c.hist||{};
+    Object.entries(campos).forEach(([k,x])=>{const h=c.hist[k]||[];if(!h.includes(x.v))h.push(x.v);c.hist[k]=h.slice(-6);});
+    colabGravar(c);
+    const n=Object.keys(campos).length,nf=fotosP.length;
+    const itens=colabContaTxt({campos:n,fotos:nf});
+    colabMsg(itens?'Sua parte foi enviada ('+itens+').'+(c.dono?' '+c.dono+' vai juntar no relatório.':''):'Sua parte está em dia. Nada novo para enviar.');
+    colabFaixa();
+    if(document.getElementById('modal-nuvem').style.display==='block')carregarListaNuvem();
+  }catch(err){console.error(err);colabMsg(erroHumano(err),'erro');}
+  if(btn){btn.disabled=false;colabRotuloSalvar();}
+}
+
+/* ── o que aparece na tela ── */
+function colabRotuloSalvar(){
+  const b=document.getElementById('btn-salvar-nuvem');
+  if(b)b.textContent=souParticipante()?'Enviar minha parte para a visita':'Salvar rascunho atual na nuvem';
+}
+/* faixa no topo: quem preenche uma parte vê o que falta enviar; quem fecha a visita vê se falta salvar */
+function colabFaixa(){
+  const f=document.getElementById('colab-faixa');if(!f)return;
+  const c=colabAtual();
+  const parte=!!(c&&c.papel==='parte');
+  const dono=!!(c&&c.papel==='dono'&&((c.participantes||[]).length||(window._convidados||[]).length||c.juntadoSemSalvar));
+  f.hidden=!(parte||dono);
+  document.querySelectorAll('.section.minha-parte').forEach(s=>s.classList.remove('minha-parte'));
+  if(!(parte||dono))return;
+  const tit=document.getElementById('cf-tit'),sub=document.getElementById('cf-sub'),b1=document.getElementById('cf-b1'),b2=document.getElementById('cf-b2');
+  sub.className='';
+  if(parte){
+    (c.secoes||[]).forEach(id=>{const s=document.getElementById(id);if(s)s.classList.add('minha-parte');});
+    tit.textContent='SUA PARTE NA VISITA'+(c.dono?' DE '+c.dono:'');
+    const n=colabPendentes(c);
+    if(n.total){sub.textContent=colabContaTxt(n)+' ainda não '+(n.total>1?'enviadas':'enviada');sub.className='alerta';}
+    else sub.textContent=c.enviadoEm?'Tudo enviado · '+horaCurta(c.enviadoEm):'Nada preenchido ainda';
+    b1.textContent='ENVIAR MINHA PARTE';b2.textContent='JUNTAR O QUE CHEGOU';
+    b1.classList.toggle('forte',n.total>0);b2.classList.remove('forte');
+  }else{
+    tit.textContent='VISITA EM EQUIPE';
+    const nomes=[...new Set([...(c.participantes||[]),...(window._convidados||[]).map(colabNomePessoa)])];
+    if(c.juntadoSemSalvar){sub.textContent='Partes juntadas · falta salvar na nuvem';sub.className='alerta';}
+    else sub.textContent=nomes.length?'Com '+nomes.join(', '):'Toque em juntar para trazer o que chegou';
+    b1.textContent='JUNTAR O QUE CHEGOU';b2.textContent='SALVAR NA NUVEM';
+    b1.classList.remove('forte');b2.classList.toggle('forte',!!c.juntadoSemSalvar);
+  }
+}
+function colabBotao(n){
+  const parte=souParticipante();
+  if(n===1)return parte?salvarParteNuvem():colabAtualizar();
+  return parte?colabAtualizar():colabSalvarDono();
+}
+async function colabSalvarDono(){
+  await salvarRascunhoNuvem();
+  const t=(document.getElementById('nuvem-aviso')||{}).textContent;
+  if(t)colabAviso(t);
+  colabFaixa();
+}
+/* o que esta pessoa mudou e ainda não enviou */
+function colabPendentes(c){
+  c=c||colabAtual();
+  const n={campos:0,fotos:0,total:0};
+  if(!c||c.papel!=='parte')return n;
+  const est=capturarEstadoCompleto(),base=c.base||{},dif=colabDif(colabSnap(est),base),log=c.log||{};
+  new Set([...Object.keys(dif),...Object.keys(log)]).forEach(k=>{
+    if(!colabSecao(k))return;
+    const p=log[k];
+    if(k in dif){if(!p||p.v!==dif[k])n.campos++;}
+    else if(p&&p.v!==(base[k]||''))n.campos++;   // voltou atrás depois de enviar
+  });
+  const fb=new Set(c.fotosBase||[]),ft=c.fotosT||{};
+  (est.fotos||[]).forEach(f=>{const s=aprSig(f);if(!fb.has(s)&&!ft[s])n.fotos++;});
+  n.total=n.campos+n.fotos;
+  return n;
+}
+function colabContaTxt(n){
+  return [n.campos?n.campos+(n.campos>1?' alterações':' alteração'):'',n.fotos?n.fotos+(n.fotos>1?' fotos':' foto'):''].filter(Boolean).join(' e ');
+}
+function colabAvisoPerda(){
+  const n=colabPendentes();
+  if(!n.total)return '';
+  return 'ATENÇÃO: '+colabContaTxt(n)+' da sua parte '+(n.total>1?'ainda não foram enviadas e serão perdidas':'ainda não foi enviada e será perdida')+'.\n\n';
+}
+/* a faixa acompanha o preenchimento */
+var _colabT=null;
+function colabAgendarFaixa(){if(!colabLer())return;clearTimeout(_colabT);_colabT=setTimeout(colabFaixa,800);}
+['input','change','click'].forEach(ev=>document.addEventListener(ev,colabAgendarFaixa,true));
+function colabNomes(partes){return [...new Set((partes||[]).map(p=>colabNomePessoa((p.estado&&p.estado.autor)||p.salvo_por)).filter(Boolean))];}
+function colabNomePessoa(email){
+  const p=(window._equipe||[]).find(x=>x.email===String(email||'').toLowerCase());
+  return p?p.nome.toUpperCase():nomeDoEmail(email);
+}
+function colabMarcarMapa(){
+  const c=colabAtual();if(!c||c.papel!=='parte')return;
+  const S=secsAtual();
+  document.querySelectorAll('#grade-mapa .tile').forEach((t,i)=>{
+    if(!(c.secoes||[]).includes(S[i]))return;
+    t.classList.add('minha');
+    t.insertAdjacentHTML('beforeend','<span class="t-minha">SUA PARTE</span>');
+  });
+}
+/* cartão da visita: quem foi chamado e quem já enviou */
+function colabLinhaPartes(r){
+  const ps=_nuvemPartes[r.id]||[],conv=Array.isArray(r.convidados)?r.convidados:[];
+  const pessoas=[...new Set([...conv,...ps.map(p=>p.salvo_por).filter(Boolean)])];
+  if(!pessoas.length)return '';
+  return '<div class="mnuv-partes">EQUIPE: '+pessoas.map(e=>{
+    const p=ps.find(x=>x.salvo_por===e);
+    return colabEsc(colabNomePessoa(e))+(p?' ✓ '+horaCurta(p.updated_at):' · ainda não enviou');
+  }).join(' · ')+'</div>';
+}
+function colabBotoesCartao(r,ativo){
+  const eu=meuEmail(),meu=!r.salvo_por||r.salvo_por===eu,part=ativo&&souParticipante();
+  if(ativo)return '<button class="mnuv-b principal" onclick="colabAtualizar()">JUNTAR O QUE CHEGOU</button>'+
+    (part?'':'<button class="mnuv-b principal" onclick="colabAbrirChamar()">CHAMAR PARA PREENCHER</button>');
+  if(meu)return `<button class="mnuv-b principal" onclick="abrirRelatorioNuvem(this,'${r.id}')">ABRIR</button>`;
+  return `<button class="mnuv-b principal" onclick="colabParticipar('${r.id}')">PREENCHER MINHA PARTE</button><button class="mnuv-b" onclick="abrirRelatorioNuvem(this,'${r.id}')">ABRIR</button>`;
+}
+
+/* ── chamar pessoas: a visita aparece na tela inicial do app delas ── */
+function colabRecentes(){try{return JSON.parse(localStorage.getItem('dor360_chamados')||'[]');}catch(e){return [];}}
+/* chamar: a equipe cadastrada aparece por grupo; quem não está nela entra pelo e-mail */
+async function colabAbrirChamar(){
+  if(!window._equipe){try{await colabCarregarEquipe();}catch(e){}}
+  const lista=window._convidados||[],eq=window._equipe||[];
+  const grupos=[...new Set(eq.map(p=>p.grupo))];
+  const botao=e=>lista.includes(e)
+    ?'<button type="button" class="sel" onclick="colabDesconvidar(\''+colabEsc(e)+'\')">✓ '+colabEsc(colabNomePessoa(e))+'</button>'
+    :'<button type="button" onclick="colabConvidar(\''+colabEsc(e)+'\')">+ '+colabEsc(colabNomePessoa(e))+'</button>';
+  const naEquipe=e=>eq.some(p=>p.email===e);
+  const fora=[...new Set([...lista,...colabRecentes()])].filter(e=>!naEquipe(e));
+  const html='<div class="mnuv-titulo">Chamar para preencher</div>'+
+    '<div class="colab-intro">Toque no nome. A visita aparece na tela inicial do app da pessoa, com o botão PREENCHER MINHA PARTE. Toque de novo para tirar.</div>'+
+    (eq.length?grupos.map(g=>'<div class="colab-rot">'+colabEsc(g)+'</div><div class="colab-sec">'+eq.filter(p=>p.grupo===g).map(p=>botao(p.email)).join('')+'</div>').join('')
+      :'<div class="colab-aviso">A equipe de engenharia ainda não foi cadastrada. Toque em CADASTRAR EQUIPE abaixo.</div>')+
+    (fora.length?'<div class="colab-rot">OUTRAS PESSOAS</div><div class="colab-sec">'+fora.map(botao).join('')+'</div>':'')+
+    '<div class="colab-rot">OUTRA PESSOA (E-MAIL)</div>'+
+    '<input class="mnuv-busca colab-email" id="colab-email" type="email" inputmode="email" autocomplete="off" placeholder="nome.sobrenome@rededor.com.br">'+
+    '<button class="mnuv-btn-salvar" onclick="colabConvidar(document.getElementById(\'colab-email\').value)">Chamar</button>'+
+    '<button class="colab-link" onclick="colabEditarEquipe()">'+(eq.length?'EDITAR EQUIPE':'CADASTRAR EQUIPE')+'</button>';
+  abrirModalColab(html,null);
+}
+async function colabConvidar(email){
+  email=String(email||'').trim().toLowerCase();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){colabAviso('Digite o e-mail completo da pessoa.');return;}
+  const l=window._convidados=(window._convidados||[]);
+  if(!l.includes(email))l.push(email);
+  try{localStorage.setItem('dor360_chamados',JSON.stringify([email,...colabRecentes().filter(e=>e!==email)].slice(0,8)));}catch(e){}
+  await colabSalvarConvites('Pronto. A visita já aparece na tela inicial do app de '+colabNomePessoa(email)+'.');
+}
+async function colabDesconvidar(email){
+  window._convidados=(window._convidados||[]).filter(e=>e!==email);
+  await colabSalvarConvites(colabNomePessoa(email)+' não vê mais esta visita na tela inicial.');
+}
+async function colabSalvarConvites(ok){
+  salvarRascunhoAutomatico();
+  await salvarRascunhoNuvem();
+  const t=(document.getElementById('nuvem-aviso')||{}).textContent||'';
+  colabAviso(/salvo na nuvem/i.test(t)?ok:t);
+  colabAbrirChamar();
+  colabFaixa();
+}
+
+/* equipe de engenharia: fica na nuvem (só quem tem login vê), num registro próprio */
+async function colabCarregarEquipe(){
+  const r=await sbReq('relatorios?select=id,pessoas:estado->pessoas&estado->>tipo=eq.equipe');
+  if(r&&r[0]){window._equipeId=r[0].id;window._equipe=Array.isArray(r[0].pessoas)?r[0].pessoas:[];}
+  else window._equipe=[];
+}
+function colabEditarEquipe(){
+  const txt=(window._equipe||[]).map(p=>p.grupo+': '+p.nome+' <'+p.email+'>').join('\n');
+  const html='<div class="mnuv-titulo">Equipe de engenharia</div>'+
+    '<div class="colab-intro">Uma pessoa por linha, no formato <b>GRUPO: Nome &lt;e-mail&gt;</b>. Vale para todas as arquitetas e só quem tem login no app vê.</div>'+
+    '<textarea class="colab-equipe" id="colab-equipe" spellcheck="false" placeholder="INSTALAÇÕES: Nome Sobrenome <nome.sobrenome@rededor.com.br>">'+colabEsc(txt)+'</textarea>'+
+    '<button class="mnuv-btn-salvar" onclick="colabSalvarEquipe()">Salvar equipe</button>'+
+    '<button class="colab-link" onclick="colabAbrirChamar()">VOLTAR</button>';
+  abrirModalColab(html,null);
+}
+async function colabSalvarEquipe(){
+  const linhas=document.getElementById('colab-equipe').value.split('\n').map(l=>l.trim()).filter(Boolean);
+  const pessoas=[],ruins=[];
+  linhas.forEach(l=>{
+    const m=/^([^:<>]+):\s*([^<>]+?)\s*<\s*([^<>\s]+@[^<>\s]+\.[^<>\s]+)\s*>$/.exec(l);
+    if(m)pessoas.push({grupo:m[1].trim().toUpperCase(),nome:m[2].trim(),email:m[3].trim().toLowerCase()});else ruins.push(l);
+  });
+  if(ruins.length){colabAviso('Não entendi esta linha: '+ruins[0]+'. Use GRUPO: Nome <e-mail>.');return;}
+  const eu=meuEmail(),agora=new Date().toISOString();
+  const corpo={responsavel:nomeDoEmail(eu)||'EQUIPE',nome_imovel:'EQUIPE DE ENGENHARIA',status:'rascunho',updated_at:agora,estado:{tipo:'equipe',pessoas},salvo_por:eu||null};
+  try{
+    if(!window._equipeId){const ex=await sbReq('relatorios?select=id&estado->>tipo=eq.equipe');if(ex&&ex[0])window._equipeId=ex[0].id;}
+    if(window._equipeId)await sbReq('relatorios?id=eq.'+window._equipeId,{method:'PATCH',body:corpo});
+    else{const r=await sbReq('relatorios',{method:'POST',body:corpo});window._equipeId=r&&r[0]&&r[0].id;}
+    window._equipe=pessoas;
+    colabAviso('Equipe salva: '+pessoas.length+' pessoa'+(pessoas.length===1?'':'s')+'.');
+    colabAbrirChamar();
+  }catch(err){colabAviso(erroHumano(err));}
+}
+
+/* ── tela inicial ── */
+function colabHome(ficha,tem){
+  colabConvitesHome();
+  const c=colabAtual();
+  if(!tem||!c||c.papel!=='parte')return;
+  document.getElementById('fi-top').innerHTML='<span class="vivo">●</span> SUA PARTE NA VISITA'+(c.dono?' DE '+colabEsc(c.dono):'');
+  const selo=ficha.querySelector('.fi-sync');if(!selo)return;
+  const n=colabPendentes(c);
+  if(n.total){selo.textContent=(colabContaTxt(n)+' ainda não '+(n.total>1?'enviadas':'enviada')).toUpperCase();selo.className='fi-sync pendente';}
+  else{selo.textContent=c.enviadoEm?'TUDO ENVIADO · '+horaCurta(c.enviadoEm):'NADA PREENCHIDO AINDA';selo.className='fi-sync';}
+}
+/* visitas em que alguém chamou esta pessoa para preencher */
+async function colabConvitesHome(){
+  const box=document.getElementById('home-convites');if(!box)return;
+  const eu=meuEmail();
+  if(!eu){box.innerHTML='';return;}
+  try{
+    const rows=await sbReq('relatorios?select=id,updated_at,salvo_por,nome_imovel,status,modo:estado->>modo&estado->convidados=cs.'+encodeURIComponent(JSON.stringify([eu])));
+    const c=colabAtual();
+    const lista=(rows||[]).filter(r=>r.status!=='lixeira'&&r.status!=='concluido'&&!(c&&c.rel===r.id));
+    box.innerHTML=lista.map(r=>'<button class="ficha convite" onclick="colabParticipar(\''+r.id+'\')">'+
+      '<span class="fi-top"><span class="vivo">●</span> '+colabEsc(nomeDoEmail(r.salvo_por)||'A EQUIPE')+' CHAMOU VOCÊ</span>'+
+      '<span class="fi-corpo"><span class="fi-nome">'+colabEsc((r.nome_imovel||'SEM NOME').toUpperCase())+'</span>'+
+      '<span class="fi-meta">'+(r.modo==='rm'?'VIABILIDADE DE RM':'VISITA TÉCNICA')+' · '+horaCurta(r.updated_at)+'</span></span>'+
+      '<span class="fi-cta">PREENCHER MINHA PARTE <em>→</em></span></button>').join('');
+  }catch(e){}
 }
 
 /* ── Verificação de rascunho salvo ao iniciar ── */
@@ -5323,7 +5966,7 @@ function abrirHome(){
 /* Limpa todo o formulário (visita e RM): apaga o rascunho local e recarrega o app.
    O relatório já salvo na nuvem não é afetado — e a sessão de login permanece. */
 function limparFormulario(){
-  if(!confirm('Limpar TODO o formulário (Visita Técnica e Viabilidade de RM)?\n\nApaga o rascunho deste aparelho, incluindo as fotos. O que já foi salvo na nuvem NÃO é apagado.'))return;
+  if(!confirm(colabAvisoPerda()+'Limpar TODO o formulário (Visita Técnica e Viabilidade de RM)?\n\nApaga o rascunho deste aparelho, incluindo as fotos. O que já foi salvo na nuvem NÃO é apagado.'))return;
   try{
     localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem(CLOUD_ID_KEY);
@@ -6479,6 +7122,7 @@ function montarMapa(){
   const ba=document.getElementById('mapa-alertas');
   ba.textContent=alertasTot?('⚠︎ '+alertasTot):' ';
   ba.style.visibility=alertasTot?'visible':'hidden';
+  colabMarcarMapa();
 }
 function abrirMapa(){
   collectText();salvarRascunhoAutomatico();
@@ -6677,13 +7321,14 @@ function montarHome(){
     else if(sync&&mtime>Date.parse(sync)+3000){selo.textContent='NUVEM · HÁ ALTERAÇÕES AINDA NÃO SALVAS';selo.className='fi-sync pendente';}
     else{selo.textContent='NUVEM · SINCRONIZADO'+(sync?(' · '+new Date(sync).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})):'');selo.className='fi-sync';}
   }
+  colabHome(ficha,temRascunho);
   contagemNuvem();
 }
 function continuarRelatorio(){fecharMapa();document.getElementById('modo-home').style.display='none';escolherModo(MODO,true);abrirMapa();}
 function novoRelatorio(modo){
   const g=progressoGeral();
   const tem=g.pct>0||(typeof fotos!=='undefined'&&fotos.length>0);
-  if(tem&&!confirm('Iniciar um novo relatório?\n\nO rascunho atual deste aparelho será apagado. O que já foi salvo na nuvem permanece.'))return;
+  if(tem&&!confirm(colabAvisoPerda()+'Iniciar um novo relatório?\n\nO rascunho atual deste aparelho será apagado. O que já foi salvo na nuvem permanece.'))return;
   try{
     localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(CLOUD_ID_KEY);
     sessionStorage.setItem('dor360_novo_modo',modo); // o modo escolhido reabre após o reload
@@ -6693,8 +7338,8 @@ function novoRelatorio(modo){
 async function contagemNuvem(){
   const el=document.getElementById('nuvem-info');
   try{
-    const res=await sbReq('relatorios?select=id');
-    const n=(res||[]).length;
+    const res=await sbReq('relatorios?select=id,parte:estado->>parteDe,tipo:estado->>tipo');
+    const n=(res||[]).filter(r=>!r.parte&&r.tipo!=='equipe').length;
     el.textContent=n?(n+' RELATÓRIO'+(n>1?'S':'')+' DA EQUIPE NA NUVEM'):'NUVEM SEM RELATÓRIOS';
   }catch(e){el.textContent='';}
 }
@@ -6713,6 +7358,7 @@ function checarRascunhoNaAbertura(){
     if(naHome){home.style.display='flex';window.scrollTo(0,0);}
   }catch(e){}
   setTimeout(()=>{montarBlocos();montarHome();},500);
+  setTimeout(colabPosRecarga,1500);
 }
 const _salvarAutoBase=salvarRascunhoAutomatico;
 salvarRascunhoAutomatico=function(){_salvarAutoBase();try{localStorage.setItem('dor360_local_mtime',String(Date.now()));}catch(e){}};
