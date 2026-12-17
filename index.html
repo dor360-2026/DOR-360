@@ -292,6 +292,19 @@ a.apr-b{text-decoration:none;display:inline-flex;align-items:center}
 .colab-sec{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
 .colab-sec button{background:rgba(141,180,255,.08);border:1px solid rgba(141,180,255,.3);border-radius:6px;padding:8px 10px;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.08em;color:#DCE6F7;cursor:pointer;text-transform:uppercase}
 .colab-sec button.sel{background:#C6A27C;border-color:#C6A27C;color:#071F42}
+.colab-nomes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
+.colab-nomes button{display:flex;align-items:center;gap:8px;min-height:46px;text-align:left;background:rgba(141,180,255,.08);border:1px solid rgba(141,180,255,.3);border-radius:7px;padding:8px 10px;font-family:'Montserrat',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.04em;line-height:1.3;color:#DCE6F7;cursor:pointer;text-transform:uppercase}
+.colab-nomes button::before{content:'';flex:0 0 16px;height:16px;border:1.5px solid rgba(141,180,255,.55);border-radius:4px;box-sizing:border-box}
+.colab-nomes button.sel{background:#C6A27C;border-color:#C6A27C;color:#071F42}
+.colab-nomes button.sel::before{content:'\2713';border-color:#071F42;font-size:11px;font-weight:800;line-height:13px;text-align:center}
+.colab-novo{border:1px dashed rgba(141,180,255,.35);border-radius:8px;padding:12px 12px 2px;margin:0 0 14px}
+.colab-novo .colab-rot{margin-bottom:9px}
+.colab-dica{font-size:10.5px;line-height:1.5;color:rgba(220,230,247,.7);margin:-2px 0 10px}
+.colab-abre{display:block;width:100%;background:none;border:1px dashed rgba(141,180,255,.4);border-radius:8px;color:#DCE6F7;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:12px;margin:0 0 14px;cursor:pointer}
+.btn-chamar{display:block;width:100%;box-sizing:border-box;background:rgba(198,162,124,.1);border:1px solid rgba(198,162,124,.6);border-radius:6px;color:#E9CFB0;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:13px 10px;cursor:pointer}
+.btn-chamar[hidden]{display:none}
+#home-equipe{margin-top:10px}
+#mapa-equipe{margin:0 0 14px}
 .colab-conf{border:1px solid rgba(141,180,255,.22);border-radius:8px;padding:11px 13px;margin-bottom:10px;background:rgba(10,36,82,.35)}
 .colab-conf .cc-sec{font-size:8.5px;font-weight:800;letter-spacing:.14em;color:#C6A27C;text-transform:uppercase}
 .colab-conf .cc-campo{font-size:12px;font-weight:700;margin:3px 0 9px;color:#fff}
@@ -658,7 +671,7 @@ input,textarea,select{font-family:var(--f-txt)}
     <div class="proj-name" id="proj-lbl">NOVO IMÓVEL</div>
     <div class="prog-bar"><div class="prog-fill" id="prog" style="width:6%"></div></div>
     <div class="hdr-acoes">
-      <button class="hdr-btn equipe" id="btn-equipe" onclick="colabAbrirChamar()">VISITA EM EQUIPE</button>
+      <button class="hdr-btn equipe" id="btn-equipe" onclick="colabAbrirChamar()">CHAMAR EQUIPE</button>
       <button class="hdr-btn" id="btn-mais" onclick="abrirMais()" aria-haspopup="dialog">MAIS OPÇÕES</button>
     </div>
   </div>
@@ -1561,6 +1574,8 @@ input,textarea,select{font-family:var(--f-txt)}
       <span class="fi-cta">CONTINUAR <em>→</em></span>
     </button>
 
+    <button class="btn-chamar" id="home-equipe" hidden onclick="colabAbrirChamar()">CHAMAR EQUIPE PARA PREENCHER JUNTO</button>
+
     <div id="home-convites"></div>
 
     <div class="novas">
@@ -1597,6 +1612,7 @@ input,textarea,select{font-family:var(--f-txt)}
       <span id="mapa-anel"></span>
       <div><div class="num" id="mapa-pct"></div><div class="leg" id="mapa-leg"></div></div>
     </div>
+    <button class="btn-chamar" id="mapa-equipe" hidden onclick="colabAbrirChamar()">CHAMAR EQUIPE PARA PREENCHER JUNTO</button>
     <div class="grade-mapa" id="grade-mapa"></div>
   </div>
 </div>
@@ -5981,8 +5997,7 @@ function colabFaixa(){
   const parte=!!(c&&c.papel==='parte');
   const dono=!!(c&&c.papel==='dono'&&((c.participantes||[]).length||(window._convidados||[]).length||c.juntadoSemSalvar));
   f.hidden=!(parte||dono);
-  const be=document.getElementById('btn-equipe');
-  if(be){be.hidden=parte;be.textContent=dono?'EQUIPE DA VISITA':'VISITA EM EQUIPE';}
+  colabBotoesChamar();
   document.querySelectorAll('.section.minha-parte').forEach(s=>s.classList.remove('minha-parte'));
   if(!(parte||dono))return;
   const tit=document.getElementById('cf-tit'),sub=document.getElementById('cf-sub'),b1=document.getElementById('cf-b1'),b2=document.getElementById('cf-b2');
@@ -6006,6 +6021,16 @@ function colabFaixa(){
     b1.textContent='JUNTAR O QUE CHEGOU';b2.textContent='SALVAR NA NUVEM';
     b1.classList.toggle('forte',!!_colabChegou);b2.classList.toggle('forte',!_colabChegou&&!!c.juntadoSemSalvar);
   }
+}
+/* botões de chamar a equipe: no topo do formulário, no mapa e na tela inicial */
+function colabBotoesChamar(temVisita){
+  const parte=souParticipante(),n=(window._convidados||[]).length;
+  const curto=n?'EQUIPE DA VISITA':'CHAMAR EQUIPE';
+  const longo=n?'EQUIPE DA VISITA · '+n+(n>1?' PESSOAS':' PESSOA'):'CHAMAR EQUIPE PARA PREENCHER JUNTO';
+  const be=document.getElementById('btn-equipe');if(be){be.hidden=parte;be.textContent=curto;}
+  const bm=document.getElementById('mapa-equipe');if(bm){bm.hidden=parte;bm.textContent=longo;}
+  const bh=document.getElementById('home-equipe');
+  if(bh){if(temVisita!==undefined)bh.dataset.tem=temVisita?'1':'';bh.hidden=parte||bh.dataset.tem!=='1';bh.textContent=longo;}
 }
 /* ── avisos: o app confere sozinho se chegou convite ou parte (ao voltar para o app e a cada minuto) ── */
 var _colabChegou=null,_vigiaOcupada=false;
@@ -6111,40 +6136,50 @@ function colabBotoesCartao(r,ativo){
   const eu=meuEmail(),meu=!r.salvo_por||r.salvo_por===eu,part=ativo&&souParticipante();
   const equipe=part||(Array.isArray(r.convidados)&&r.convidados.length)||(_nuvemPartes[r.id]||[]).length;
   if(ativo)return (equipe?'<button class="mnuv-b principal" onclick="colabAtualizar()">JUNTAR O QUE CHEGOU</button>':'')+
-    (part?'':'<button class="mnuv-b principal" onclick="fecharModalNuvem();colabAbrirChamar()">'+(equipe?'EQUIPE DA VISITA':'VISITA EM EQUIPE')+'</button>');
+    (part?'':'<button class="mnuv-b principal" onclick="fecharModalNuvem();colabAbrirChamar()">'+(equipe?'EQUIPE DA VISITA':'CHAMAR EQUIPE')+'</button>');
   if(meu)return `<button class="mnuv-b principal" onclick="abrirRelatorioNuvem(this,'${r.id}')">ABRIR</button>`;
   return `<button class="mnuv-b principal" onclick="colabParticipar('${r.id}')">PREENCHER MINHA PARTE</button><button class="mnuv-b" onclick="abrirRelatorioNuvem(this,'${r.id}')">ABRIR</button>`;
 }
 
 /* ── visita em equipe: quem preenche junto. A visita aparece na tela inicial do app de cada pessoa ── */
-function colabRecentes(){try{return JSON.parse(localStorage.getItem('dor360_chamados')||'[]');}catch(e){return [];}}
 const GRUPOS_EQUIPE=['ENGENHEIROS','ARQUITETOS'];
 function grupoDe(p){return /arquit/i.test(p.grupo||'')?'ARQUITETOS':'ENGENHEIROS';}
 function equipeOrdenada(){return (window._equipe||[]).slice().sort((a,b)=>String(a.nome).localeCompare(String(b.nome),'pt-BR'));}
 function emailValido(e){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);}
 var _chamarSel=null;   /* quem está marcado na janela, antes de salvar */
+var _chamarNovo=false; /* o cadastro de uma pessoa nova está aberto na janela */
+var _colabJanela='';   /* qual janela da equipe está na tela */
 async function colabAbrirChamar(){
   if(souParticipante()){colabAviso('Quem monta a equipe é quem abriu a visita.');return;}
-  if(!window._equipe){try{await colabCarregarEquipe();}catch(e){}}
-  _chamarSel=(window._convidados||[]).slice();
-  colabDesenharChamar();
+  _chamarSel=(window._convidados||[]).slice();_chamarNovo=false;
+  const antes=JSON.stringify(window._equipe||null);
+  if(window._equipe)colabDesenharChamar();
+  /* a lista pode ter mudado em outro aparelho: busca a mais recente */
+  try{await colabCarregarEquipe();}catch(e){if(!window._equipe)window._equipe=[];}
+  const aberta=document.getElementById('modal-colab').style.display==='block'&&_colabJanela==='chamar';
+  if(antes==='null'||(aberta&&!_chamarNovo&&antes!==JSON.stringify(window._equipe)))colabDesenharChamar();
 }
 function colabDesenharChamar(){
   if(!_chamarSel)_chamarSel=(window._convidados||[]).slice();
-  const eu=meuEmail(),eq=equipeOrdenada().filter(p=>p.email!==eu),sel=_chamarSel;
+  const eu=meuEmail(),eq=equipeOrdenada().filter(p=>p.email!==eu),sel=_chamarSel,r=colabRascLer();
   const botao=e=>'<button type="button" class="'+(sel.includes(e)?'sel':'')+'" data-e="'+colabEsc(e)+'" onclick="colabMarcarChamado(this)">'+colabEsc(nomeDoEmail(e))+'</button>';
-  const fora=[...new Set([...sel,...colabRecentes()])].filter(e=>e!==eu&&!eq.some(p=>p.email===e));
-  const html='<div class="mnuv-titulo">Visita em equipe</div>'+
-    '<div class="colab-intro">Marque quem vai preencher junto e salve. A visita aparece na tela inicial do app de cada pessoa, com o botão PREENCHER MINHA PARTE.</div>'+
-    (eq.length?GRUPOS_EQUIPE.map(g=>{const l=eq.filter(p=>grupoDe(p)===g);return l.length?'<div class="colab-rot">'+g+'</div><div class="colab-sec">'+l.map(p=>botao(p.email)).join('')+'</div>':'';}).join('')
-      :'<div class="colab-aviso">A lista de pessoas ainda não foi cadastrada. Toque em EDITAR LISTA DE PESSOAS.</div>')+
-    (fora.length?'<div class="colab-rot">OUTRAS PESSOAS</div><div class="colab-sec">'+fora.map(botao).join('')+'</div>':'')+
-    '<button class="mnuv-btn-salvar" id="colab-chamar-ok" onclick="colabConfirmarChamados()"></button>'+
-    '<details class="colab-mais"><summary>CHAMAR ALGUÉM FORA DA LISTA</summary>'+
-      '<input class="mnuv-busca colab-email" id="colab-email" type="email" inputmode="email" autocomplete="off" autocapitalize="off" placeholder="nome.sobrenome@rededor.com.br">'+
-      '<button type="button" class="mnuv-b principal" onclick="colabIncluirEmail()">INCLUIR NA VISITA</button></details>'+
-    '<button class="colab-link" onclick="colabEditarEquipe()">EDITAR LISTA DE PESSOAS</button>';
-  abrirModalColab(html,null);
+  const fora=[...new Set(sel)].filter(e=>e!==eu&&!eq.some(p=>p.email===e));
+  const novo=_chamarNovo||!eq.length;
+  const html='<div class="mnuv-titulo">Quem preenche com você?</div>'+
+    (eq.length?'<div class="colab-intro">Toque nos nomes e depois no botão dourado. A visita aparece na tela inicial do app de cada pessoa.</div>'
+      :'<div class="colab-aviso">Ainda não há nomes na lista. Cadastre a primeira pessoa aqui embaixo.</div>')+
+    GRUPOS_EQUIPE.map(g=>{const l=eq.filter(p=>grupoDe(p)===g);return l.length?'<div class="colab-rot">'+g+'</div><div class="colab-nomes">'+l.map(p=>botao(p.email)).join('')+'</div>':'';}).join('')+
+    (fora.length?'<div class="colab-rot">FORA DA LISTA</div><div class="colab-nomes">'+fora.map(botao).join('')+'</div>':'')+
+    ((eq.length||fora.length)?'<button class="mnuv-btn-salvar" id="colab-chamar-ok" onclick="colabConfirmarChamados()"></button>':'')+
+    (novo?'<div class="colab-novo"><div class="colab-rot">CADASTRAR UMA PESSOA</div>'+
+        '<div class="colab-sec">'+GRUPOS_EQUIPE.map(g=>'<button type="button" class="'+(g===_equipeGrupo?'sel':'')+'" data-g="'+g+'" onclick="colabGrupoNovo(this)">'+(g==='ENGENHEIROS'?'ENGENHEIRO(A)':'ARQUITETO(A)')+'</button>').join('')+'</div>'+
+        '<input class="mnuv-busca colab-email eq-campo" id="eq-nome" type="text" autocomplete="off" placeholder="Nome e sobrenome" value="'+colabEsc(r.nome||'')+'" oninput="colabRascEquipe()">'+
+        '<input class="mnuv-busca colab-email eq-campo" id="eq-email" type="email" inputmode="email" autocomplete="off" autocapitalize="off" placeholder="nome.sobrenome@rededor.com.br" value="'+colabEsc(r.email||'')+'" oninput="colabRascEquipe()">'+
+        '<div class="colab-dica">Use o e-mail com que a pessoa entra no app. O nome fica guardado para as próximas visitas.</div>'+
+        '<button class="mnuv-btn-salvar" onclick="colabAdicionarEMarcar(this)">Cadastrar e marcar</button></div>'
+      :'<button type="button" class="colab-abre" onclick="_chamarNovo=true;colabDesenharChamar()">+ Não achou o nome? Cadastrar pessoa</button>')+
+    '<button class="colab-link" onclick="colabEditarEquipe()">VER OU ARRUMAR A LISTA DE NOMES</button>';
+  abrirModalColab(html,null);_colabJanela='chamar';
   colabRotuloChamar();
 }
 function colabMarcarChamado(b){
@@ -6156,16 +6191,25 @@ function colabMarcarChamado(b){
 function colabMudouChamados(){return (window._convidados||[]).slice().sort().join(',')!==(_chamarSel||[]).slice().sort().join(',');}
 function colabRotuloChamar(){
   const b=document.getElementById('colab-chamar-ok');if(!b)return;
-  const n=(_chamarSel||[]).length,pes=n+(n>1?' pessoas':' pessoa'),mudou=colabMudouChamados();
-  b.textContent=mudou?(n?'Salvar equipe da visita · '+pes:'Salvar visita sem equipe'):(n?'Equipe salva · '+pes:'Marque quem vai preencher');
+  const n=(_chamarSel||[]).length,pes=n+(n>1?' pessoas':' pessoa'),mudou=colabMudouChamados(),tinha=(window._convidados||[]).length;
+  b.textContent=mudou?(n?(tinha?'Salvar a equipe · '+pes:'Chamar '+pes):'Tirar todos da visita'):(n?'Já chamou · '+pes:'Toque nos nomes acima');
   b.disabled=!mudou;
 }
-function colabIncluirEmail(){
-  const email=String(document.getElementById('colab-email').value||'').trim().toLowerCase();
+/* pessoa nova: entra na lista do app e já fica marcada nesta visita */
+async function colabAdicionarEMarcar(btn){
+  const nome=(document.getElementById('eq-nome').value||'').trim().replace(/\s+/g,' '),email=(document.getElementById('eq-email').value||'').trim().toLowerCase();
+  if(nome.length<3){colabAviso('Digite o nome da pessoa.');return;}
   if(!emailValido(email)){colabAviso('Digite o e-mail completo da pessoa.');return;}
-  if(!_chamarSel.includes(email))_chamarSel.push(email);
-  try{localStorage.setItem('dor360_chamados',JSON.stringify([email,...colabRecentes().filter(e=>e!==email)].slice(0,8)));}catch(e){}
-  colabDesenharChamar();
+  btn.disabled=true;btn.textContent='Salvando...';
+  try{
+    await colabCarregarEquipe();   /* parte da lista mais recente, para não apagar o que outra pessoa cadastrou */
+    await colabGravarEquipe((window._equipe||[]).filter(x=>x.email!==email).concat([{grupo:_equipeGrupo,nome,email}]));
+    colabRascEquipe(['nome','email']);
+    if(email!==meuEmail()&&!_chamarSel.includes(email))_chamarSel.push(email);
+    _chamarNovo=false;
+    colabDesenharChamar();
+    colabAviso(nome.toUpperCase()+' entrou na lista e já está marcado(a). Agora toque no botão dourado.');
+  }catch(err){btn.disabled=false;btn.textContent='Cadastrar e marcar';colabAviso(erroHumano(err));}
 }
 /* salva a equipe da visita de uma vez só (a visita vai para a nuvem junto) */
 async function colabConfirmarChamados(){
@@ -6177,13 +6221,13 @@ async function colabConfirmarChamados(){
   if(/salvo na nuvem/i.test(t)){
     salvarRascunhoAutomatico();
     concluirModalColab();_chamarSel=null;
-    colabAviso(window._convidados.length?'Pronto. A visita aparece na tela inicial de: '+window._convidados.map(nomeDoEmail).join(', ')+'.':'A visita ficou sem equipe.');
+    colabAviso(window._convidados.length?'Pronto. Peça para abrirem o app. A visita aparece na tela inicial de: '+window._convidados.map(nomeDoEmail).join(', ')+'.':'A visita ficou sem equipe.');
   }else{
     window._convidados=antes;   /* não salvou: vale o que está na nuvem; a marcação fica na janela para tentar de novo */
     colabAviso(t||'Não foi possível salvar agora. Tente de novo.');
     colabRotuloChamar();
   }
-  colabFaixa();
+  colabFaixa();colabBotoesChamar();
 }
 
 /* lista de pessoas do app: fica na nuvem (só quem tem login vê), num registro próprio */
@@ -6210,35 +6254,17 @@ function colabRascEquipe(limpar){
 }
 var _equipeGrupo='ENGENHEIROS';
 function colabEditarEquipe(){
-  const eq=equipeOrdenada(),r=colabRascLer();
+  const eq=equipeOrdenada();
   const linha=x=>'<div class="eq-linha"><span><b>'+colabEsc(String(x.nome).toUpperCase())+'</b><small>'+colabEsc(x.email)+'</small></span>'+
     '<button type="button" class="mnuv-b perigo" data-e="'+colabEsc(x.email)+'" onclick="doisToques(this,\'TIRAR?\',()=>colabTirarPessoa(this.dataset.e))">TIRAR</button></div>';
-  const html='<div class="mnuv-titulo">Pessoas da equipe</div>'+
-    '<div class="colab-intro">Esta lista vale para todos que usam o app. Só quem tem login vê.</div>'+
+  const html='<div class="mnuv-titulo">Lista de nomes do app</div>'+
+    '<div class="colab-intro">Esta lista vale para todos que usam o app. Tirar um nome daqui não tira o acesso da pessoa ao app.</div>'+
     GRUPOS_EQUIPE.map(g=>{const l=eq.filter(x=>grupoDe(x)===g);return '<div class="colab-rot">'+g+' · '+l.length+'</div>'+(l.length?l.map(linha).join(''):'<div class="eq-vazio">Ninguém cadastrado.</div>');}).join('')+
-    '<div class="colab-rot eq-novo">ADICIONAR PESSOA</div>'+
-    '<div class="colab-sec">'+GRUPOS_EQUIPE.map(g=>'<button type="button" class="'+(g===_equipeGrupo?'sel':'')+'" data-g="'+g+'" onclick="colabGrupoNovo(this)">'+(g==='ENGENHEIROS'?'ENGENHEIRO(A)':'ARQUITETO(A)')+'</button>').join('')+'</div>'+
-    '<input class="mnuv-busca colab-email eq-campo" id="eq-nome" type="text" autocomplete="off" placeholder="Nome e sobrenome" value="'+colabEsc(r.nome||'')+'" oninput="colabRascEquipe()">'+
-    '<input class="mnuv-busca colab-email eq-campo" id="eq-email" type="email" inputmode="email" autocomplete="off" autocapitalize="off" placeholder="nome.sobrenome@rededor.com.br" value="'+colabEsc(r.email||'')+'" oninput="colabRascEquipe()">'+
-    '<button class="mnuv-btn-salvar" onclick="colabAdicionarPessoa(this)">Adicionar à lista</button>'+
-    '<button class="colab-link" onclick="colabColarLista()">COLAR UMA LISTA DE NOMES</button>'+
-    '<button class="colab-link" onclick="colabDesenharChamar()">VOLTAR</button>';
-  abrirModalColab(html,null);
+    '<button class="mnuv-btn-salvar" style="margin-top:18px" onclick="colabDesenharChamar()">Voltar</button>'+
+    '<button class="colab-link" onclick="colabColarLista()">COLAR VÁRIOS NOMES DE UMA VEZ</button>';
+  abrirModalColab(html,null);_colabJanela='lista';
 }
 function colabGrupoNovo(b){_equipeGrupo=b.dataset.g;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));}
-async function colabAdicionarPessoa(btn){
-  const nome=(document.getElementById('eq-nome').value||'').trim().replace(/\s+/g,' '),email=(document.getElementById('eq-email').value||'').trim().toLowerCase();
-  if(nome.length<3){colabAviso('Digite o nome da pessoa.');return;}
-  if(!emailValido(email)){colabAviso('Digite o e-mail completo da pessoa.');return;}
-  btn.disabled=true;
-  try{
-    await colabCarregarEquipe();   /* parte da lista mais recente, para não apagar o que outra pessoa cadastrou */
-    await colabGravarEquipe((window._equipe||[]).filter(x=>x.email!==email).concat([{grupo:_equipeGrupo,nome,email}]));
-    colabRascEquipe(['nome','email']);
-    colabAviso(nome.toUpperCase()+' entrou na lista.');
-    colabEditarEquipe();
-  }catch(err){btn.disabled=false;colabAviso(erroHumano(err));}
-}
 async function colabTirarPessoa(email){
   try{
     await colabCarregarEquipe();
@@ -6249,7 +6275,8 @@ async function colabTirarPessoa(email){
 /* várias pessoas de uma vez: NOME - e-mail, com o nome do grupo numa linha antes */
 function colabColarLista(){
   const r=colabRascLer();
-  const html='<div class="mnuv-titulo">Colar lista de nomes</div>'+
+  _colabJanela='colar';
+  const html='<div class="mnuv-titulo">Colar vários nomes</div>'+
     '<div class="colab-intro">Uma pessoa por linha: <b>NOME - e-mail</b>. Antes de cada grupo, uma linha só com <b>ARQUITETOS</b> ou <b>ENGENHEIROS</b>. Quem já está na lista é atualizado. Ninguém é tirado.</div>'+
     '<textarea class="colab-equipe" id="eq-lista" spellcheck="false" autocapitalize="off" placeholder="ENGENHEIROS&#10;NOME SOBRENOME - nome.sobrenome@rededor.com.br" oninput="colabRascEquipe()">'+colabEsc(r.lista||'')+'</textarea>'+
     '<button class="mnuv-btn-salvar" onclick="colabSalvarLista(this)">Salvar lista</button>'+
@@ -6292,6 +6319,7 @@ async function colabSalvarLista(btn){
 
 /* ── tela inicial ── */
 function colabHome(ficha,tem){
+  colabBotoesChamar(!!tem);
   if(!_vigiaOcupada)colabConvitesHome();
   const c=colabAtual();
   if(tem&&c&&c.papel==='dono'&&_colabChegou){
@@ -7767,6 +7795,7 @@ function montarMapa(){
   ba.textContent=alertasTot?('⚠︎ '+alertasTot):' ';
   ba.style.visibility=alertasTot?'visible':'hidden';
   colabMarcarMapa();
+  colabBotoesChamar();
 }
 function abrirMapa(){
   collectText();salvarRascunhoAutomatico();
