@@ -1730,12 +1730,15 @@ function capturarEstadoCompleto(){
     if(el.id&&!el.closest('#modal-nuvem,#modal-colab,#tela-acesso'))camposTexto[el.id]=el.value;   /* busca da nuvem e login não fazem parte do relatório */
   });
   const chipsSelecionados=[...document.querySelectorAll('.chip.sel,.mchip.sel')].map(c=>({g:c.dataset.g,texto:c.textContent.trim()}));
+  const guardados={};
+  document.querySelectorAll('[data-guardado]').forEach(el=>{if(el.id&&!el.value)guardados[el.id]=el.dataset.guardado;});
   return {
     versao:1,
     salvoEm:new Date().toISOString(),
     modo:(typeof MODO!=='undefined'?MODO:'visita'),
     D,
     camposTexto,
+    guardados,
     chipsSelecionados,
     fotos:fotos.map(f=>({label:f.label,dataUrl:f.dataUrl})),
     partesAplicadas:window._partesAplicadas||{},
@@ -1753,6 +1756,9 @@ function aplicarEstadoCompleto(estado){
   try{
     window._partesAplicadas=estado.partesAplicadas||{};
     window._convidados=estado.convidados||[];
+    /* o que estava guardado de outro relatório não vale para este */
+    document.querySelectorAll('[data-guardado]').forEach(el=>{delete el.dataset.guardado;});
+    document.querySelectorAll('[data-era]').forEach(el=>{delete el.dataset.era;});
     // Define o modo do rascunho (visita ou RM) antes de restaurar os campos
     if(typeof escolherModo==='function')escolherModo(estado.modo||'visita',true);
     // 1. Reconstrói pavimentos primeiro, se houver, para que os campos existam no DOM
@@ -1790,6 +1796,7 @@ function aplicarEstadoCompleto(estado){
           else if(el.tagName==='TEXTAREA')autoResizeTextarea(el);
         });
       }
+      Object.entries(estado.guardados||{}).forEach(([id,v])=>{const el=document.getElementById(id);if(el&&!el.value&&v)el.dataset.guardado=v;});
       /* rascunho antigo guardava o texto do "OUTRO" só nos dados: devolve para a caixa */
       document.querySelectorAll('.other-input').forEach(box=>{const i=box.querySelector('input[type="text"]');if(i&&!i.value&&estado.D&&estado.D[box.id])i.value=estado.D[box.id];});
       if(estado.fotos&&estado.fotos.length){
@@ -2058,29 +2065,53 @@ function updateOtherGroup(g){
   });
 }
 function updateCondGroup(g){
-  // Esconde todos os cond-field referenciados por chips deste grupo (mesmo os não selecionados),
-  // depois mostra apenas o(s) cond-field cujo chip está selecionado.
-  // Isso garante que clicar em NÃO/N/A, ou desmarcar o próprio chip, sempre fecha campos abertos por outras opções do grupo.
+  /* Cada resposta pode abrir uma caixa (data-show). A caixa fica aberta enquanto alguma resposta que a abre estiver marcada.
+     Ao fechar, o que foi escrito sai do relatório mas fica guardado; ao marcar de novo, volta. */
+  const abertas=new Set();
+  document.querySelectorAll(`.chip[data-g="${g}"].sel[data-show], .mchip[data-g="${g}"].sel[data-show]`).forEach(c=>abertas.add(c.dataset.show));
   document.querySelectorAll(`.chip[data-g="${g}"][data-show], .mchip[data-g="${g}"][data-show]`).forEach(c=>{
+    if(abertas.has(c.dataset.show))return;
     const target=document.getElementById(c.dataset.show);
     if(target&&target.style.display!=='none'){
       target.style.display='none';
       clearCondFieldContents(target);
     }
   });
-  document.querySelectorAll(`.chip[data-g="${g}"].sel[data-show], .mchip[data-g="${g}"].sel[data-show]`).forEach(c=>{
-    const target=document.getElementById(c.dataset.show);
-    if(target)target.style.display='block';
+  abertas.forEach(id=>{
+    const target=document.getElementById(id);
+    if(!target)return;
+    const fechada=target.style.display==='none'||!target.style.display;
+    target.style.display='block';
+    if(fechada)restaurarCondField(target);
   });
 }
 function clearCondFieldContents(container){
-  // Limpa textos digitados e desmarca chips/mchips dentro de um cond-field que acabou de fechar,
-  // para que dados antigos não fiquem "fantasmas" no resumo ou no PDF.
-  container.querySelectorAll('input[type="text"], input[type="number"], textarea').forEach(inp=>{inp.value='';});
+  /* A caixa fechou: o texto e as respostas de dentro saem da tela, para não aparecerem no resumo nem no PDF,
+     e ficam guardados para voltar se a caixa abrir de novo. */
+  container.querySelectorAll('input[type="text"], input[type="number"], textarea').forEach(inp=>{
+    if(inp.value){inp.dataset.guardado=inp.value;inp.value='';}
+  });
   container.querySelectorAll('.chip.sel, .mchip.sel').forEach(c=>{
-    c.classList.remove('sel');
+    c.classList.remove('sel');c.dataset.era='1';
     const innerG=c.dataset.g;
     if(innerG)collectG(innerG);
+  });
+}
+/* dentro de uma caixa que continua fechada nada é devolvido */
+function condVisivel(el,ate){for(let x=el.parentElement;x&&x!==ate;x=x.parentElement)if(x.style&&x.style.display==='none')return false;return true;}
+function restaurarCondField(container){
+  const grupos=new Set();
+  container.querySelectorAll('[data-era]').forEach(c=>{
+    if(!condVisivel(c,container))return;
+    delete c.dataset.era;c.classList.add('sel');
+    if(c.dataset.g)grupos.add(c.dataset.g);
+  });
+  grupos.forEach(x=>{updateOtherGroup(x);updateCondGroup(x);collectG(x);});
+  container.querySelectorAll('[data-guardado]').forEach(inp=>{
+    if(!condVisivel(inp,container))return;
+    if(!inp.value)inp.value=inp.dataset.guardado;
+    delete inp.dataset.guardado;
+    if(inp.tagName==='TEXTAREA'&&typeof autoResizeTextarea==='function')autoResizeTextarea(inp);
   });
 }
 function collectG(g){
@@ -2110,7 +2141,7 @@ function rebuildPavSection(){
   sec.style.display='block';
   /* o que já estava escrito nas observações volta para o lugar depois de remontar */
   const escritos={};
-  caixa.querySelectorAll('textarea[id]').forEach(t=>{if(t.value)escritos[t.id]=t.value;});
+  caixa.querySelectorAll('textarea[id]').forEach(t=>{D[t.id]=t.value;if(t.value)escritos[t.id]=t.value;});
   if(_pavAberto>n)_pavAberto=1;
   const tipos=['Piso','Parede','Forro'];
   const opts={Piso:['PORCELANATO','CERÂMICA','VINÍLICO','CONCRETO','SEM ACABAMENTO','OUTRO'],Parede:['PINTURA','REVESTIMENTO','SEM ACABAMENTO','OUTRO'],Forro:['GESSO LISO','MINERAL','ACÚSTICO','PVC','SEM FORRO','OUTRO']};
@@ -2321,15 +2352,20 @@ function renderFotos(){
 const FOTO_QUICK_RM=['PAINEL ELÉTRICO','DISJUNTORES','LOCAL DA SALA','TRAJETO DE ENTRADA','LOCAL DO CHILLER','TRAJETO TUBO QUENCH','PAVIMENTO INFERIOR','PAVIMENTO SUPERIOR'];
 function setFotoLabel(i,lb,el){
   const body=el.closest('.foto-body');
-  const wasSel=el.classList.contains('sel');
+  const campo=body.querySelector('input'),atual=(campo.value||'').toUpperCase();
+  const pronto=[...body.querySelectorAll('.mchip')].some(x=>x.textContent.trim()===atual);
+  /* só conta como marcado se a legenda ainda for o nome pronto; legenda reescrita à mão não é apagada */
+  const wasSel=el.classList.contains('sel')&&atual===lb;
   body.querySelectorAll('.mchip').forEach(x=>x.classList.remove('sel'));
   if(wasSel){
-    fotos[i].label='';
-    body.querySelector('input').value='';
+    /* desmarcou o nome pronto: volta o que a pessoa tinha escrito */
+    fotos[i].label=fotos[i].escrito||'';
+    campo.value=fotos[i].label;
   }else{
+    if(atual&&!pronto)fotos[i].escrito=atual;
     el.classList.add('sel');
     fotos[i].label=lb;
-    body.querySelector('input').value=lb;
+    campo.value=lb;
   }
 }
 function removeFoto(i){fotos.splice(i,1);renderFotos();salvarRascunhoAutomatico();}
@@ -3133,7 +3169,7 @@ function aprRender(){
     ((String(a.posi||'')+String(a.nega||'')).length>1400||Object.values(a.pav||{}).join('').length>2400?`<div class="apr-hint"><b>Textos longos:</b> a análise vai ocupar vários slides. Para a diretoria, frases curtas funcionam melhor. O cartão "Textos com o Copilot", no topo, resume tudo de uma vez.</div>`:''));
   const imp=impedAtivosVisita(),sit=impedSituacaoVisita();
   h+=card('Impedimentos potenciais','Análise técnica',
-    (imp.length?imp.map(x=>`<div class="apr-hint"><b>${E(x.msg)}</b><br>${x.just?E(x.just):(x.manual?'Escrito pela equipe na seção 14.':'<b style="color:#B3261E">Sem justificativa. Preencha no item da seção.</b>')}</div>`).join(''):'<div class="apr-hint">Nenhum impedimento potencial sinalizado. O slide informa isso à diretoria.</div>')+
+    (imp.length?imp.map(x=>`<div class="apr-hint"><b>${E(x.msg)}</b><br>${x.just?E(x.just):(x.manual?'Escrito pela equipe na seção 14.':'<b style="color:#B3261E">Sem justificativa. Preencha no item da seção.</b>')}</div>`).join(''):'<div class="apr-hint">Nenhum impedimento potencial sinalizado. A apresentação sai sem o slide de impedimentos.</div>')+
     (sit.conf.length?`<div class="apr-hint"><b>A confirmar:</b> ${E(sit.conf.join(', '))}. O slide avisa que esses itens ainda não foram verificados.</div>`:'')+
     `<div class="apr-hint">Esta lista vem dos alertas do levantamento (pé-direito, acessibilidade, uso de saúde no zoneamento e área para o programa) e do campo Outros impedimentos potenciais, na seção 14, onde a equipe escreve o que o app não detecta sozinho.</div>`);
   const corpo=document.getElementById('apr-corpo');
@@ -3815,10 +3851,21 @@ async function aprMontarSlides(pptx,A,M){
     return {nm,l,area,pd};
   }).filter(b=>b.l.length||b.area!=null||b.pd!=null);
   if(blocos.length){
-    const FP=11,CPLc=80;
-    const altura=b=>Math.max(1.3,b.l.reduce((n,t)=>n+Math.ceil(t.length/CPLc),0)*0.5+0.25*b.l.length+0.4);
+    /* A altura de cada pavimento é estimada pelas linhas de texto (medida conferida no PowerPoint).
+       Fica a maior letra, de 11 a 9, que usa o menor número de slides; quando precisa dividir, divide por igual. */
+    const CAP=HC-0.6;
+    const medir=f=>{const k=f/11,cpl=Math.round(70/k);return blocos.map(b=>Math.max(1.1,b.l.reduce((n,t)=>n+Math.ceil(t.length/cpl),0)*0.46*k+0.4));};
+    const soma=a=>a.reduce((x,y)=>x+y,0);
+    const contaSlides=h=>{let n=1,u=0;h.forEach(x=>{if(u&&u+x>CAP){n++;u=0;}u+=x;});return n;};
+    let FP=11,hs=medir(11),np=contaSlides(hs);
+    [10.5,10,9.5,9].forEach(f=>{const h=medir(f),n=contaSlides(h);if(n<np){FP=f;hs=h;np=n;}});
+    const alvo=soma(hs)/np;
     const pgs=[[]];let u=0;
-    blocos.forEach(b=>{const h=altura(b);if(u+h>HC-0.9&&pgs[pgs.length-1].length){pgs.push([]);u=0;}pgs[pgs.length-1].push(b);u+=h;});
+    blocos.forEach((b,i)=>{
+      const h=hs[i];
+      if(pgs[pgs.length-1].length&&(u+h>CAP||(pgs.length<np&&u+h/2>alvo))){pgs.push([]);u=0;}
+      pgs[pgs.length-1].push(b);u+=h;
+    });
     const cab=t=>({text:t,options:{bold:true,color:'FFFFFF',fill:{color:AZ},fontSize:8.5,valign:'middle'}});
     pgs.forEach((pg,pi)=>{
       s=novo(A.padrao);titulo(s,'PAVIMENTOS'+(pi?' · CONTINUAÇÃO':''));
@@ -3919,7 +3966,9 @@ async function aprMontarSlides(pptx,A,M){
       rot:bom?'CONFORME':ruim?(d.naoRot||'NÃO CONFORME'):av?'A VERIFICAR':na?'NÃO SE APLICA':'NÃO INFORMADO',
       cor:bom?'1A7C40':ruim?(d.naoCor||'C00000'):av?'003BA5':na?'8A8F99':'FFFFFF',
       passo:ruim?d.passoNao:(av||!v)?d.passoAv:''});
-  });
+  })
+  /* só entra o que existe para este imóvel: resposta "N/A" sai, e tombamento só aparece se o imóvel for tombado ou se faltar confirmar */
+  .filter(d=>!d.na&&!(d.k==='tombamento'&&!d.ruim&&!d.av));
   const notas=k=>String(D[k]||'').split(/\n+/).map(fraseLic).filter(Boolean);
   let pend=notas('obs-norm');let cond=notas('obs-cond').filter(x=>!/^sem restri|^nenhuma|^não h[aá]/i.test(x));
   if(!pend.length)pend=licTxt.map(x=>fraseLic(x.txt)).filter(Boolean);
@@ -3936,8 +3985,9 @@ async function aprMontarSlides(pptx,A,M){
     /* documentos à esquerda, pendências e próximos passos à direita, as duas colunas com o mesmo topo e a mesma base */
     const yFim=Y0+HC,wL=15.0,xR=3.0+wL+0.6,wR=28.6-wL-0.6,gapL=0.15;
     const rotulo=(t,x,yy,w)=>s.addText(t,{x:cm(x),y:cm(yy),w:cm(w),h:cm(0.5),fontFace:F,fontSize:8.5,bold:true,color:AZ,charSpacing:0.5,valign:'top',margin:0});
-    rotulo('DOCUMENTOS E APROVAÇÕES',3.0,y,wL);
-    const y1=y+0.7,rh=Math.min(1.3,(yFim-y1-5*gapL)/6);
+    if(docs.length)rotulo('DOCUMENTOS E APROVAÇÕES',3.0,y,wL);
+    /* a coluna tem sempre a mesma altura; com menos linhas, cada linha fica um pouco mais alta */
+    const y1=y+0.7,nD=docs.length||1,hCol=6*1.3+5*gapL,rh=Math.min(2.2,(hCol-(nD-1)*gapL)/nD);
     docs.forEach((d,k)=>{
       const yy=y1+k*(rh+gapL);
       s.addShape(pptx.ShapeType.rect,{x:cm(3.0),y:cm(yy),w:cm(wL),h:cm(rh),fill:{color:'F4F6FA'},line:{type:'none'}});
@@ -3946,7 +3996,7 @@ async function aprMontarSlides(pptx,A,M){
       s.addShape(pptx.ShapeType.roundRect,{x:cm(3.0+wL-3.85),y:cm(yy+(rh-0.7)/2),w:cm(3.4),h:cm(0.7),fill:{color:d.cor},line:vazio?{color:'8A8F99',width:1}:{type:'none'},rectRadius:0.08});
       s.addText(d.rot,{x:cm(3.0+wL-3.85),y:cm(yy+(rh-0.7)/2),w:cm(3.4),h:cm(0.7),fontFace:F,fontSize:7.5,bold:true,color:vazio?'8A8F99':'FFFFFF',align:'center',valign:'middle',margin:0});
     });
-    const yBase=y1+6*rh+5*gapL;
+    const yBase=y1+nD*rh+(nD-1)*gapL;
     /* coluna da direita: altura de cada quadro pelo tamanho do texto */
     const quadros=[];
     if(pend.length||cond.length)quadros.push({tit:'PENDÊNCIAS E RESTRIÇÕES',grupos:[[null,pend],[cond.length?'Condomínio e locador':null,cond]],cor:'FFFFFF',borda:'D5DCE6'});
@@ -5219,6 +5269,8 @@ function abrirModalNuvem(){
 }
 function fecharModalNuvem(){
   document.getElementById('modal-nuvem').style.display='none';
+  /* quem apagou ou restaurou um relatório vê a contagem certa ao voltar para a tela inicial */
+  if(document.getElementById('modo-home').style.display!=='none'&&typeof contagemNuvem==='function')contagemNuvem();
 }
 function filtroNuvem(btn){
   document.querySelectorAll('.mnuv-filtro').forEach(b=>b.classList.remove('sel'));
@@ -6138,7 +6190,12 @@ function colabBotoesCartao(r,ativo){
   if(ativo)return (equipe?'<button class="mnuv-b principal" onclick="colabAtualizar()">JUNTAR O QUE CHEGOU</button>':'')+
     (part?'':'<button class="mnuv-b principal" onclick="fecharModalNuvem();colabAbrirChamar()">'+(equipe?'EQUIPE DA VISITA':'CHAMAR EQUIPE')+'</button>');
   if(meu)return `<button class="mnuv-b principal" onclick="abrirRelatorioNuvem(this,'${r.id}')">ABRIR</button>`;
-  return `<button class="mnuv-b principal" onclick="colabParticipar('${r.id}')">PREENCHER MINHA PARTE</button><button class="mnuv-b" onclick="abrirRelatorioNuvem(this,'${r.id}')">ABRIR</button>`;
+  /* visita de outra pessoa: quem foi chamado vê primeiro PREENCHER MINHA PARTE; os demais veem primeiro ABRIR */
+  const chamado=Array.isArray(r.convidados)&&r.convidados.map(e=>String(e).toLowerCase()).includes(eu),fechada=r.status==='concluido';
+  const bAbrir=c=>`<button class="mnuv-b${c}" onclick="abrirRelatorioNuvem(this,'${r.id}')">ABRIR</button>`;
+  const bParte=(c,t)=>`<button class="mnuv-b${c}" onclick="colabParticipar('${r.id}')">${t}</button>`;
+  if(chamado&&!fechada)return bParte(' principal','PREENCHER MINHA PARTE')+bAbrir('');
+  return bAbrir(' principal')+(fechada?'':bParte('','PREENCHER UMA PARTE'));
 }
 
 /* ── visita em equipe: quem preenche junto. A visita aparece na tela inicial do app de cada pessoa ── */
@@ -7199,7 +7256,11 @@ function alertaNumRM(inp,alvoId,min){
   const v=parseFloat(String(inp.value).replace(',','.'));
   const ativo=!isNaN(v)&&v<min;
   alvo.style.display=ativo?'block':'none';
-  if(!ativo){const ta=alvo.querySelector('textarea');if(ta)ta.value='';}
+  const ta=alvo.querySelector('textarea');
+  if(ta){
+    if(!ativo&&ta.value){ta.dataset.guardado=ta.value;ta.value='';}
+    else if(ativo&&!ta.value&&ta.dataset.guardado){ta.value=ta.dataset.guardado;delete ta.dataset.guardado;}
+  }
 }
 function atualizarAlertasNumericosRM(){
   RM_ALERTAS_NUM.forEach(a=>{
@@ -8030,8 +8091,8 @@ function novoRelatorio(modo){
 async function contagemNuvem(){
   const el=document.getElementById('nuvem-info');
   try{
-    const res=await sbReq('relatorios?select=id,parte:estado->>parteDe,tipo:estado->>tipo');
-    const n=(res||[]).filter(r=>!r.parte&&r.tipo!=='equipe').length;
+    const res=await sbReq('relatorios?select=id,status,parte:estado->>parteDe,tipo:estado->>tipo');
+    const n=(res||[]).filter(r=>!r.parte&&r.tipo!=='equipe'&&r.status!=='lixeira').length;
     el.textContent=n?(n+' RELATÓRIO'+(n>1?'S':'')+' DA EQUIPE NA NUVEM'):'NUVEM SEM RELATÓRIOS';
   }catch(e){el.textContent='';}
 }
