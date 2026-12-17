@@ -218,6 +218,7 @@ textarea{resize:none;line-height:1.5;overflow:hidden;min-height:64px}
 .apr-anexo img{max-height:84px;max-width:160px;border-radius:6px;border:1px solid var(--cinza-borda);background:#fff}
 .apr-b{background:#fff;border:1.5px solid var(--azul);color:var(--azul);border-radius:8px;padding:9px 12px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;font-family:inherit}
 .apr-b.leve{border-color:var(--cinza-borda);color:var(--cinza-texto)}
+.apr-b.forte{background:var(--azul);color:#fff}
 .apr-refaz{align-self:flex-start}
 .apr-passos{display:flex;gap:8px;flex-wrap:wrap}
 a.apr-b{text-decoration:none;display:inline-flex;align-items:center}
@@ -257,6 +258,15 @@ a.apr-b{text-decoration:none;display:inline-flex;align-items:center}
 .mnuv-btn-salvar{width:100%;padding:13px;background:#C6A27C;color:#071F42;border:none;border-radius:8px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;margin-bottom:14px}
 .mnuv-btn-salvar:disabled{opacity:.6;cursor:default}
 .mnuv-tools{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap}
+.modal-nuvem-box input.mnuv-busca,.modal-nuvem-box textarea.colab-equipe{background:rgba(141,180,255,.08)!important;border:1px solid rgba(141,180,255,.25)!important;color:#E8EDF8!important;font-size:16px!important;letter-spacing:.02em!important;border-radius:7px!important;padding:10px 11px!important}
+.modal-nuvem-box input.mnuv-busca::placeholder,.modal-nuvem-box textarea.colab-equipe::placeholder{color:rgba(200,214,240,.45)!important;font-size:13px}
+.mnuv-tools .mnuv-busca{flex:1 1 100%}
+.mnuv-tools .mnuv-filtro{flex:1}
+.mnuv-acoes.sec{margin-top:6px}
+.mnuv-acoes.sec .mnuv-b{background:none;border-color:rgba(141,180,255,.18);color:rgba(220,230,247,.75);padding:6px 9px;font-size:8.5px}
+.mnuv-acoes.sec .mnuv-b.perigo{color:#FF9F86;border-color:rgba(255,130,100,.3)}
+.mnuv-acoes:not(.sec) .mnuv-b{flex:1 1 auto;padding:10px 11px}
+.mnuv-acoes:empty{display:none}
 .mnuv-busca{flex:1;min-width:150px;background:rgba(141,180,255,.08);border:1px solid rgba(141,180,255,.25);border-radius:7px;padding:9px 11px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;letter-spacing:.06em;color:#E8EDF8;text-transform:uppercase}
 .mnuv-busca::placeholder{color:rgba(200,214,240,.4)}
 .mnuv-filtro{background:none;border:1px solid rgba(141,180,255,.3);border-radius:7px;padding:8px 11px;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.1em;color:rgba(220,230,247,.8);cursor:pointer}
@@ -297,13 +307,33 @@ a.apr-b{text-decoration:none;display:inline-flex;align-items:center}
 .colab-rot{font-size:8.5px;font-weight:800;letter-spacing:.14em;color:#C6A27C;margin:0 0 7px}
 .colab-email{width:100%;box-sizing:border-box;margin:2px 0 12px;text-transform:none!important;letter-spacing:.02em!important}
 .ficha.convite{margin-bottom:12px}
-.mrow-dica{display:block;font-size:10px;font-weight:400;letter-spacing:0;text-transform:none;opacity:.7;margin-top:3px;line-height:1.35}
+.mrow-label[data-dica]::after{content:attr(data-dica);display:block;font-size:10px;font-weight:400;letter-spacing:0;text-transform:none;opacity:.7;margin-top:3px;line-height:1.35}
 .imp-sug{background:rgba(179,84,30,.12);border:1px solid rgba(232,150,100,.35);border-radius:8px;padding:10px 12px;margin:0 0 10px}
 .imp-sug small{display:block;font-size:9px;font-weight:700;letter-spacing:.12em;color:#F0A87A;margin-bottom:6px}
 .imp-sug textarea{width:100%;box-sizing:border-box;min-height:58px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:7px 9px;font-family:'Montserrat',sans-serif;font-size:11px;line-height:1.5;color:#E8EDF8}
 .colab-grupo{font-size:8px;font-weight:700;letter-spacing:.14em;color:rgba(200,214,240,.6);margin:0 0 5px}
 .colab-equipe{width:100%;box-sizing:border-box;min-height:120px;margin:2px 0 12px;background:rgba(141,180,255,.08);border:1px solid rgba(141,180,255,.25);border-radius:7px;padding:9px 11px;font-family:'Montserrat',sans-serif;font-size:11px;line-height:1.6;color:#E8EDF8}
-.colab-link{background:none;border:none;color:#8DB4FF;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-decoration:underline;cursor:pointer;padding:4px 0;margin:0 0 12px}
+.colab-op span{white-space:pre-line;min-width:0;overflow-wrap:anywhere}
+.colab-op.todas{border-color:#C6A27C;background:rgba(198,162,124,.1)}
+.colab-mais{margin:0 0 12px}
+.colab-mais summary{font-size:9px;font-weight:700;letter-spacing:.12em;color:#8DB4FF;text-decoration:underline;cursor:pointer;padding:4px 0;list-style:none}
+.colab-mais summary::-webkit-details-marker{display:none}
+.colab-mais[open] summary{margin-bottom:8px}
+.eq-linha{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(141,180,255,.14)}
+.eq-linha span{min-width:0}
+.eq-linha b{display:block;font-size:11px;letter-spacing:.04em;color:#fff}
+.eq-linha small{display:block;font-size:10.5px;color:rgba(220,230,247,.7);overflow-wrap:anywhere;text-transform:none;letter-spacing:0}
+.eq-vazio{font-size:10.5px;color:rgba(220,230,247,.55);padding:4px 0 10px}
+.colab-rot.eq-novo{margin-top:18px}
+.colab-rot+.eq-linha{margin-top:-4px}
+.eq-linha+.colab-rot{margin-top:16px}
+.eq-campo{margin-bottom:8px!important}
+#eq-nome{text-transform:uppercase!important}
+.chegou-sec{font-size:8.5px;font-weight:800;letter-spacing:.14em;color:#8DB4FF;margin:10px 0 4px;text-transform:uppercase}
+.chegou-item{font-size:11px;line-height:1.45;color:#E8EDF8;padding:5px 0;border-bottom:1px solid rgba(141,180,255,.12);overflow-wrap:anywhere;white-space:pre-line}
+.chegou-item b{display:block;font-size:9.5px;font-weight:700;letter-spacing:.04em;color:rgba(220,230,247,.7);text-transform:uppercase}
+.hdr-btn[hidden]{display:none}
+.colab-link{display:block;background:none;border:none;color:#8DB4FF;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.12em;text-decoration:underline;cursor:pointer;padding:4px 0;margin:0 0 12px}
 .ficha.convite .fi-corpo{display:block}
 .colab-faixa .hdr-btn{flex:1;text-align:center;white-space:nowrap;letter-spacing:.02em;padding:8px 6px}
 .colab-faixa .cf-txt{flex:1 1 100%;font-size:9.5px;font-weight:700;letter-spacing:.08em;color:#F3E6D6;line-height:1.45}
@@ -314,8 +344,12 @@ a.apr-b{text-decoration:none;display:inline-flex;align-items:center}
 .mnuv-lixtoggle{background:none;border:none;color:rgba(200,214,240,.55);font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;padding:10px 0 4px;width:100%;text-align:left}
 .nuvem-vazio{text-align:center;padding:22px 10px;color:rgba(200,214,240,.5);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1.7}
 .mnuv-fechar{position:absolute;top:12px;right:14px;background:none;border:none;font-size:20px;cursor:pointer;color:rgba(200,214,240,.55);line-height:1}
-.toast-app{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:10001;background:#06204A;color:#E8EDF8;border:1px solid rgba(198,162,124,.55);border-left:3px solid #C6A27C;padding:11px 16px;font-family:'Montserrat',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 8px 24px rgba(2,10,30,.45);max-width:calc(100vw - 32px)}
-.fi-sync{font-size:8.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#C6A27C;margin-top:9px}
+.toast-app{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(82px + env(safe-area-inset-bottom,0px));width:max-content;line-height:1.5;z-index:10001;background:#06204A;color:#E8EDF8;border:1px solid rgba(198,162,124,.55);border-left:3px solid #C6A27C;padding:11px 16px;font-family:'Montserrat',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 8px 24px rgba(2,10,30,.45);max-width:calc(100vw - 32px)}
+#aviso-arm{position:fixed;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:1300;max-width:456px;margin:0 auto;background:#5C1A12;color:#FFE9E4;border:1px solid #FF9F86;border-left:4px solid #FF9F86;border-radius:6px;padding:12px 14px;font-family:'Montserrat',sans-serif;display:flex;flex-direction:column;gap:6px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#aviso-arm b{font-size:11px;letter-spacing:.1em}
+#aviso-arm span{font-size:11.5px;line-height:1.45}
+#aviso-arm button{align-self:flex-start;margin-top:4px;background:#FFE9E4;color:#5C1A12;border:none;border-radius:4px;padding:9px 14px;font-family:'Montserrat',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.1em;cursor:pointer}
+.fi-sync{display:block;font-size:8.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#C6A27C;padding:9px 13px;border-top:1px solid var(--mesa-linha);line-height:1.5}
 .fi-sync.pendente{color:#FFC98A}
 .sec-foto-btn{margin-left:auto;background:none;border:1px solid rgba(143,111,63,.4);border-radius:8px;padding:5px 8px;cursor:pointer;flex:none;line-height:0}
 .sec-foto-btn svg{width:19px;height:19px;fill:none;stroke:#8F6F3F;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -420,14 +454,33 @@ input,textarea,select{font-family:var(--f-txt)}
 .app{background:var(--folha);
   background-image:linear-gradient(var(--folha-grade) 1px,transparent 1px),linear-gradient(90deg,var(--folha-grade) 1px,transparent 1px);
   background-size:22px 22px;border-radius:14px 14px 0 0;margin-top:10px;box-shadow:0 -10px 30px rgba(2,12,36,.5)}
-.header{background:var(--mesa);border:1px solid var(--mesa-linha);border-radius:14px 14px 0 0;box-shadow:none}
+.header{background:var(--mesa);border:1px solid var(--mesa-linha);border-bottom:none;border-radius:14px 14px 0 0;box-shadow:none;position:static}
+.header-inner{padding:14px 16px 12px}
+.faixa-fixa{position:sticky;top:0;z-index:20;background:var(--mesa);border:1px solid var(--mesa-linha);border-top:1px solid var(--mesa-linha);padding:8px 16px 9px;box-shadow:0 8px 14px -10px rgba(2,10,30,.7)}
+.prog-esq{min-width:0}
+.prog-meta{display:flex;gap:8px;align-items:baseline;margin-top:2px}
+.prog-meta .sec-counter{font-size:9.5px;letter-spacing:.08em}
+.prog-meta .salvo-ind{margin-top:0}
+.faixa-fixa .prog-label{margin-top:0;font-weight:700;color:var(--giz);letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.faixa-fixa .btn-nuvem-float{position:static;flex:none;box-shadow:none;padding:7px 13px}
+.faixa-fixa .colab-faixa{margin-top:8px}
+.home-topo{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:34px}
+.home-topo .mh-brand{min-width:0;font-size:10px;letter-spacing:.07em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn-nuvem-home{flex:none;background:#071D3D;color:#E8EDF8;border:1px solid rgba(198,162,124,.5);border-radius:50px;padding:7px 13px;font-family:'Montserrat',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.12em;cursor:pointer;display:flex;align-items:center;gap:7px}
+.btn-nuvem-home svg{width:16px;height:16px;fill:none;stroke:#C6A27C;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hdr-btn.equipe{color:var(--champ);border-color:rgba(198,162,124,.55)}
+#pergunta{position:fixed;inset:0;z-index:10050;background:rgba(6,32,74,.6);display:flex;align-items:flex-end;justify-content:center}
+#pergunta[hidden]{display:none}
+#pg-txt{white-space:pre-line}
+#pg-txt:empty{display:none}
+.ger-op.perigo{background:#B3261E;border-color:#B3261E;color:#fff}
 .app-brand{color:var(--champ);letter-spacing:.18em;font-size:10px}
 .sec-counter{color:var(--giz-fraco);font-weight:700;font-variant-numeric:tabular-nums}
 .proj-name{letter-spacing:-.01em}
 .prog-bar{background:var(--mesa-linha)}
 .prog-fill{background:var(--champ)}
 .prog-label{color:var(--giz-fraco);letter-spacing:.08em;font-size:10px;font-weight:700}
-.prog-linha{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.prog-linha{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .salvo-ind{margin-top:5px;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--giz-fraco);opacity:.85}
 .salvo-ind.falha{color:#FFB4A8;opacity:1}
 .hdr-btn{background:none;border:1px solid var(--mesa-linha);color:var(--giz-fraco);border-radius:4px;letter-spacing:.06em;transition:transform .15s var(--mola)}
@@ -486,6 +539,9 @@ input,textarea,select{font-family:var(--f-txt)}
 #btn-export.duas{white-space:normal;line-height:1.25;font-size:10.5px;padding:6px 8px}
 #ger-menu{position:fixed;inset:0;z-index:9000;background:rgba(6,32,74,.5);display:flex;align-items:flex-end;justify-content:center}
 #ger-menu[hidden]{display:none}
+#mais-menu{position:fixed;inset:0;z-index:9000;background:rgba(6,32,74,.5);display:flex;align-items:flex-end;justify-content:center}
+#mais-menu[hidden]{display:none}
+#mais-menu .ger-op.perigo{background:#fff;border-color:#C0392B;color:#B3261E}
 #foto-gire{position:fixed;inset:0;z-index:9001;background:rgba(6,32,74,.6);display:flex;align-items:flex-end;justify-content:center}
 #foto-gire[hidden]{display:none}
 /* celular girando de em pé para deitado */
@@ -526,7 +582,7 @@ input,textarea,select{font-family:var(--f-txt)}
 .fi-corpo{display:flex;align-items:center;gap:14px;padding:14px 13px}
 .fi-anel{position:relative;display:flex;align-items:center;justify-content:center;flex:none}
 .fi-pct{position:absolute;font-size:11px;font-weight:700;color:var(--giz);font-variant-numeric:tabular-nums}
-.fi-nome{display:block;font-weight:800;font-size:19px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi-nome{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-weight:800;font-size:18px;line-height:1.15;letter-spacing:-.01em;overflow:hidden;overflow-wrap:anywhere}
 .fi-meta{display:block;font-size:9px;font-weight:600;color:var(--giz-fraco);letter-spacing:.08em;margin-top:3px;text-transform:uppercase}
 .fi-dados{display:flex;border-top:1px solid var(--mesa-linha)}
 .fi-dados span{flex:1;text-align:center;padding:8px 4px;font-size:9px;font-weight:700;letter-spacing:.06em;color:var(--giz-fraco);min-width:0;text-transform:uppercase}
@@ -598,20 +654,28 @@ input,textarea,select{font-family:var(--f-txt)}
   <div class="header-inner">
     <div class="header-top">
       <span class="app-brand">D'OR 360 <span style="color:rgba(255,255,255,.45);font-weight:500;letter-spacing:.04em">— PROJETOS ESPECIAIS</span></span>
-      <span class="sec-counter" id="sec-ctr">1 / 16</span>
     </div>
     <div class="proj-name" id="proj-lbl">NOVO IMÓVEL</div>
     <div class="prog-bar"><div class="prog-fill" id="prog" style="width:6%"></div></div>
-    <div class="prog-linha"><div class="prog-label" id="prog-lbl">DADOS GERAIS</div><span class="salvo-ind" id="salvo-ind" aria-live="polite"></span></div>
-    <div class="colab-faixa" id="colab-faixa" hidden>
-      <span class="cf-txt"><span id="cf-tit">SUA PARTE NESTA VISITA</span><small id="cf-sub"></small></span>
-      <button class="hdr-btn" id="cf-b1" onclick="colabBotao(1)">ENVIAR MINHA PARTE</button>
-      <button class="hdr-btn" id="cf-b2" onclick="colabBotao(2)">JUNTAR O QUE CHEGOU</button>
-    </div>
     <div class="hdr-acoes">
-      <button class="hdr-btn" id="btn-trocar-modo" onclick="abrirHome()">⇄ TROCAR MODO</button>
-      <button class="hdr-btn" id="btn-limpar-form" onclick="limparFormulario()">🗑 LIMPAR</button>
+      <button class="hdr-btn equipe" id="btn-equipe" onclick="colabAbrirChamar()">VISITA EM EQUIPE</button>
+      <button class="hdr-btn" id="btn-mais" onclick="abrirMais()" aria-haspopup="dialog">MAIS OPÇÕES</button>
     </div>
+  </div>
+</div>
+<!-- faixa que acompanha a rolagem: seção, salvamento, nuvem e a visita em equipe -->
+<div class="faixa-fixa">
+  <div class="prog-linha">
+    <div class="prog-esq">
+      <div class="prog-label" id="prog-lbl">DADOS GERAIS</div>
+      <div class="prog-meta"><span class="sec-counter" id="sec-ctr">1 / 16</span><span class="salvo-ind" id="salvo-ind" aria-live="polite"></span></div>
+    </div>
+    <button class="btn-nuvem-float" onclick="abrirModalNuvem()"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.3 4 4 0 0 1 17.5 18Z"/></svg>NUVEM</button>
+  </div>
+  <div class="colab-faixa" id="colab-faixa" hidden>
+    <span class="cf-txt"><span id="cf-tit">SUA PARTE NESTA VISITA</span><small id="cf-sub"></small></span>
+    <button class="hdr-btn" id="cf-b1" onclick="colabBotao(1)">ENVIAR MINHA PARTE</button>
+    <button class="hdr-btn" id="cf-b2" onclick="colabBotao(2)">JUNTAR O QUE CHEGOU</button>
   </div>
 </div>
 
@@ -621,7 +685,6 @@ input,textarea,select{font-family:var(--f-txt)}
   <div class="sec-eyebrow">Seção 01</div>
   <div class="sec-title">Dados Gerais</div>
   <input type="file" id="rascunho-input" accept=".json" style="display:none" onchange="if(this.files[0])importarRascunho(this.files[0]);this.value=''">
-  <button type="button" class="bullet-btn-import" onclick="document.getElementById('rascunho-input').click()">📂 Importar rascunho salvo (arquivo)</button>
   <div class="card">
     <div class="card-header"><i class="ti ti-building" aria-hidden="true"></i>Identificação</div>
     <div class="card-body">
@@ -1312,7 +1375,7 @@ input,textarea,select{font-family:var(--f-txt)}
       <div class="mrow"><div class="mrow-label">Zoneamento verificado?</div><div class="mchips"><div class="mchip" data-g="zon-verif">SIM</div><div class="mchip" data-g="zon-verif">NÃO</div><div class="mchip" data-g="zon-verif">A VERIFICAR</div><div class="mchip" data-g="zon-verif">N/A</div></div></div>
       <div class="mrow"><div class="mrow-label">Uso de saúde permitido?</div><div class="mchips"><div class="mchip" data-g="zon-perm">SIM</div><div class="mchip" data-g="zon-perm">NÃO</div><div class="mchip" data-g="zon-perm">A VERIFICAR</div><div class="mchip" data-g="zon-perm">N/A</div></div></div>
       <div class="mrow"><div class="mrow-label">Possui alvará de funcionamento?</div><div class="mchips"><div class="mchip" data-g="lic-alvara">SIM</div><div class="mchip" data-g="lic-alvara">NÃO</div><div class="mchip" data-g="lic-alvara">A VERIFICAR</div><div class="mchip" data-g="lic-alvara">N/A</div></div></div>
-      <div class="mrow"><div class="mrow-label">Habite-se compatível com uso de saúde?<small class="mrow-dica">Habite-se comercial ou de outro uso: marque NÃO e explique nas pendências.</small></div><div class="mchips"><div class="mchip" data-g="lic-hab">SIM</div><div class="mchip" data-g="lic-hab">NÃO</div><div class="mchip" data-g="lic-hab">A VERIFICAR</div><div class="mchip" data-g="lic-hab">N/A</div></div></div>
+      <div class="mrow"><div class="mrow-label" data-dica="Habite-se comercial ou de outro uso: marque NÃO e explique nas pendências.">Habite-se compatível com uso de saúde?</div><div class="mchips"><div class="mchip" data-g="lic-hab">SIM</div><div class="mchip" data-g="lic-hab">NÃO</div><div class="mchip" data-g="lic-hab">A VERIFICAR</div><div class="mchip" data-g="lic-hab">N/A</div></div></div>
       <div class="field"><label>Pendências normativas conhecidas</label><textarea id="obs-norm" rows="3" placeholder="VISA, BOMBEIROS, USO NÃO CONFIRMADO..." spellcheck="true" lang="pt-BR"></textarea></div>
       <div class="field"><label>Restrições do condomínio / locador</label><textarea id="obs-cond" rows="2" placeholder="HORÁRIO DE OBRA, INTERVENÇÕES NA FACHADA..." spellcheck="true" lang="pt-BR"></textarea></div>
     </div>
@@ -1478,7 +1541,10 @@ input,textarea,select{font-family:var(--f-txt)}
 <!-- Tela inicial: escolha do modo de trabalho -->
 <div class="modo-home" id="modo-home" style="display:none">
   <div class="home-wrap">
-    <div class="mh-brand" style="margin-top:6px">REDE D'OR · PROJETOS ESPECIAIS</div>
+    <div class="home-topo">
+      <div class="mh-brand">REDE D'OR · PROJETOS ESPECIAIS</div>
+      <button class="btn-nuvem-home" onclick="abrirModalNuvem()"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.3 4 4 0 0 1 17.5 18Z"/></svg>NUVEM</button>
+    </div>
     <div class="home-oi" id="home-oi">Olá</div>
     <div class="home-data" id="home-data"></div>
 
@@ -1540,11 +1606,9 @@ input,textarea,select{font-family:var(--f-txt)}
   <div id="pdf-overlay-content"></div>
 </div>
 
-<!-- Botão flutuante Nuvem -->
-<button class="btn-nuvem-float" onclick="abrirModalNuvem()"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.3 4 4 0 0 1 17.5 18Z"/></svg>NUVEM</button>
 
 <!-- Modal Nuvem -->
-<div id="modal-colab" class="modal-nuvem-bg" style="z-index:10000" onclick="if(event.target===this)fecharModalColab()">
+<div id="modal-colab" class="modal-nuvem-bg" style="z-index:10000" onclick="if(event.target===this)fecharModalColabFora()">
   <div class="modal-nuvem-box" id="modal-colab-box"></div>
 </div>
 <div id="modal-nuvem" class="modal-nuvem-bg" onclick="if(event.target===this)fecharModalNuvem()">
@@ -1604,6 +1668,24 @@ input,textarea,select{font-family:var(--f-txt)}
     <button class="ger-cancel" onclick="fotoVertManter()">Manter esta foto</button>
   </div>
 </div>
+<div id="pergunta" hidden onclick="if(event.target===this)this.hidden=true">
+  <div class="ger-caixa" role="alertdialog" aria-modal="true" aria-labelledby="pg-tit">
+    <div class="ger-tit" id="pg-tit"></div>
+    <div class="fv-txt" id="pg-txt"></div>
+    <button class="ger-op" id="pg-sim"></button>
+    <button class="ger-cancel" onclick="document.getElementById('pergunta').hidden=true">Cancelar</button>
+  </div>
+</div>
+<div id="mais-menu" hidden onclick="if(event.target===this)fecharMais()">
+  <div class="ger-caixa" role="dialog" aria-modal="true" aria-label="Mais opções">
+    <div class="ger-tit">Mais opções</div>
+    <button class="ger-op sec" onclick="fecharMais();abrirHome()">Voltar à tela inicial</button>
+    <button class="ger-op sec" onclick="fecharMais();exportarRascunho()">Guardar o rascunho em um arquivo</button>
+    <button class="ger-op sec" onclick="fecharMais();document.getElementById('rascunho-input').click()">Abrir um rascunho guardado em arquivo</button>
+    <button class="ger-op sec perigo" onclick="fecharMais();limparFormulario()">Limpar o formulário deste aparelho</button>
+    <button class="ger-cancel" onclick="fecharMais()">Fechar</button>
+  </div>
+</div>
 <div id="ger-menu" hidden onclick="if(event.target===this)fecharGerar()">
   <div class="ger-caixa" role="dialog" aria-modal="true" aria-label="O que você quer gerar?">
     <div class="ger-tit">O que você quer gerar?</div>
@@ -1621,13 +1703,15 @@ const D={};
 const fotos=[];
 let fotoCount=0;
 const STORAGE_KEY='dor360_rascunho_v1';
+/* a caixa de texto do "OUTRO" ganha um id: assim entra no rascunho e na visita em equipe */
+document.querySelectorAll('.other-input').forEach(b=>{const i=b.querySelector('input');if(i&&!i.id)i.id=b.id+'-txt';});
 
 /* ── Persistência: captura e restaura o estado completo do formulário ── */
 function capturarEstadoCompleto(){
   collectText();
   const camposTexto={};
   document.querySelectorAll('input[type="text"],input[type="number"],input[type="date"],textarea').forEach(el=>{
-    if(el.id)camposTexto[el.id]=el.value;
+    if(el.id&&!el.closest('#modal-nuvem,#modal-colab,#tela-acesso'))camposTexto[el.id]=el.value;   /* busca da nuvem e login não fazem parte do relatório */
   });
   const chipsSelecionados=[...document.querySelectorAll('.chip.sel,.mchip.sel')].map(c=>({g:c.dataset.g,texto:c.textContent.trim()}));
   return {
@@ -1690,6 +1774,8 @@ function aplicarEstadoCompleto(estado){
           else if(el.tagName==='TEXTAREA')autoResizeTextarea(el);
         });
       }
+      /* rascunho antigo guardava o texto do "OUTRO" só nos dados: devolve para a caixa */
+      document.querySelectorAll('.other-input').forEach(box=>{const i=box.querySelector('input[type="text"]');if(i&&!i.value&&estado.D&&estado.D[box.id])i.value=estado.D[box.id];});
       if(estado.fotos&&estado.fotos.length){
         fotos.length=0;
         estado.fotos.forEach(f=>{fotos.push({id:++fotoCount,label:f.label,dataUrl:f.dataUrl});});
@@ -1719,22 +1805,145 @@ function aplicarEstadoCompleto(estado){
     return false;
   }
 }
-function salvarRascunhoAutomatico(){
+/* ── Fotos no banco do navegador ──
+   As fotos ficam no IndexedDB, que comporta centenas delas. O rascunho (textos e botões)
+   continua no armazenamento simples e guarda só a chave de cada foto. Enquanto uma foto
+   não está confirmada no banco, ela segue junto do rascunho, como sempre foi. */
+const FOTO_BANCO='dor360_fotos',FOTO_LOJA='fotos';
+var _fotosNoBanco=new Set(),_fotosIndo=new Set(),_fotosOrfas=[],_bancoFalhas=0,_restaurando=false;
+function fotoBanco(modo,acao){
+  return new Promise((ok,erro)=>{
+    let req;
+    try{req=indexedDB.open(FOTO_BANCO,1);}catch(e){erro(e);return;}
+    req.onupgradeneeded=()=>{req.result.createObjectStore(FOTO_LOJA);};
+    req.onerror=()=>erro(req.error||new Error('banco indisponível'));
+    req.onblocked=()=>erro(new Error('banco ocupado'));
+    req.onsuccess=()=>{
+      const db=req.result;
+      try{
+        const tx=db.transaction(FOTO_LOJA,modo),saida=acao(tx.objectStore(FOTO_LOJA));
+        tx.oncomplete=()=>{db.close();ok(saida);};
+        tx.onerror=tx.onabort=()=>{db.close();erro(tx.error||new Error('falha no banco'));};
+      }catch(e){db.close();erro(e);}
+    };
+  });
+}
+function fotosLer(chaves){
+  const out={};
+  return fotoBanco('readonly',st=>{chaves.forEach(k=>{const r=st.get(k);r.onsuccess=()=>{if(r.result)out[k]=r.result;};});return out;});
+}
+function fotosChaves(){
+  const out=[];
+  return fotoBanco('readonly',st=>{const r=st.getAllKeys();r.onsuccess=()=>{out.push(...r.result);};return out;});
+}
+function fotosGravar(lista){
+  if(!lista.length)return Promise.resolve();
+  return fotoBanco('readwrite',st=>{lista.forEach(f=>st.put(f.dataUrl,aprSig(f)));}).then(()=>{lista.forEach(f=>_fotosNoBanco.add(aprSig(f)));});
+}
+function fotosApagar(chaves){
+  if(!chaves.length)return Promise.resolve();
+  return fotoBanco('readwrite',st=>{chaves.forEach(k=>st.delete(k));}).then(()=>{chaves.forEach(k=>_fotosNoBanco.delete(k));});
+}
+/* guarda no banco as fotos que ainda não estão lá; ao terminar, salva o rascunho de novo, já mais leve */
+function fotosParaBanco(lista){
+  if(_bancoFalhas>=3)return;   /* banco indisponível neste aparelho: as fotos seguem junto do rascunho */
+  const falta=(lista||[]).filter(f=>f.dataUrl&&!_fotosNoBanco.has(aprSig(f))&&!_fotosIndo.has(aprSig(f)));
+  if(!falta.length)return;
+  falta.forEach(f=>_fotosIndo.add(aprSig(f)));
+  fotosGravar(falta).then(()=>{
+    _bancoFalhas=0;falta.forEach(f=>_fotosIndo.delete(aprSig(f)));
+    clearTimeout(_autoSaveTimer);_autoSaveTimer=setTimeout(salvarRascunhoAutomatico,300);
+  }).catch(err=>{
+    _bancoFalhas++;falta.forEach(f=>_fotosIndo.delete(aprSig(f)));
+    console.warn('Banco de fotos indisponível:',err);
+  });
+}
+/* o rascunho que vai para o armazenamento simples: foto confirmada no banco entra só com a chave */
+function estadoParaGuardar(estado,semOrfas){
+  const e=Object.assign({},estado);
+  e.fotos=(estado.fotos||[]).map(f=>{const k=aprSig(f);return _fotosNoBanco.has(k)?{label:f.label,k}:{label:f.label,dataUrl:f.dataUrl};});
+  if(!semOrfas)e.fotos=e.fotos.concat(_fotosOrfas);
+  return e;
+}
+/* devolve ao rascunho lido o conteúdo das fotos e apaga do banco o que nenhum rascunho usa mais */
+async function fotosDoBanco(estado){
+  const lista=(estado&&estado.fotos)||[],pedir=lista.filter(f=>!f.dataUrl&&f.k).map(f=>f.k);
+  let lidas={},chaves=null;
   try{
-    const estado=capturarEstadoCompleto();
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(estado));
+    const espera=new Promise((_,erro)=>setTimeout(()=>erro(new Error('o banco demorou a responder')),6000));
+    [lidas,chaves]=await Promise.race([Promise.all([fotosLer(pedir),fotosChaves()]),espera]);
+  }catch(err){console.warn('Banco de fotos indisponível:',err);}
+  _fotosOrfas=[];
+  if(estado)estado.fotos=lista.filter(f=>{
+    if(f.dataUrl)return true;
+    if(f.k&&lidas[f.k]){f.dataUrl=lidas[f.k];_fotosNoBanco.add(f.k);return true;}
+    if(f.k)_fotosOrfas.push({label:f.label,k:f.k});   /* não leu agora: a referência fica guardada para a próxima abertura */
+    return false;
+  });
+  if(chaves){
+    const usa=new Set(lista.map(f=>f.k).filter(Boolean));
+    fotosApagar(chaves.filter(k=>!usa.has(k))).catch(()=>{});
+  }
+}
+/* fotos removidas do relatório saem também do banco */
+function fotosSobras(estado){
+  const usa=new Set((estado.fotos||[]).map(aprSig));
+  const sobras=[..._fotosNoBanco].filter(k=>!usa.has(k));
+  if(sobras.length)fotosApagar(sobras).catch(()=>{});
+}
+function salvarRascunhoAutomatico(){
+  if(_restaurando)return;   /* o rascunho ainda está sendo reposto na tela */
+  let estado;
+  try{estado=capturarEstadoCompleto();}catch(err){console.warn(err);marcarSalvo(false);return;}
+  fotosParaBanco(estado.fotos);
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(estadoParaGuardar(estado)));
     marcarSalvo(true);
+    marcarMudanca(estado);
+    fotosSobras(estado);
   }catch(err){
     console.warn('Não foi possível salvar automaticamente (armazenamento cheio ou indisponível):',err);
     marcarSalvo(false);
   }
 }
+/* "há alteração ainda não levada à nuvem": só marca quando o conteúdo muda de fato */
+var _assinaturaSalva=null;
+function assinaturaDe(estado){
+  return JSON.stringify([estado.D,estado.camposTexto,estado.chipsSelecionados,(estado.fotos||[]).map(f=>aprSig(f)+'|'+(f.label||'')),estado.convidados]);
+}
+function marcarMudanca(estado){
+  const a=assinaturaDe(estado);
+  if(_assinaturaSalva!==null&&a!==_assinaturaSalva){
+    try{localStorage.setItem('dor360_sujo','1');localStorage.setItem('dor360_local_mtime',String(Date.now()));}catch(e){}
+  }
+  _assinaturaSalva=a;
+}
+/* acabou de salvar na nuvem ou de abrir da nuvem: o aparelho está igual à nuvem */
+function marcarEmDia(sujo){
+  try{if(sujo)localStorage.setItem('dor360_sujo','1');else localStorage.removeItem('dor360_sujo');}catch(e){}
+}
+function temMudancaLocal(){try{return localStorage.getItem('dor360_sujo')==='1';}catch(e){return false;}}
 /* mostra no topo a hora do último salvamento neste aparelho */
 function marcarSalvo(ok){
-  const el=document.getElementById('salvo-ind');if(!el)return;
-  el.classList.toggle('falha',!ok);
-  el.textContent=ok?'Salvo às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'Não foi possível salvar';
+  const el=document.getElementById('salvo-ind');
+  if(el){
+    el.classList.toggle('falha',!ok);
+    el.textContent=ok?'Salvo às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'Não foi possível salvar';
+  }
+  avisoArmazenamento(!ok);
 }
+/* aviso fixo enquanto o aparelho não consegue guardar o rascunho */
+function avisoArmazenamento(mostrar){
+  let b=document.getElementById('aviso-arm');
+  if(!mostrar){if(b)b.remove();return;}
+  if(b)return;
+  b=document.createElement('div');b.id='aviso-arm';b.setAttribute('role','alert');
+  const parte=typeof souParticipante==='function'&&souParticipante();
+  b.innerHTML='<b>ESTE APARELHO NÃO ESTÁ GUARDANDO O RASCUNHO</b><span>O que for preenchido agora pode se perder ao fechar o app. '+(parte?'Envie a sua parte':'Salve na nuvem')+' para garantir.</span>'+
+    '<button type="button" onclick="avisoArmSalvar()">'+(parte?'ENVIAR MINHA PARTE':'SALVAR NA NUVEM')+'</button>';
+  document.body.appendChild(b);
+}
+function avisoArmSalvar(){if(souParticipante())salvarParteNuvem();else colabSalvarDono();}
 function carregarRascunhoSalvo(){
   try{
     const raw=localStorage.getItem(STORAGE_KEY);
@@ -1774,7 +1983,7 @@ async function exportarRascunho(){
     setTimeout(()=>URL.revokeObjectURL(url),10000);
   }catch(err){
     console.error('Erro ao exportar rascunho:',err);
-    alert('Não foi possível exportar o rascunho. Erro: '+(err.message||err));
+    colabAviso('Não foi possível guardar o rascunho em arquivo.');
   }
 }
 function importarRascunho(file){
@@ -1783,10 +1992,10 @@ function importarRascunho(file){
     try{
       const estado=JSON.parse(ev.target.result);
       const ok=aplicarEstadoCompleto(estado);
-      if(ok)alert('Rascunho importado com sucesso! Revise as seções para conferir.');
-      else alert('Não foi possível ler este arquivo de rascunho.');
+      if(ok){colabAviso('Rascunho aberto. Confira as seções.');setTimeout(()=>{try{salvarRascunhoAutomatico();montarHome();}catch(e){}},600);}
+      else colabAviso('Não foi possível ler este arquivo de rascunho.');
     }catch(err){
-      alert('Arquivo inválido. Selecione um arquivo de rascunho gerado pelo D\'OR 360.');
+      colabAviso('Arquivo inválido. Escolha um rascunho guardado pelo D\'OR 360.');
     }
   };
   reader.readAsText(file);
@@ -1963,7 +2172,11 @@ function copiarAcabamentos(p){
   ['piso','parede','forro'].forEach(t=>['tipo','cond','aprov'].forEach(x=>pares.push([`ac-p${p-1}-${t}-${x}`,`ac-p${p}-${t}-${x}`])));
   const vazio=v=>v==null||v===''||(Array.isArray(v)&&!v.length);
   if(pares.every(([de])=>vazio(D[de]))){toastApp(`O pavimento ${p-1} ainda não tem acabamentos marcados.`);return;}
-  if(pares.some(([,para])=>!vazio(D[para]))&&!confirm(`Este pavimento já tem acabamentos marcados. Trocar pelos do pavimento ${p-1}?`))return;
+  if(pares.some(([,para])=>!vazio(D[para]))&&!copiarAcabamentos.sim){
+    perguntar({titulo:'Trocar os acabamentos deste pavimento?',texto:`Este pavimento já tem acabamentos marcados. Eles serão trocados pelos do pavimento ${p-1}.`,sim:'Trocar',
+      aoSim:()=>{copiarAcabamentos.sim=true;try{copiarAcabamentos(p);}finally{copiarAcabamentos.sim=false;}}});
+    return;
+  }
   pares.forEach(([de,para])=>{const v=D[de];D[para]=Array.isArray(v)?v.slice():v;});
   _pavAberto=p;
   rebuildPavSection();
@@ -2040,12 +2253,13 @@ function abrirSeletorFoto(mode){
         if(window._fotoPrefixo&&typeof toastApp==='function')toastApp('Foto guardada — '+window._fotoPrefixo.replace(' — ',''));
       }catch(err){
         console.error('Erro ao processar foto:',err);
-        if(typeof toastApp==='function')toastApp('Não foi possível processar uma das fotos — tente de novo.');else alert('Não foi possível processar uma das fotos.');
+        toastApp('Não foi possível processar uma das fotos. Tente de novo.');
       }
     }
     inp.value='';
     const prefixo=window._fotoPrefixo;
     window._fotoPrefixo=null;
+    salvarRascunhoAutomatico();
     if(fotoVertPendentes.length)fotoVertAvisar(mode,prefixo);
   };
   inp.click();
@@ -2102,7 +2316,7 @@ function setFotoLabel(i,lb,el){
     body.querySelector('input').value=lb;
   }
 }
-function removeFoto(i){fotos.splice(i,1);renderFotos();}
+function removeFoto(i){fotos.splice(i,1);renderFotos();salvarRascunhoAutomatico();}
 
 /* ── Texto ── */
 const TEXT_IDS=['nome','endereco','data-visita','responsavel','ref-hosp','dist-hosp','via','area','obs-fisico','area-permeavel','recuos','cobertura','piso-externo','fachada','obstaculos','estrutura-piso','est-vigas-pilares','piso-elevado-info','obs-estrutura','rampa-norma','rampa-veiculos','escada-dims','elevador-info','obs-acessos','vagas-info','amb-nao-info','percurso-amb','obs-vagas','el-medidores','el-bitola','el-protecao','el-gerador-pot','el-tanque-diesel','obs-eletrica','hi-reserv-info','hi-hidrometro-num','obs-hidro','gas-tipos','gas-central-local','obs-gases','obs-hvac','ci-portas-dim','obs-incendio','ap-residuos-info','ap-dml-local','ap-copa-local','ap-vestiario-local','ap-tecnica-info','obs-apoio','obs-norm','obs-cond','positivos','negativos','imped-manual','just-cx','capacidade','prog-viavel','parecer-final'];
@@ -2114,11 +2328,9 @@ function collectText(){
     if(condParent&&condParent.style.display==='none'){D[id]='';return;}
     if(el.value)D[id]=el.value.toUpperCase();else D[id]='';
   });
-  ['tipo-eas-other','tipo-via-other','contexto-other','pilares-other','vigas-other','vedint-other','vedext-other','hv-tipo-other','el-tensao-other'].forEach(id=>{
-    const box=document.getElementById(id);if(!box)return;
-    const inp=box.querySelector('input');if(!inp)return;
-    if(!box.classList.contains('show')){D[id]='';return;}
-    if(inp.value)D[id]=inp.value.toUpperCase();
+  document.querySelectorAll('.other-input').forEach(box=>{
+    const inp=box.querySelector('input[type="text"]');if(!inp)return;
+    D[box.id]=box.classList.contains('show')&&inp.value?inp.value.toUpperCase():'';
   });
   const n=getPavCount()||1;
   for(let i=1;i<=n;i++){
@@ -2620,26 +2832,23 @@ function aprNomeProprio(t){
   return t.split(/\s+/).map((w,i)=>i&&/^(de|da|do|das|dos|e)$/i.test(w)?w.toLowerCase():w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()).join(' ');
 }
 function aprRascunhoResumo(){
-  const R=D,n=getPavCount(),nomes=getPavNames();
-  const tipos={'IMÓVEL DE RUA':'um imóvel de rua','IMÓVEL MONOUSUÁRIO':'um imóvel monousuário','LAJE CORPORATIVA':'uma laje corporativa','LOJA EM MALL':'uma loja em shopping','SALAS':'um conjunto de salas'};
-  let s='Trata-se de '+(tipos[aprLista(R['contexto'])[0]]||'um imóvel');
-  if(R['area'])s+=' de '+pdfMilhar(R['area'])+' m²';
-  if(n>1)s+=', distribuído em '+n+' pavimentos'+(nomes.every(x=>/^PAVIMENTO \d+$/.test(x))?'':' ('+nomes.map(aprMin).join(', ')+')');
-  const hosp=aprNomeProprio(aprCru('ref-hosp')),dist=aprCru('dist-hosp').replace(/(\d)\s*(km|m)\b/i,(x,n,u)=>n+' '+u.toLowerCase());
-  if(hosp&&dist)s+=', a '+dist+' do '+hosp;
-  const partes=[s+'.'];
-  const est={'NOVO / SEM USO':'O imóvel é novo ou está sem uso.','BOM ESTADO':'O imóvel está em bom estado de conservação.','DESGASTADO':'O imóvel apresenta desgaste e precisa de manutenção.','DEGRADADO':'O imóvel está degradado.'}[R['estado']];
-  if(est)partes.push(est);
-  const eas=aprLista(R['tipo-eas']).filter(x=>x!=='OUTRO');
-  if(R['tipo-eas-other'])eas.push(R['tipo-eas-other']);
-  if(eas.length)partes.push('O uso pretendido é '+eas.join(', ')+'.');
-  if(grauVisita(R['intervencao']))partes.push('O grau de intervenção estimado é '+aprMin(grauVisita(R['intervencao']))+'.');
+  const R=D,partes=[];
+  /* área, pavimentos, distância e grau de intervenção já estão nos cartões do slide: o texto diz o resto */
+  const tipos={'IMÓVEL DE RUA':'Imóvel de rua','IMÓVEL MONOUSUÁRIO':'Imóvel monousuário','LAJE CORPORATIVA':'Laje corporativa','LOJA EM MALL':'Loja em shopping','SALAS':'Conjunto de salas'};
+  const est={'NOVO / SEM USO':'novo ou sem uso','BOM ESTADO':'em bom estado de conservação','DESGASTADO':'desgastado, com necessidade de manutenção','DEGRADADO':'degradado'}[R['estado']];
+  partes.push((tipos[aprLista(R['contexto'])[0]]||'Imóvel')+(est?', '+est:'')+'.');
+  const prog=aprCru('capacidade').split(/\n+/).map(x=>x.replace(/^[\s•\-–·*]+/,'').trim()).filter(Boolean).join(', ');
+  const cabe={'SIM':'A área comporta o programa pretendido','PARCIAL':'A área comporta só parte do programa pretendido','NÃO':'A área não comporta o programa pretendido'}[R['area-programa']];
+  if(cabe)partes.push(cabe+(prog?': '+aprMin(prog):'')+'.');
+  else if(prog)partes.push('Programa pretendido: '+aprMin(prog)+'.');
   const just=aprCru('just-cx').replace(/^[\s\-–—•·:;,.]+/,'');
   const frase=(just.match(/^[\s\S]*?[.!?](?=\s|$)/)||[just])[0].replace(/[.\s]*$/,'').trim();
-  if(frase.split(/\s+/).length>=3&&frase.length<=240){
-    if(R['intervencao']&&/intervenç/i.test(frase))partes.pop();
-    partes.push(frase.charAt(0).toUpperCase()+frase.slice(1)+'.');
-  }
+  if(frase.split(/\s+/).length>=3&&frase.length<=240)partes.push(aprFraseLic(frase).replace(/[.\s]*$/,'')+'.');
+  /* a favor e contra: o primeiro ponto positivo da equipe e o primeiro impedimento (ou o primeiro ponto negativo) */
+  const primeira=v=>{const l=String(v||'').split(/\n+/).map(x=>x.replace(/^[\s•\-–·*]+/,'').trim()).filter(Boolean)[0]||'';return aprFraseLic((l.match(/^[\s\S]*?[.!?](?=\s|$)/)||[l])[0]).replace(/[.\s]*$/,'').slice(0,200);};
+  const favor=primeira(aprCru('positivos')),imp=impedAtivosVisita()[0],contra=imp?aprFraseLic(imp.msg).replace(/[.\s]*$/,''):primeira(aprCru('negativos'));
+  if(favor)partes.push('A favor: '+favor.charAt(0).toLowerCase()+favor.slice(1)+'.');
+  if(contra)partes.push('Contra: '+contra.charAt(0).toLowerCase()+contra.slice(1)+'.');
   return partes.join(' ');
 }
 function aprRascunhoAcessos(){
@@ -2858,11 +3067,11 @@ function aprAvisoConferir(){
 }
 /* cartão "Textos com o Copilot", igual na visita e na RM */
 function aprCartaoCopilot(oque){
-  return `<section class="apr-card apr-copilot"><div class="apr-card-h">Textos com o Copilot<span>Opcional</span></div><div class="apr-card-b">
-    <div class="apr-hint">${oque} Cada pessoa usa a própria licença do Copilot da Rede D'Or. Os números e o layout continuam por conta do app.</div>
-    <div class="apr-passos"><button type="button" class="apr-b" data-acao="copiar-prompt">1 · Copiar pedido para o Copilot</button><a class="apr-b leve" href="${APR_COPILOT_URL}" target="_blank" rel="noopener">2 · Abrir o Copilot</a></div>
+  return `<section class="apr-card apr-copilot"><div class="apr-card-h">Textos com o Copilot<span>Recomendado</span></div><div class="apr-card-b">
+    <div class="apr-hint">${oque} Cada pessoa usa a própria licença do Copilot da Rede D'Or. Os números e o layout continuam por conta do app. Sem o Copilot, a apresentação sai com um texto básico, montado só com as anotações da equipe.</div>
+    <div class="apr-passos"><button type="button" class="apr-b forte" data-acao="copiar-prompt">1 · Copiar pedido para o Copilot</button><a class="apr-b leve" href="${APR_COPILOT_URL}" target="_blank" rel="noopener">2 · Abrir o Copilot</a></div>
     <div id="apr-prompt-box" hidden><div class="apr-hint">Não deu para copiar sozinho. Selecione todo o texto abaixo, copie e cole no Copilot.</div><textarea rows="6" readonly class="apr-livre"></textarea></div>
-    <div class="field"><label>3 · Cole aqui a resposta do Copilot</label><textarea data-resposta rows="3" class="apr-livre" placeholder="Cole a resposta inteira, do [RESUMO] até o [FIM]"></textarea><button type="button" class="apr-b apr-refaz" data-acao="aplicar-copilot" style="margin-top:6px">4 · Aplicar os textos do Copilot</button></div>
+    <div class="field"><label>3 · Cole aqui a resposta do Copilot</label><textarea data-resposta rows="3" class="apr-livre" placeholder="Cole a resposta inteira do Copilot, do começo ao fim"></textarea><button type="button" class="apr-b apr-refaz" data-acao="aplicar-copilot" style="margin-top:6px">4 · Aplicar os textos do Copilot</button></div>
     ${aprAvisoConferir()}
   </div></section>`;
 }
@@ -2952,7 +3161,7 @@ function aprEventos(){
     if(ac&&ac.dataset.acao==='aplicar-copilot'){
       const ta=corpo.querySelector('[data-resposta]');
       const feitos=aprAplicarResposta(ta?ta.value:'');
-      if(!feitos.length){toastApp('Não encontrei os marcadores da resposta, como [RESUMO]. Cole a resposta inteira do Copilot.');return;}
+      if(!feitos.length){toastApp('Não encontrei os blocos da resposta. Cole a resposta inteira do Copilot, do começo ao fim.');return;}
       aprSalvar();aprRender();toastApp('Textos do Copilot aplicados: '+feitos.join(', ')+'. '+((aprDados().conferir||[]).length?'Ele deixou um recado para conferir.':'Confira antes de gerar.'));return;
     }
     if(ac){const sug=ac.dataset.acao==='sugerir';a.fotos=sug?aprSugestao():[];a.ed.fotos=!sug;aprSalvar();aprAtualizaGrade();return;}
@@ -3035,192 +3244,195 @@ const APR_COPILOT_FONTE=`FONTE
 - Use somente o levantamento que está no fim desta mensagem. Não consulte e-mails, arquivos, reuniões, internet nem conversas anteriores.
 - Não invente nada: número, área, distância, norma, custo, prazo, causa ou conclusão. Se um dado não está no levantamento, deixe de fora, sem escrever "não informado".
 - Resposta "A VERIFICAR" quer dizer que a equipe ainda não confirmou. Nunca escreva como fato: escreva "a confirmar" (exemplo: "Habite-se a confirmar").`;
+/* o que pesa em cada tipo de unidade: só a linha da unidade desta visita entra no pedido */
+const APR_PESO_UNIDADE={
+  'CEMED':'CEMED (consultórios): lavatório em cada consultório, por isso pesam água e esgoto em todos os pavimentos; pesam também vagas e embarque e desembarque.',
+  'COLETA':'Coleta: lavatório nas salas de coleta; pesam acesso no nível da rua e abrigo de resíduos.',
+  'IMUNO':'Imuno (infusão de imunobiológicos): pesam ar-condicionado, água e esgoto, embarque e desembarque.',
+  'ONCOLOGIA':'Oncologia: a sala de aplicação de quimioterapia pede oxigênio, ar medicinal e energia de emergência (gerador); pesam também ar-condicionado, embarque e desembarque.',
+  'NEFROLOGIA':'Nefrologia: a hemodiálise pede sala de tratamento de água com reservatório próprio, oxigênio e energia de emergência (gerador); pesam caixa-d\'água e esgoto.',
+  'SADT':'SADT (exames de imagem): equipamento pesado e sensível, por isso pesam estrutura do piso, pé-direito, entrada de energia, gerador e ar-condicionado.'
+};
 function aprPromptCopilot(){
+  collectText();
   const a=aprDados(),pavs=aprPavs();
-  const marcasPav=pavs.map(nm=>`[PAVIMENTO: ${nm}]`).join('\n');
-  return `Você é arquiteto sênior de estabelecimentos de saúde da equipe de Projetos Especiais da Rede D'Or. Vai escrever os textos da apresentação de um imóvel que a equipe visitou. Quem lê é a diretoria corporativa, que não é da área de obras. Ela lê em poucos minutos e decide se segue com o imóvel. Seu papel é a leitura técnica: dizer o que cada fato significa para implantar a unidade pretendida. A decisão é da diretoria: não recomende nem desaconselhe o imóvel.
+  const marcasPav=pavs.map(nm=>`=== PAVIMENTO: ${nm} ===`).join('\n');
+  const tipos=aprLista(D['tipo-eas']).filter(t=>t!=='OUTRO').concat(D['tipo-eas-other']?[D['tipo-eas-other']]:[]);
+  const pesos=tipos.map(t=>APR_PESO_UNIDADE[t]).filter(Boolean).map(t=>'- '+t).join('\n')||'- Pese pelo programa pretendido escrito no levantamento.';
+  return `Você é arquiteto sênior de estabelecimentos de saúde da equipe de Projetos Especiais da Rede D'Or. Abaixo está o levantamento de uma visita técnica a um imóvel. Depois dele vem o pedido: escrever os textos da apresentação desse imóvel para a diretoria corporativa.
 
-A APRESENTAÇÃO RESPONDE QUATRO PERGUNTAS, NESTA ORDEM DE PESO
-1. Existe algo que pode impedir a implantação?
-2. O programa pretendido cabe inteiro, em parte ou não cabe?
-3. Quanta obra o imóvel pede?
-4. O que falta confirmar antes de decidir?
-Linha que não ajuda a responder nenhuma delas sai.
+Quem lê: diretores que conhecem hospital e não conhecem obra. Leem em poucos minutos e decidem se a Rede segue com o imóvel. Você faz a leitura técnica: diz o que cada fato muda para implantar a unidade pretendida. A decisão é deles: não recomende nem desaconselhe o imóvel.
 
-${APR_COPILOT_FONTE}
-- Leia o levantamento inteiro, inclusive as observações escritas pela equipe em cada seção. Muitas vezes o fato mais grave está numa observação, e não numa resposta SIM ou NÃO.
-- Os pontos positivos, os negativos e os impedimentos anotados pela equipe na seção 14 são de quem visitou. Todos entram, reescritos, antes dos que a sua análise encontrar.
-
-PASSO 1 · ACHE OS IMPEDIMENTOS POTENCIAIS (faça isso antes de tudo)
-Impedimento potencial é o fato que, sozinho, pode tornar a implantação impossível ou deixá-la dependente de uma decisão de terceiros com resultado incerto. Procure em todas as seções. Os casos que mais aparecem:
-- uso de saúde não permitido pelo zoneamento;
-- desapropriação, alargamento ou melhoramento viário que atinge o terreno ou a edificação;
-- faixa não edificável, recuo obrigatório ou limite de altura que tira área do programa;
-- imóvel tombado ou em área de proteção do patrimônio;
-- convenção de condomínio ou contrato que proíbe uso de saúde ou a obra necessária;
-- construção irregular ou área sem aprovação que impede obter Habite-se para o uso de saúde;
-- pé-direito abaixo de 2,50 m em área de atendimento;
-- área que não comporta o programa;
-- pavimento de atendimento sem como chegar acesso para PcD;
-- estrutura com dano que o levantamento descreve.
-Regras:
-- Toda linha "Impedimento potencial" do levantamento já foi marcada pela equipe e entra sempre.
-- O que você encontrar e não estiver numa linha "Impedimento potencial" vai para o bloco [IMPEDIMENTOS POTENCIAIS]. A equipe confirma antes de entrar nos slides.
-- Escreva o fato como o levantamento diz e o que pode acontecer. Não aumente nem diminua o risco. Se o levantamento só sugere, diga o que falta confirmar.
-- Coerência: todo impedimento (marcado ou encontrado) é a primeira linha dos pontos negativos e é o "Contra:" do resumo. Nunca deixe um bloco dizer que não há impedimento enquanto outro descreve um fato que impede.
-
-PASSO 2 · LEIA O LICENCIAMENTO COMO UM CONJUNTO
-Para cada documento, a pergunta é: ele serve para o uso de saúde pretendido?
-- Zoneamento: uso de saúde permitido, não permitido ou a confirmar.
-- Habite-se: emitido para outro uso (comercial, residencial, serviços em geral) não serve. A unidade precisa de Habite-se para uso de saúde. Diga isso com essas palavras.
-- Alvará de funcionamento: o de outra atividade ou de outro ocupante não serve. A unidade precisa do próprio.
-- AVCB: regular, vencido, inexistente ou a confirmar. Vencido ou inexistente pede regularização no Corpo de Bombeiros, que pode depender de obra (escadas, rota de fuga, sinalização).
-- Tombamento, convenção de condomínio e exigências do locador: diga o que restringem.
-- Vigilância Sanitária: só se o levantamento citar.
-O que trava vira impedimento (passo 1). O que só exige providência vai para o bloco [LICENCIAMENTO].
-
-PASSO 3 · ANALISE O RESTO (em silêncio, antes de escrever)
-1. Pese tudo em relação ao uso pretendido (tipo de unidade e programa).
-2. Classifique cada fato: ajuda (existe e dá para aproveitar); obra (precisa fazer ou refazer); trava (depende de aprovação de terceiros); limite (restringe o uso de um pavimento ou do imóvel); pendência (está "A VERIFICAR").
-3. Cruze as seções:
-- pavimentos com elevador, rampa e acessibilidade: quais ficam sem acesso para PcD;
-- área total e por pavimento, "A área comporta o programa?", programa pretendido e viável: o programa cabe inteiro, em parte ou muda;
-- vagas existentes e exigidas, embarque e ambulância;
-- escadas, portas e rota de fuga com a situação no Corpo de Bombeiros;
-- cada instalação: existe e aproveita, existe e precisa refazer, não existe ou a confirmar;
-- áreas de apoio que não existem (abrigo de resíduos, depósito de limpeza, copa, vestiários, área técnica): precisam ser criadas;
-- árvore ou poste no acesso: trava, porque depende da prefeitura ou da concessionária de energia.
-4. Ordene pelo peso: impedimento potencial, trava, limite, obra, pendência.
-
-O QUE PESA EM CADA TIPO DE UNIDADE (use para dar peso e para dizer o efeito quando um item não existe)
-- Qualquer unidade de saúde: acesso para pessoa com deficiência em todo pavimento com atendimento; rota de fuga e AVCB em dia; zoneamento, Habite-se e alvará para uso de saúde; caixa-d'água; abrigo de resíduos e depósito de limpeza.
-- CEMED (consultórios): lavatório em cada consultório, por isso pesam água e esgoto em todos os pavimentos; pesam também vagas e embarque e desembarque.
-- Coleta: lavatório nas salas de coleta; pesam acesso no nível da rua e abrigo de resíduos.
-- Imuno (infusão de imunobiológicos): pesam ar-condicionado, água e esgoto, embarque e desembarque.
-- Oncologia: a sala de aplicação de quimioterapia pede oxigênio, ar medicinal e energia de emergência (gerador); pesam também ar-condicionado, embarque e desembarque.
-- Nefrologia: a hemodiálise pede sala de tratamento de água com reservatório próprio, oxigênio e energia de emergência (gerador); pesam caixa-d'água e esgoto.
-- SADT (exames de imagem): equipamento pesado e sensível, por isso pesam estrutura do piso, pé-direito, entrada de energia, gerador e ar-condicionado.
-- Se o tipo de unidade não estiver nesta lista, pese pelo programa escrito no levantamento. Nunca escreva que um item é dispensável.
-
-ANÁLISE NÃO É INVENÇÃO
-- Análise é ligar dois fatos do levantamento ou dizer o efeito direto de um fato. Invenção é criar número, medida, norma, custo, prazo ou causa: nunca faça.
-- O efeito só pode ser de quatro tipos: depende de aprovação de quem; precisa de qual obra; limita qual uso; falta confirmar o quê. Se não for direto e certo, fique só com o fato.
-- Frase vaga não é análise: "possíveis restrições", "precisa ser avaliado", "requer atenção", "pode impactar", "obras extensas", "boa localização".
-- "Existe" não é "dá para aproveitar". Só diga que aproveita quando o levantamento disser.
-- Item que não existe só "precisa ser instalado" quando a lista acima ou o levantamento disser que esta unidade precisa dele. Senão, diga só que não existe.
-- Não faça conta: nada de diferença, soma ou porcentagem que não esteja no levantamento.
-
-LINGUAGEM DE SLIDE PARA A DIRETORIA
-- Cada linha é um tópico de slide, lido em poucos segundos. Uma ideia por linha. Se a linha pede ponto e vírgula, são duas linhas, ou corte a menos importante.
-- Em acessibilidade, pavimentos, infraestrutura, licenciamento e impedimentos, comece pelo assunto, em uma a quatro palavras, e dois-pontos. Nos pontos positivos e negativos, comece pelo fato.
-- Verbo curto no presente: tem, não tem, atende, precisa, depende, impede. Nunca "encontra-se", "apresenta", "trata-se de", "possui necessidade de", nem gerúndio ("exigindo", "permitindo", "favorecendo").
-- Corte enchimento ("existente", "atualmente", "considerado", "aparentemente") e detalhe que só interessa à obra (bitola de cabo, tensão elétrica, medidor, disjuntor, material de corrimão).
-- Palavra comum no lugar do jargão: "para-raios" (não SPDA), "ar-condicionado" (não HVAC), "caixa-d'água" (não reservatório). Podem ficar as siglas que a diretoria conhece: AVCB, Habite-se, VISA, PcD, CEMED, SADT, EVTL.
-- Escreva "acesso para PcD", nunca "acesso acessível"; "do pavimento superior", nunca só "superiores".
-- Fato que vale para todos os pavimentos entra uma vez, no primeiro, terminando com "em todos os pavimentos".
-- Em todo bloco, o que mais pesa para a decisão vem primeiro.
-- Cada fato aparece em um bloco só. Rampa, elevador, escadas e vagas ficam em acessibilidade. Documentos ficam em licenciamento. Não repita em pavimento nem em infraestrutura. Os pontos positivos e negativos fecham a apresentação: podem retomar os fatos que mais pesam, em poucas palavras, sem repetir a mesma frase.
-
-${APR_COPILOT_ESTILO}
-
-LINHA FRACA E LINHA BOA (mostram o jeito; não copie o conteúdo)
-Levantamento: "ELEVADORES: NÃO. NÚMERO DE PAVIMENTOS: 2."
-Fraca: Não possui elevador.
-Boa: Sem elevador: pavimento superior sem acesso para PcD até instalar elevador ou plataforma de elevação.
-Levantamento: "ESTADO DE CONSERVAÇÃO: DESGASTADO. ACABAMENTOS APROVEITÁVEIS?: NÃO."
-Fraca: Encontra-se desgastado, com necessidade de recuperação de acabamentos, exigindo obra.
-Boa: Acabamentos desgastados: precisam ser refeitos.
-Levantamento: "SITUAÇÃO REGULAR PERANTE O CORPO DE BOMBEIROS?: NÃO. LARGURA DA ESCADA ≥ 1,10 m?: NÃO."
-Fraca: Bombeiros irregular e escada estreita.
-Boa: AVCB: sem AVCB e escada abaixo de 1,10 m, regularizar nos Bombeiros depende de obra.
-Levantamento: "POSSUI HABITE-SE?: SIM. PENDÊNCIAS: HABITE-SE PARA ATIVIDADES COMERCIAIS EM GERAL."
-Fraca: Possui Habite-se.
-Boa: Habite-se: emitido para uso comercial, precisa de Habite-se para uso de saúde.
-Levantamento: "POSITIVOS: ... NEGATIVOS: CONFORME MATRÍCULA, HÁ REGISTRO DE DESAPROPRIAÇÃO DE PARTE DO TERRENO, QUE PODE EXIGIR DEMOLIÇÃO PARCIAL."
-Fraca: Desapropriação pode trazer impactos.
-Boa, em [IMPEDIMENTOS POTENCIAIS]: Desapropriação de parte do terreno: registrada na matrícula, pode exigir demolição parcial da edificação.
-Levantamento: "RAMPA DE ACESSO: SIM, INCLINAÇÃO ACIMA DE 8,33%. ELEVADOR: SIM, ATENDE TODOS OS PAVIMENTOS, FUNCIONAMENTO A VERIFICAR."
-Fraca: Acesso principal pela rua, com rampa acima de 8,33%; precisa ser adequada para acesso de pessoas com deficiência, e elevador atende todos os pavimentos.
-Boa (duas linhas):
-Acesso principal: rampa acima de 8,33%, precisa ser refeita para PcD.
-Elevador: atende todos os pavimentos, funcionamento a confirmar.
-
-MODELO DE RESPOSTA (outro imóvel, uma oncologia fictícia; mostra o tamanho e o jeito de cada linha, nunca copie o conteúdo)
-[RESUMO]
-Loja térrea em centro comercial, vazia desde a saída de uma agência bancária. Estado regular, com troca da instalação elétrica e do ar-condicionado. O programa de 8 poltronas de infusão cabe na área. A favor: acesso no nível da rua e planta livre. Contra: uso de saúde a confirmar no zoneamento.
-[ACESSIBILIDADE E VAGAS]
-Acesso principal: no nível da rua, atende PcD.
-Vagas: só as do centro comercial, sem vaga própria.
-Embarque e desembarque: não existe, depende do centro comercial.
-[PAVIMENTO: TÉRREO]
-Área: 420 m². Pé-direito: 3,20 m.
-Piso e forro em estado ruim: precisam ser trocados.
-Sem divisórias: planta livre para o programa.
-[INFRAESTRUTURA]
-Energia elétrica: [FALTA] gerador de emergência: necessário para a quimioterapia; [EXISTE] entrada de energia própria do imóvel, aproveitável.
-Gases medicinais: [FALTA] oxigênio e ar medicinal precisam ser instalados.
-[LICENCIAMENTO]
-Zoneamento: uso de saúde a confirmar na prefeitura.
-Habite-se: emitido para uso comercial, precisa de Habite-se para uso de saúde.
-Condomínio: convenção exige aprovação da assembleia para obra na fachada.
-[IMPEDIMENTOS POTENCIAIS]
-Nenhum
-[PONTOS POSITIVOS]
-Acesso no nível da rua, sem obra de acessibilidade.
-Programa inteiro cabe na área.
-[PONTOS NEGATIVOS]
-Impedimento potencial: uso de saúde a confirmar no zoneamento, depende da prefeitura.
-Sem gerador: quimioterapia depende de instalar um.
-Gases medicinais precisam ser instalados.
-Habite-se comercial: precisa de Habite-se para uso de saúde.
-A confirmar antes da decisão: zoneamento e embarque e desembarque.
-
-O QUE VAI EM CADA BLOCO
-[RESUMO]: exatamente 5 frases curtas, até 480 caracteres no total, nesta ordem e nada além delas: (1) o que é o imóvel e como é usado hoje (tipo de ocupação, uso atual); (2) estado de conservação e o tipo de obra que mais pesa; (3) se o programa cabe inteiro, em parte ou não cabe; (4) "A favor:" com o fato que mais pesa a favor, em até 10 palavras; (5) "Contra:" com o fato que mais pesa contra, em até 10 palavras. Se houver impedimento potencial, ele é o "Contra:". Em "A favor" e "Contra" vai o fato concreto, nunca adjetivo vago. Não repita área, número de pavimentos, distância nem grau de intervenção: eles já estão nos cartões do slide. Pendências não entram no resumo.
-[ACESSIBILIDADE E VAGAS]: até 5 linhas de até 15 palavras: acesso principal; elevador e pavimentos sem acesso; escadas e rota de fuga; vagas existentes e exigidas, só quando os dois números estiverem no levantamento; embarque, desembarque e ambulância.
-[PAVIMENTO: nome]: um bloco para cada pavimento do formato abaixo, com o nome exatamente igual. Primeira linha: "Área: X m². Pé-direito: Y m." (só com os dados que existirem). Depois, até 3 linhas de até 12 palavras: acabamentos e se aproveitam; o que limita o uso do pavimento; o que precisa ser feito.
-[INFRAESTRUTURA]: uma linha de até 40 palavras para cada tema com informação, começando pelo nome do tema e dois-pontos, nesta ordem: Estrutura; Energia elétrica; Água e esgoto; Ar-condicionado; Gases medicinais; Combate a incêndio. Licenciamento não entra aqui. Depois dos dois-pontos, cada parte com a sua situação entre colchetes na frente, uma destas cinco: [EXISTE] existe e aproveita; [ADEQUAR] existe, mas precisa de obra; [FALTA] não existe e precisa ser implantado; [A VERIFICAR] o levantamento não permite afirmar; [NÃO SE APLICA] o programa pretendido não usa. Cada parte é uma frase completa que se explica sozinha, com o nome do item e o efeito (exemplo: "[FALTA] gerador: não existe no imóvel"). Partes do mesmo tema separadas por ponto e vírgula, da mais grave para a menos grave.
-[LICENCIAMENTO]: vai para o quadro "Pendências e restrições" do slide de licenciamento, ao lado das etiquetas de cada documento. Até 5 linhas de até 22 palavras, uma por documento ou restrição que pede providência, começando pelo nome e dois-pontos, nesta ordem: Zoneamento; Habite-se; Alvará de funcionamento; AVCB; Tombamento; Condomínio e locador; Vigilância Sanitária. Diga a situação e o que falta para o uso de saúde. Documento em dia e sem restrição não entra, porque a etiqueta do slide já mostra. Impedimento não entra aqui: vai no bloco seguinte.
-[IMPEDIMENTOS POTENCIAIS]: só os que você encontrou e que não estão numa linha "Impedimento potencial" do levantamento. Até 3 linhas de até 25 palavras: nome curto do impedimento, dois-pontos, o fato como o levantamento diz e o que pode acontecer. Se não houver, escreva só "Nenhum".
-[PONTOS POSITIVOS]: até 5 linhas de até 12 palavras, do mais forte ao mais fraco. Primeiro os da seção 14. Depois o que a análise encontrar que reduz obra, licenciamento ou risco para o uso pretendido, com o motivo na própria linha. Característica solta que a equipe não anotou (área, "imóvel novo", localização sem motivo) não é ponto positivo.
-[PONTOS NEGATIVOS]: no máximo 6 linhas. Conte antes de enviar. Primeiro cada impedimento potencial, marcado ou encontrado, numa linha de até 18 palavras que começa com "Impedimento potencial:" e traz a medida ou o registro que o levantamento cita. Depois travas, limites e obras, até 12 palavras cada, com o fato e o efeito, um assunto por linha. Se passar de 6, junte assuntos parecidos ou corte o menos grave, que já aparece nos outros blocos. A última linha é sempre "A confirmar antes da decisão:" com as pendências numa lista curta.
-[CONFERIR COM A EQUIPE]: recado para a equipe, que não vai para os slides. Até 3 linhas, só com erro do próprio levantamento: dois dados que se contradizem (exemplo: Habite-se marcado como compatível com uso de saúde e pendência dizendo que ele é comercial), número com cara de erro de digitação, medida ambígua que muda a leitura ou resposta essencial em branco. Nada de tarefa, dúvida de projeto ou próximo passo. Se não houver, escreva "Nada a conferir".
-
-REVISÃO FINAL
-Depois de escrever, releia linha por linha, corrija e envie só a versão corrigida, sem comentar a revisão.
-- Cada linha tem origem no levantamento e cada número está com o mesmo valor. Linha sem origem sai.
-- Nada "A VERIFICAR" virou fato. Efeito vago ou incerto foi cortado e ficou só o fato.
-- Releia as observações de todas as seções: nenhum fato que pode impedir ficou de fora de [IMPEDIMENTOS POTENCIAIS] ou dos pontos negativos.
-- Os impedimentos estão no "Contra:" do resumo e no topo dos pontos negativos, e nenhum bloco diz o contrário.
-- Habite-se ou alvará de outro uso aparecem como não servindo para o uso de saúde.
-- Todo ponto anotado na seção 14 aparece.
-- Contagem: resumo com 5 frases; acessibilidade até 5 linhas; cada pavimento até 4 linhas; licenciamento até 5; impedimentos até 3; positivos até 5; negativos até 6.
-- Não há parecer de viabilidade, recomendação, custo, prazo nem conta nova.
-- Nenhum bloco virou parágrafo. Nenhuma linha passa do limite nem tem gerúndio, "encontra-se" ou "apresenta".
-- Alguém que não é engenheiro entende cada linha, e os marcadores estão exatamente como no formato.
-
-FORMATO DA RESPOSTA
-Responda só com os blocos abaixo, com os marcadores entre colchetes exatamente como estão e um item por linha. Cada marcador fica sozinho na linha e o texto do bloco começa na linha de baixo. Nada antes do primeiro marcador nem depois de [FIM]. Nunca escreva um bloco como parágrafo corrido: o aplicativo transforma cada linha num tópico do slide, então cada item termina com quebra de linha. Sem negrito, tabela, título ou emoji.
-
-[RESUMO]
-[ACESSIBILIDADE E VAGAS]
-${marcasPav}
-[INFRAESTRUTURA]
-[LICENCIAMENTO]
-[IMPEDIMENTOS POTENCIAIS]
-[PONTOS POSITIVOS]
-[PONTOS NEGATIVOS]
-[CONFERIR COM A EQUIPE]
-[FIM]
-
-DADOS DO IMÓVEL
+═══ LEVANTAMENTO DA VISITA ═══
 Imóvel: ${a.titulo||aprCru('nome')||'—'}
 Endereço: ${aprCru('endereco')||'—'}
-Programa proposto: ${aprCru('capacidade')||'—'}
+Unidade pretendida: ${tipos.join(', ')||'—'}
+Programa pretendido: ${aprCru('capacidade')||'—'}
 Programa viável: ${aprCru('prog-viavel')||'—'}
 
-LEVANTAMENTO DA VISITA
-${aprLevantamentoTexto()}`;
+${aprLevantamentoTexto()}
+═══ FIM DO LEVANTAMENTO ═══
+
+COMO LER O LEVANTAMENTO
+- Ele é a única fonte. Não use e-mails, arquivos, internet nem conversas anteriores. Não crie número, norma, custo, prazo nem causa.
+- As respostas vêm em CAIXA ALTA porque o aplicativo grava assim. Escreva em letra normal; só siglas em maiúscula.
+- Leia as observações escritas pela equipe com mais atenção do que as respostas SIM e NÃO: o fato mais grave costuma estar nelas. Quando uma observação contradiz uma resposta marcada, vale a observação, e a contradição vai para === CONFERIR COM A EQUIPE ===.
+- "A VERIFICAR" quer dizer que ninguém confirmou. Escreva "a confirmar", nunca como fato.
+- Linha "Impedimento potencial" já foi marcada pela equipe. Os pontos positivos e negativos da seção Análise técnica são de quem visitou: todos entram, reescritos.
+- Nome de pessoa seguido de dois-pontos dentro de um comentário só indica quem escreveu. Não leve o nome para os textos.
+
+O QUE A DIRETORIA QUER SABER, NESTA ORDEM
+1. Existe algo que pode impedir a implantação?
+2. O programa pretendido cabe?
+3. Quanta obra o imóvel pede, e onde?
+4. O que falta confirmar antes de decidir?
+
+PRIMEIRO, A LEITURA
+Comece a resposta pelo bloco === LEITURA === e feche com === FIM DA LEITURA ===. É o seu rascunho: o aplicativo descarta esse bloco e ninguém lê. Em tópicos curtos, responda:
+a) O que pode impedir? Procure em todas as seções: uso de saúde não permitido; desapropriação ou alargamento viário; recuo, faixa não edificável ou limite de altura que tira área; tombamento; convenção ou contrato que proíbe o uso ou a obra; construção irregular que impede o Habite-se; pé-direito abaixo de 2,50 m em área de atendimento; área que não comporta o programa; pavimento de atendimento sem como dar acesso para PcD; dano de estrutura descrito.
+b) O que depende de terceiros: prefeitura, Corpo de Bombeiros, Vigilância Sanitária, condomínio, locador, concessionária?
+c) O programa cabe? Ponha lado a lado os números do levantamento: área, programa, vagas que existem e vagas exigidas, pavimentos com e sem acesso para PcD.
+d) As obras que mais pesam, cada uma com o pavimento ou o sistema.
+e) O que está a confirmar e muda a decisão.
+f) Dados do levantamento que se contradizem.
+Só depois escreva os blocos, com base nessa leitura. O resumo é o último texto a ser escrito.
+
+LICENCIAMENTO: CADA DOCUMENTO SERVE PARA O USO DE SAÚDE?
+- Habite-se de outro uso (comercial, residencial, serviços) não serve: a unidade precisa de Habite-se para uso de saúde. Alvará de outra atividade ou de outro ocupante também não serve.
+- AVCB vencido, inexistente ou não apresentado pede regularização no Corpo de Bombeiros, que pode depender de obra (escada, rota de fuga, sinalização).
+- Só entra documento ou restrição que o levantamento cita. Não acrescente exigência por conta própria.
+- O que trava é impedimento. O que só pede providência vai para === LICENCIAMENTO ===.
+
+O QUE PESA NESTA UNIDADE
+- Em qualquer unidade de saúde: acesso para PcD em todo pavimento com atendimento; rota de fuga e AVCB; zoneamento, Habite-se e alvará para uso de saúde; caixa-d'água; abrigo de resíduos e depósito de limpeza.
+${pesos}
+Quando um desses itens não existe, diga que precisa ser feito. Item fora dessa lista que não existe: diga só que não existe.
+
+COMO É UMA LINHA BOA
+Cada linha é um tópico de slide: o diretor lê em cinco segundos e entende o que é e o que muda. A receita é fato + prova + efeito.
+- Prova é o que deixa a linha conferível: um número, um pavimento, um documento ou o nome de quem aprova. Toda linha tem pelo menos uma.
+- Efeito é um destes quatro: precisa de qual obra; depende de quem; limita qual uso; falta confirmar o quê. Se o efeito não for direto e certo, fique só com o fato.
+- Pode comparar dois números que estão no levantamento e dizer a diferença ("nenhuma das 14 vagas exigidas", "5 vagas no projeto aprovado para 14 exigidas"). Não crie número que dependa de dado de fora.
+- "Existe" não é "dá para aproveitar": só diga que aproveita quando o levantamento disser.
+- Em acessibilidade, pavimentos, infraestrutura, licenciamento e impedimentos, comece pelo assunto e dois-pontos. Nos pontos positivos e negativos, comece pelo fato.
+- Frase com sujeito e verbo, como se fala numa reunião: "A rampa de veículos foi demolida e precisa ser reconstruída", e não "reconstruir rampa demolida". Verbo curto no presente: tem, não tem, atende, precisa, depende, impede.
+- Palavras simples: "precisa de", "não tem", "falta", "por causa de". Evite "mediante", "sujeito a", "permanece", "devido a", "inexistente", "prever", "inadequado".
+- Palavra do dia a dia: para-raios, ar-condicionado, caixa-d'água, acesso para PcD, sanitário acessível, vaga reservada para PcD, plataforma de elevação. Ficam as siglas que a diretoria conhece: AVCB, Habite-se, PcD, CEMED, SADT, EVTL.
+- Números como no levantamento, no padrão brasileiro, com espaço antes da unidade: 1.245,28 m²; 2,92 m; 8,33%.
+- Cada fato aparece em um bloco só. Rampa, elevador, escadas e vagas ficam em acessibilidade; documentos, em licenciamento. Os pontos positivos, os negativos e o resumo retomam só o que mais pesa, com outras palavras.
+- Fato que vale para todos os pavimentos entra uma vez, no primeiro, com "em todos os pavimentos".
+- Detalhe que só interessa ao projeto executivo fica de fora: bitola de cabo, tensão, medidor, disjuntor, material de corrimão, luminária.
+- Os limites de linhas são tetos. Com menos fatos, menos linhas.
+
+FRACA E BOA (mostram o jeito; o conteúdo é de outros imóveis)
+Fraca: Não possui elevador.
+Boa: Sem elevador: 1º pavimento sem acesso para PcD até instalar elevador ou plataforma de elevação.
+Fraca: Vagas insuficientes.
+Boa: Vagas: nenhuma hoje; o projeto aprovado tem 5 no recuo e a exigência é de 14.
+Fraca: Possui Habite-se.
+Boa: Habite-se: emitido para uso comercial; a unidade precisa de Habite-se para uso de saúde.
+Fraca: Estrutura requer avaliação.
+Boa: Estrutura: sem projeto estrutural; fissura na viga do térreo a confirmar com especialista.
+Fraca: O imóvel necessita de obras extensas.
+Boa: Acabamentos precisam ser refeitos nos três pavimentos; o 3º está sem piso e sem forro.
+Fraca: Localização estratégica.
+Boa: Em avenida de comércio, a 600 m do hospital de referência.
+Resumo fraco: Imóvel comercial destinado a oncologia. A área comporta o programa, mas depende de adequações. A obra inclui instalações e acessibilidade. A favor: boa localização. Contra: restrições do condomínio.
+Resumo bom: o do modelo abaixo. Cada frase traz o número, o pavimento ou o documento que a prova.
+
+NÃO ESCREVA
+- Parecer ou recomendação (viável, inviável, recomendado, ideal) nem adjetivo de propaganda (excelente, privilegiado, amplo, estratégico).
+- Frase que serviria para qualquer imóvel: "requer atenção", "pode impactar", "precisa ser avaliado", "obras extensas", "depende das restrições identificadas".
+- "Foi identificado que", "verificou-se", "vale ressaltar", "encontra-se", "apresenta", "trata-se de", gerúndio ("exigindo", "permitindo") e travessão no meio da frase.
+- "Portador de deficiência", "PNE", "deficiente", "cadeirante", "banheiro adaptado", "vaga de deficiente", "vaga de idoso".
+
+O QUE VAI EM CADA BLOCO
+=== ACESSIBILIDADE E VAGAS ===: até 5 linhas de até 16 palavras: acesso principal; elevador e pavimentos sem acesso para PcD; escadas e rota de fuga; vagas que existem e vagas exigidas, com os números; embarque, desembarque e ambulância.
+=== PAVIMENTO: nome ===: um bloco para cada pavimento do formato, com o nome exatamente igual. Primeira linha: "Área: X m². Pé-direito: Y m." (só com os dados que existirem). Depois, até 3 linhas de até 14 palavras: o que precisa ser feito no pavimento; o que limita o uso dele; o que dá para aproveitar.
+=== INFRAESTRUTURA ===: uma linha de até 40 palavras para cada tema com informação, começando pelo nome do tema e dois-pontos, nesta ordem: Estrutura; Energia elétrica; Água e esgoto; Ar-condicionado; Gases medicinais; Combate a incêndio. Licenciamento não entra aqui. Depois dos dois-pontos, cada parte com a sua situação entre parênteses na frente, uma destas cinco: (EXISTE) existe e aproveita; (ADEQUAR) existe, mas precisa de obra; (FALTA) não existe e precisa ser implantado; (A VERIFICAR) o levantamento não permite afirmar; (NÃO SE APLICA) o programa pretendido não usa. Cada parte é uma frase completa que se explica sozinha, com o nome do item e o efeito. Partes do mesmo tema separadas por ponto e vírgula, da mais grave para a menos grave.
+=== LICENCIAMENTO ===: vai para o quadro "Pendências e restrições" do slide. Até 5 linhas de até 22 palavras, uma por documento ou restrição que pede providência, começando pelo nome e dois-pontos, nesta ordem: Zoneamento; Habite-se; Alvará de funcionamento; AVCB; Tombamento; Condomínio e locador; Vigilância Sanitária. Diga a situação e o que falta para o uso de saúde. Documento em dia e sem restrição não entra. Impedimento não entra aqui.
+=== IMPEDIMENTOS POTENCIAIS ===: só os que você encontrou e que não estão numa linha "Impedimento potencial" do levantamento. A equipe confirma antes de entrar nos slides. Até 3 linhas de até 25 palavras: nome curto do impedimento, dois-pontos, o fato como o levantamento diz e o que pode acontecer, sem aumentar nem diminuir o risco. Se não houver, escreva só "Nenhum".
+=== PONTOS NEGATIVOS ===: no máximo 6 linhas de até 16 palavras, da mais grave para a menos grave. Primeiro cada impedimento potencial, marcado ou encontrado, começando por "Impedimento potencial:" e com o registro ou a medida que o levantamento cita. Depois o que depende de terceiros, o que limita o uso e as obras que mais pesam, um assunto por linha, sempre com o número ou o pavimento. Se passar de 6, junte assuntos parecidos ou corte o menos grave. A última linha é sempre "A confirmar antes da decisão:" com as pendências numa lista curta.
+=== PONTOS POSITIVOS ===: até 5 linhas de até 14 palavras, do mais forte ao mais fraco. Primeiro os anotados pela equipe. Depois o que a leitura encontrar que reduz obra, licenciamento ou risco, com o motivo na própria linha. Escreva só a parte certa do fato: a parte que está "a confirmar" vai para a última linha dos pontos negativos.
+=== RESUMO ===: é o que o diretor lê primeiro, e talvez o único texto que leia. Escreva por último, a partir dos pontos negativos e positivos já prontos. Um parágrafo de 5 frases, até 480 caracteres: (1) o que é o imóvel e o uso anterior, em até 12 palavras; (2) se o programa cabe, com os números que decidem (programa, vagas que existem e exigidas, pavimento sem acesso); (3) a obra que mais pesa, dizendo onde; (4) "A favor:" com o fato que mais reduz obra, licenciamento ou risco; (5) "Contra:" com o primeiro ponto negativo. Havendo impedimento potencial, ele é o "Contra:". Cada frase traz um número, um pavimento ou um documento: frase que caberia em outro imóvel sai. Não repita área total, número de pavimentos, distância nem grau de intervenção, que já estão nos cartões do slide. Pendência não entra.
+=== CONFERIR COM A EQUIPE ===: recado para a equipe, que não vai para os slides. Até 3 linhas, só com erro do próprio levantamento: duas respostas que se contradizem, medida ambígua que muda a leitura ou resposta essencial em branco. Não refaça somas nem contas. Se não houver, escreva "Nada a conferir".
+
+MODELO (outro imóvel, uma oncologia fictícia). Mostra o nível de precisão esperado em cada bloco. Não copie o conteúdo.
+=== LEITURA ===
+- a) Impede: convenção do condomínio proíbe obra na fachada, e é por ela que o gerador entraria.
+- b) Terceiros: prefeitura (zoneamento a confirmar), Bombeiros (AVCB vencido em 2023), condomínio.
+- c) Programa: 12 poltronas pedidas e 640 m² de área; cabem no térreo. Vagas: 6 para 13 exigidas.
+- d) Obras: gerador e gases medicinais (não existem); elevador para o 1º pavimento; ar-condicionado central.
+- e) A confirmar: zoneamento; carga do piso do 1º pavimento.
+- f) Contradição: elevador marcado como existente e a observação descreve um monta-cargas.
+=== FIM DA LEITURA ===
+=== ACESSIBILIDADE E VAGAS ===
+- Acesso principal: no nível da calçada, atende PcD.
+- Elevador: só monta-cargas; 1º pavimento sem acesso para PcD até instalar elevador.
+- Escadas: uma escada de 1,20 m de largura; AVCB vencido desde 2023.
+- Vagas: 6 no recuo frontal para 13 exigidas; faltam 7.
+- Embarque e desembarque: não existe.
+=== PAVIMENTO: TÉRREO ===
+- Área: 320 m². Pé-direito: 3,10 m.
+- Piso vinílico e forro precisam ser trocados.
+- Planta livre: recebe as 12 poltronas sem demolir parede.
+=== PAVIMENTO: 1º PAVIMENTO ===
+- Área: 320 m². Pé-direito: 2,60 m.
+- Divisórias de escritório: demolir para o apoio e a farmácia.
+- Sem acesso para PcD: só áreas de equipe até instalar elevador.
+=== INFRAESTRUTURA ===
+- Estrutura: (A VERIFICAR) carga do piso do 1º pavimento para a farmácia, sem projeto estrutural.
+- Energia elétrica: (FALTA) gerador de emergência, exigido pela quimioterapia; (ADEQUAR) quadro geral antigo, precisa ser trocado; (EXISTE) entrada de energia própria, aproveitável.
+- Água e esgoto: (FALTA) ponto de água e esgoto no salão das poltronas; (EXISTE) caixa-d'água de 5.000 L.
+- Ar-condicionado: (ADEQUAR) aparelhos de parede sem renovação de ar, precisam dar lugar a sistema central.
+- Gases medicinais: (FALTA) oxigênio e ar medicinal precisam ser instalados.
+- Combate a incêndio: (ADEQUAR) sinalização de emergência incompleta; (EXISTE) hidrantes e extintores.
+=== LICENCIAMENTO ===
+- Zoneamento: uso de saúde a confirmar na prefeitura.
+- Habite-se: emitido para escritório; a unidade precisa de Habite-se para uso de saúde.
+- AVCB: vencido em 2023; renovar depende de completar a sinalização de emergência.
+- Condomínio e locador: convenção proíbe obra na fachada.
+=== IMPEDIMENTOS POTENCIAIS ===
+- Convenção do condomínio: proíbe obra na fachada, e é por ela que entraria o gerador exigido pela quimioterapia.
+=== PONTOS NEGATIVOS ===
+- Impedimento potencial: convenção proíbe obra na fachada, por onde entraria o gerador.
+- Zoneamento a confirmar: uso de saúde depende da prefeitura.
+- 1º pavimento sem acesso para PcD até instalar elevador.
+- Gerador e gases medicinais não existem: obra obrigatória para a quimioterapia.
+- 6 vagas para 13 exigidas.
+- A confirmar antes da decisão: zoneamento e carga do piso do 1º pavimento.
+=== PONTOS POSITIVOS ===
+- As 12 poltronas cabem no térreo, sem demolir parede.
+- Acesso no nível da calçada: sem obra de acessibilidade na entrada.
+- Entrada de energia própria, aproveitável.
+=== RESUMO ===
+Sobrado comercial de esquina, antes escritório de contabilidade. As 12 poltronas cabem no térreo sem demolir parede. A obra que pesa é de instalações: gerador, gases medicinais e ar-condicionado central não existem. A favor: acesso no nível da calçada e planta livre. Contra: a convenção do condomínio proíbe obra na fachada, por onde entraria o gerador.
+=== CONFERIR COM A EQUIPE ===
+- Elevador marcado como existente, mas a observação descreve um monta-cargas.
+=== FIM ===
+
+FORMATO DA RESPOSTA
+Responda só com os blocos abaixo, nesta ordem. Cada marcador fica sozinho na linha, exatamente como está, com três sinais de igual de cada lado. Embaixo dele, cada item é um tópico de lista, numa linha própria que começa com hífen e espaço, como no modelo. O aplicativo transforma cada tópico num item do slide: nunca escreva um bloco como parágrafo corrido. Só o resumo é um parágrafo, sem hífen. Não use colchetes, negrito, tabela, título nem emoji em nenhum lugar da resposta. Nada depois de === FIM ===.
+
+=== LEITURA ===
+=== FIM DA LEITURA ===
+=== ACESSIBILIDADE E VAGAS ===
+${marcasPav}
+=== INFRAESTRUTURA ===
+=== LICENCIAMENTO ===
+=== IMPEDIMENTOS POTENCIAIS ===
+=== PONTOS NEGATIVOS ===
+=== PONTOS POSITIVOS ===
+=== RESUMO ===
+=== CONFERIR COM A EQUIPE ===
+=== FIM ===
+
+ANTES DE ENVIAR, CONFIRA
+- Toda linha tem um número, um pavimento, um documento ou quem aprova. Linha que serviria para qualquer imóvel foi reescrita ou saiu.
+- Todo impedimento está no "Contra:" do resumo e abre os pontos negativos. Nenhum bloco diz o contrário.
+- Nada "a verificar" virou fato. Nenhum número que não esteja no levantamento ou não saia de dois números dele.
+- Todo ponto positivo e negativo anotado pela equipe aparece.
+- As linhas estão dentro dos tetos e nenhum bloco virou parágrafo.`;
 }
 /* pedido do Copilot para o estudo de RM: reescreve o resumo e os pontos de atenção; o parecer continua sendo o da equipe */
 function aprPromptCopilotRM(){
@@ -3243,10 +3455,10 @@ ${APR_COPILOT_ESTILO}
 
 EXEMPLO DE REESCRITA (mostra só o jeito de escrever; não copie o conteúdo)
 Anotação: "ELÉTRICA: ESPAÇO PARA DISJUNTOR · RM — NÃO; TRANSFORMADOR ELEVADOR DE TENSÃO — SIM"
-Linha: Elétrica: [IMPLANTAR] transformador elevador de tensão; [ADEQUAR] ampliação do painel para o disjuntor da RM
+Linha: Elétrica: (IMPLANTAR) transformador elevador de tensão; (ADEQUAR) ampliação do painel para o disjuntor da RM
 
 O QUE VAI EM CADA BLOCO
-[PONTOS DE ATENÇÃO]: o escopo da obra, uma linha por disciplina, só as que têm intervenção ou item a confirmar, na ordem do estudo (Espaço físico, Estrutura, Interferências, Elétrica, Climatização, Tubo quench, Gases, incêndio e hidráulica, Entrada do equipamento, Remanejamento e faseamento, Custo). Cada linha começa pelo nome da disciplina e dois-pontos. Depois, cada item com o tipo entre colchetes na frente, um destes três: [IMPLANTAR] elemento ou serviço novo (construir, instalar, contratar); [ADEQUAR] intervenção no que já existe (reforçar, desviar, remanejar, demolir, substituir); [A CONFIRMAR] o estudo não permite afirmar. Separe os itens com ponto e vírgula, nesta ordem: IMPLANTAR, ADEQUAR, A CONFIRMAR. Cada item é escrito como o serviço da obra, de 3 a 10 palavras, como "Reforço estrutural da laje" ou "Desvio das redes de gases medicinais". Licenciamento não entra: ele tem slide próprio. Exemplo: Elétrica: [IMPLANTAR] transformador elevador de tensão; [ADEQUAR] ampliação do painel para o disjuntor da RM; [A CONFIRMAR] espaço para o transformador elevador.
+=== PONTOS DE ATENÇÃO ===: o escopo da obra, uma linha por disciplina, só as que têm intervenção ou item a confirmar, na ordem do estudo (Espaço físico, Estrutura, Interferências, Elétrica, Climatização, Tubo quench, Gases, incêndio e hidráulica, Entrada do equipamento, Remanejamento e faseamento, Custo). Cada linha começa pelo nome da disciplina e dois-pontos. Depois, cada item com o tipo entre parênteses na frente, um destes três: (IMPLANTAR) elemento ou serviço novo (construir, instalar, contratar); (ADEQUAR) intervenção no que já existe (reforçar, desviar, remanejar, demolir, substituir); (A CONFIRMAR) o estudo não permite afirmar. Separe os itens com ponto e vírgula, nesta ordem: IMPLANTAR, ADEQUAR, A CONFIRMAR. Cada item é escrito como o serviço da obra, de 3 a 10 palavras, como "Reforço estrutural da laje" ou "Desvio das redes de gases medicinais". Licenciamento não entra: ele tem slide próprio. Exemplo: Elétrica: (IMPLANTAR) transformador elevador de tensão; (ADEQUAR) ampliação do painel para o disjuntor da RM; (A CONFIRMAR) espaço para o transformador elevador.
 
 REVISÃO FINAL
 Depois de escrever, releia a resposta linha por linha e corrija antes de enviar. Envie só a versão corrigida, sem comentar a revisão.
@@ -3255,14 +3467,14 @@ Depois de escrever, releia a resposta linha por linha e corrija antes de enviar.
 - Nenhuma linha traz serviço, consequência ou risco que o estudo não indicou (trechos como "pode exigir", "precisa ser avaliado").
 - Nada que esteja "A VERIFICAR" ou "a confirmar" foi escrito como fato.
 - Não há parecer de viabilidade nem recomendação.
-- Cada item tem de 3 a 10 palavras, é escrito como serviço e começa pela etiqueta entre colchetes.
+- Cada item tem de 3 a 10 palavras, é escrito como serviço e começa pela etiqueta entre parênteses.
 - Os marcadores estão exatamente como no formato.
 
 FORMATO DA RESPOSTA
-Responda só com os blocos abaixo, com os marcadores entre colchetes exatamente como estão e um item por linha. Cada marcador fica sozinho na linha e o texto do bloco começa na linha de baixo. Nada antes do primeiro marcador nem depois de [FIM]. Sem negrito, tabela, título ou emoji.
+Responda só com os blocos abaixo, com os marcadores exatamente como estão, com três sinais de igual de cada lado. Cada marcador fica sozinho na linha. Embaixo dele, cada item é um tópico de lista, numa linha própria que começa com hífen e espaço. Nada antes do primeiro marcador nem depois de === FIM ===. Não use colchetes, negrito, tabela, título nem emoji em nenhum lugar da resposta.
 
-[PONTOS DE ATENÇÃO]
-[FIM]
+=== PONTOS DE ATENÇÃO ===
+=== FIM ===
 
 DADOS DO ESTUDO
 Projeto: ${a.titulo||aprCru('rm-nome')||'—'}
@@ -3279,10 +3491,18 @@ ${aprRMPontos()||'—'}`;
 }
 function aprSemAcento(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/\s+/g,' ').trim();}
 function aprLerResposta(txt){
-  const t=String(txt||'').replace(/\r/g,'').replace(/\*\*|__/g,'');
-  /* o Copilot às vezes escreve o texto na mesma linha do marcador: "[RESUMO] Imóvel de rua..." */
-  const re=/\[\s*(RESUMO|ACESSIBILIDADE E VAGAS|PAVIMENTO\s*:[^\]\n]{1,50}|INFRAESTRUTURA E LICENCIAMENTO|INFRAESTRUTURA|LICENCIAMENTO|IMPEDIMENTOS POTENCIAIS|PONTOS POSITIVOS|PONTOS NEGATIVOS|PONTOS DE ATEN[CÇ][AÃ]O|CONFERIR COM A EQUIPE|FIM)\s*\][ \t:]*/gi,marcas=[];let m;
-  while((m=re.exec(t)))marcas.push({nome:aprSemAcento(m[1]).replace(/\s*:\s*/,': '),ini:m.index,fim:re.lastIndex});
+  let t=String(txt||'').replace(/\r/g,'').replace(/\*\*|__/g,'');
+  /* o botão "Copiar" do Copilot devolve tudo numa linha só, com barra antes de colchete e os tópicos separados por asterisco */
+  t=t.replace(/\\([\[\]()=#*-])/g,'$1').replace(/[ \t]+\*[ \t]+(?=\S)/g,'\n');
+  /* etiquetas de situação chegam entre parênteses; dentro do app elas ficam entre colchetes */
+  t=t.replace(/\(\s*(EXISTE|ADEQUAR|FALTA|A VERIFICAR|N[ÃA]O SE APLICA|IMPLANTAR|A CONFIRMAR)\s*\)/gi,(x,e)=>'['+e.toUpperCase().replace('NAO','NÃO')+']');
+  /* a leitura que o Copilot faz antes de escrever é rascunho: fica de fora */
+  const fimLeitura=/(?:\[|={2,})\s*FIM DA LEITURA\s*(?:\]|={2,})/i.exec(t);
+  if(fimLeitura)t=t.slice(fimLeitura.index+fimLeitura[0].length);
+  /* marcador entre colchetes (formato antigo) ou entre sinais de igual; o texto pode vir na mesma linha */
+  const N='RESUMO|ACESSIBILIDADE E VAGAS|PAVIMENTO\\s*:[^\\]\\n=]{1,50}?|INFRAESTRUTURA E LICENCIAMENTO|INFRAESTRUTURA|LICENCIAMENTO|IMPEDIMENTOS POTENCIAIS|PONTOS POSITIVOS|PONTOS NEGATIVOS|PONTOS DE ATEN[CÇ][AÃ]O|CONFERIR COM A EQUIPE|FIM';
+  const re=new RegExp('(?:\\[\\s*('+N+')\\s*\\]|={2,}\\s*('+N+')\\s*={2,})[ \\t:]*','gi'),marcas=[];let m;
+  while((m=re.exec(t)))marcas.push({nome:aprSemAcento(m[1]||m[2]).replace(/\s*:\s*/,': '),ini:m.index,fim:re.lastIndex});
   const blocos={},pavs=[];
   marcas.forEach((k,i)=>{
     if(k.nome==='FIM')return;
@@ -3425,7 +3645,14 @@ async function aprMontarSlides(pptx,A,M){
   const yTx=nums.length?6.9:4.4;
   const res=String(a.resumo||'').trim();
   const frases=res?aprFrases(res):[];
-  const fr=res.length<=420?11.5:res.length<=620?10.5:9.5;
+  /* o quadro do programa fica do tamanho do que tem dentro, e o texto do resumo usa a maior letra que cabe no espaço acima dele */
+  const hProg=(()=>{
+    const alt=v=>{const t=String(v||'A DEFINIR').toUpperCase().split(/\n+/).filter(Boolean),fs=t.join(' ').length>40?9.5:11.5,porLinha=Math.max(8,Math.floor(5.75*28.35/(fs*0.74)));return t.reduce((n,x)=>n+Math.ceil(x.length/porLinha),0)*fs*1.25/28.35;};
+    return Math.min(2.5,Math.max(1.6,1.0+Math.max(alt(aprCru('capacidade')),alt(aprCru('prog-viavel'))+(String(a.viavelObs||'').trim()?0.4:0))));
+  })();
+  const yProg=15.0-hProg,altTx=yProg-0.3-yTx;
+  const alturaTx=fs=>{const porLinha=Math.floor(12.9*28.35/(fs*0.6));let pt=0;frases.forEach(f=>{const fc=/^(a favor|contra)\s*:/i.test(f);pt+=Math.ceil((f.length+(fc?4:0))/porLinha)*fs*1.22+4+(fc?6:0);});return pt/28.35;};
+  const fr=[11.5,11,10.5,10,9.5,9,8.5].find(fs=>alturaTx(fs)<=altTx)||8.5;
   const corpo=[];
   frases.forEach((f,k)=>{
     const ult=k===frases.length-1;
@@ -3439,17 +3666,17 @@ async function aprMontarSlides(pptx,A,M){
     }else corpo.push(...item(f,{fontSize:fr,color:TX},ult));
   });
   if(!corpo.length)corpo.push({text:'—',options:{fontSize:fr,color:TX}});
-  s.addText(corpo,{x:cm(X0),y:cm(yTx),w:cm(W0),h:cm(12.2-yTx),fontFace:F,valign:'top',margin:0,paraSpaceAfter:4,fit:'shrink'});
+  s.addText(corpo,{x:cm(X0),y:cm(yTx),w:cm(W0),h:cm(altTx),fontFace:F,valign:'top',margin:0,paraSpaceAfter:4,fit:'shrink'});
   /* programa proposto × viável num quadro claro */
-  s.addShape(pptx.ShapeType.rect,{x:cm(X0),y:cm(12.5),w:cm(W0),h:cm(2.5),fill:{color:'EEF2F8'},line:{type:'none'}});
+  s.addShape(pptx.ShapeType.rect,{x:cm(X0),y:cm(yProg),w:cm(W0),h:cm(hProg),fill:{color:'EEF2F8'},line:{type:'none'}});
   const programa=(x,w,t,v,nota)=>{
     const val=String(v||'').split(/\n+/).map(x=>x.replace(/^[\s•\-–·*]+/,'').trim()).filter(Boolean).join('\n').toUpperCase();
     const r=[{text:t,options:{bold:true,fontSize:7.5,color:AZ,charSpacing:0.5,breakLine:true}},{text:val||'A DEFINIR',options:{fontSize:val.length>40?9.5:11.5,bold:true,color:val?TX:'B26B00',breakLine:!!nota}}];
     if(nota)r.push({text:nota,options:{fontSize:7.5,italic:true,color:'C00000'}});
-    s.addText(r,{x:cm(x),y:cm(12.8),w:cm(w),h:cm(2.0),fontFace:F,valign:'top',margin:0,paraSpaceBefore:2,fit:'shrink'});
+    s.addText(r,{x:cm(x),y:cm(yProg+0.3),w:cm(w),h:cm(hProg-0.5),fontFace:F,valign:'top',margin:0,paraSpaceBefore:2,fit:'shrink'});
   };
   programa(X0+0.25,5.75,'PROGRAMA PROPOSTO',aprCru('capacidade'));
-  s.addText('×',{x:cm(X0+6.1),y:cm(12.8),w:cm(1.0),h:cm(1.0),fontFace:F,fontSize:20,bold:true,color:AZ,align:'center',valign:'top',margin:0});
+  s.addText('×',{x:cm(X0+6.1),y:cm(yProg+0.3),w:cm(1.0),h:cm(1.0),fontFace:F,fontSize:20,bold:true,color:AZ,align:'center',valign:'top',margin:0});
   programa(X0+7.3,5.8,'PROGRAMA VIÁVEL',aprCru('prog-viavel'),String(a.viavelObs||'').trim());
   /* fachada: mesma altura do bloco da esquerda */
   const FX=17.15,FY=4.4,FW=14.6,FH=10.6;
@@ -3462,6 +3689,27 @@ async function aprMontarSlides(pptx,A,M){
   }
   else espaco(s,FX,FY,FW,FH,'INSERIR FOTO DA FACHADA DO IMÓVEL');
   s.addText('FACHADA DO IMÓVEL',{x:cm(FX),y:cm(FY+FH+0.15),w:cm(FW),h:cm(0.7),fontFace:F,fontSize:10.5,color:AZ,align:'right',margin:0});
+
+  /* impedimentos potenciais: todos juntos, logo depois do resumo (4 por slide). Sem impedimento, o slide não existe */
+  {
+    const impT=impedAtivosVisita(),sitI=impedSituacaoVisita(),YI=4.4;
+    ['ok','conf'].forEach(k=>{sitI[k]=sitI[k].filter(n=>!/zoneamento/i.test(n));});
+    const aConfI=sitI.conf.length?'A confirmar: '+sitI.conf.join(', ')+'.':'';
+    for(let i=0;i<impT.length;i+=4){
+      s=novo(A.padrao);titulo(s,(impT.length>1?`IMPEDIMENTOS POTENCIAIS (${impT.length})`:'IMPEDIMENTO POTENCIAL')+(i?' · CONTINUAÇÃO':''));
+      const yi=(aConfI&&!i)?YI+0.9:YI;
+      if(aConfI&&!i)s.addText(aConfI,{x:cm(3.0),y:cm(YI),w:cm(28.6),h:cm(0.6),fontFace:F,fontSize:11,bold:true,color:'B26B00',valign:'top',margin:0});
+      impT.slice(i,i+4).forEach((x,k)=>{
+        const y=yi+k*2.55;
+        s.addShape(pptx.ShapeType.rect,{x:cm(3.0),y:cm(y),w:cm(28.6),h:cm(2.25),fill:{color:'FBF3EC'},line:{type:'none'}});
+        s.addShape(pptx.ShapeType.rect,{x:cm(3.0),y:cm(y),w:cm(0.17),h:cm(2.25),fill:{color:'B3541E'},line:{type:'none'}});
+        const r=[];
+        r.push({text:x.msg,options:{fontSize:14,bold:true,color:'9A4518',breakLine:!!(x.just||!x.manual)}});
+        if(x.just)r.push({text:aprFraseLic(x.just),options:{fontSize:12,color:TX,paraSpaceBefore:3}});else if(!x.manual)r.push({text:'Sem justificativa registrada',options:{fontSize:12,color:'C00000',italic:true,paraSpaceBefore:3}});
+        s.addText(r,{x:cm(3.7),y:cm(y),w:cm(27.4),h:cm(2.25),fontFace:F,valign:'middle',margin:0,fit:'shrink'});
+      });
+    }
+  }
 
   /* 4+ · fotos do imóvel: até 4 por slide e até 2 pavimentos por slide, para todo mapa-chave caber */
   const sel=a.fotos.map(x=>Object.assign({},x,{f:aprFoto(x.sig)})).filter(x=>x.f);
@@ -3668,18 +3916,7 @@ async function aprMontarSlides(pptx,A,M){
     s.addShape(pptx.ShapeType.roundRect,{x:cm(26.4),y:cm(2.35),w:cm(5.2),h:cm(0.8),fill:{color:geral[1]},line:{type:'none'},rectRadius:0.08});
     s.addText(geral[0],{x:cm(26.4),y:cm(2.35),w:cm(5.2),h:cm(0.8),fontFace:F,fontSize:10,bold:true,color:'FFFFFF',align:'center',valign:'middle',margin:0});
     let y=Y0;
-    /* impedimentos de licenciamento: ficam aqui, não no slide de impedimentos */
-    impLic.forEach(x=>{
-      const hi=((x.msg||'').length*1.25+(x.just||'').length)>120?2.1:1.55;
-      s.addShape(pptx.ShapeType.rect,{x:cm(3.0),y:cm(y),w:cm(28.6),h:cm(hi),fill:{color:'FBF3EC'},line:{type:'none'}});
-      s.addShape(pptx.ShapeType.rect,{x:cm(3.0),y:cm(y),w:cm(0.17),h:cm(hi),fill:{color:'B3541E'},line:{type:'none'}});
-      const r=[{text:'IMPEDIMENTO POTENCIAL',options:{fontSize:8,bold:true,color:'B3541E',charSpacing:0.5,breakLine:true}},{text:x.msg,options:{fontSize:13,bold:true,color:'9A4518'}}];
-      if(x.just)r.push({text:'.  '+fraseLic(x.just),options:{fontSize:11,color:TX}});
-      else if(!x.manual)r.push({text:'.  Sem justificativa registrada',options:{fontSize:11,color:'C00000',italic:true}});
-      s.addText(r,{x:cm(3.7),y:cm(y),w:cm(27.4),h:cm(hi),fontFace:F,valign:'middle',margin:0,fit:'shrink'});
-      y+=hi+0.25;
-    });
-    if(impLic.length)y+=0.3;
+    /* os impedimentos de licenciamento estão no slide de impedimentos, logo depois do resumo; aqui fica só o selo da situação geral */
     /* documentos à esquerda, pendências e próximos passos à direita, as duas colunas com o mesmo topo e a mesma base */
     const yFim=Y0+HC,wL=15.0,xR=3.0+wL+0.6,wR=28.6-wL-0.6,gapL=0.15;
     const rotulo=(t,x,yy,w)=>s.addText(t,{x:cm(x),y:cm(yy),w:cm(w),h:cm(0.5),fontFace:F,fontSize:8.5,bold:true,color:AZ,charSpacing:0.5,valign:'top',margin:0});
@@ -3712,33 +3949,6 @@ async function aprMontarSlides(pptx,A,M){
           else r.push(...item(it.t,{fontSize:11,color:TX,paraSpaceBefore:5},ult));});
         s.addText(r,{x:cm(xR+0.45),y:cm(yq+0.4),w:cm(wR-0.9),h:cm(hq-0.7),fontFace:F,valign:'top',margin:0,fit:'shrink'});
         yq+=hq+gq;
-      });
-    }
-  }
-
-  /* análise técnica · impedimentos potenciais (os mesmos alertas do relatório, 4 por slide; o parecer fica fora: quem decide é a diretoria) */
-  const imp=impTodos.filter(x=>!ehImpLic(x)),sit=impedSituacaoVisita();
-  ['ok','conf'].forEach(k=>{sit[k]=sit[k].filter(n=>!/zoneamento/i.test(n));});
-  const aConf=sit.conf.length?'A confirmar: '+sit.conf.join(', ')+'.':'';
-  if(!imp.length){
-    s=novo(A.padrao);titulo(s,'IMPEDIMENTOS POTENCIAIS');
-    const r=[{text:impLic.length?'Fora do licenciamento, nenhum impedimento potencial sinalizado nesta visita.':'Nenhum impedimento potencial sinalizado nesta visita.',options:{fontSize:14,color:'1A7C40',bold:true,breakLine:!!(sit.ok.length||aConf)}}];
-    if(sit.ok.length)r.push({text:'Verificado: '+sit.ok.join(', ')+'.',options:{fontSize:12,color:TX,breakLine:!!aConf,paraSpaceBefore:8}});
-    if(aConf)r.push({text:aConf,options:{fontSize:12,color:'B26B00',bold:true,paraSpaceBefore:8}});
-    s.addText(r,{x:cm(3.0),y:cm(Y0),w:cm(28.6),h:cm(5.0),fontFace:F,valign:'top',margin:0});
-  }else{
-    for(let i=0;i<imp.length;i+=4){
-      s=novo(A.padrao);titulo(s,`IMPEDIMENTOS POTENCIAIS (${imp.length})`+(i?' · CONTINUAÇÃO':''));
-      const yi=(aConf&&!i)?Y0+0.9:Y0;
-      if(aConf&&!i)s.addText(aConf,{x:cm(3.0),y:cm(Y0),w:cm(28.6),h:cm(0.6),fontFace:F,fontSize:11,bold:true,color:'B26B00',valign:'top',margin:0});
-      imp.slice(i,i+4).forEach((x,k)=>{
-        const y=yi+k*2.55;
-        s.addShape(pptx.ShapeType.rect,{x:cm(3.0),y:cm(y),w:cm(28.6),h:cm(2.25),fill:{color:'FBF3EC'},line:{type:'none'}});
-        s.addShape(pptx.ShapeType.rect,{x:cm(3.0),y:cm(y),w:cm(0.17),h:cm(2.25),fill:{color:'B3541E'},line:{type:'none'}});
-        const r=[];
-        r.push({text:x.msg,options:{fontSize:14,bold:true,color:'9A4518',breakLine:!!(x.just||!x.manual)}});
-        if(x.just)r.push({text:fraseLic(x.just),options:{fontSize:12,color:TX,paraSpaceBefore:3}});else if(!x.manual)r.push({text:'Sem justificativa registrada',options:{fontSize:12,color:'C00000',italic:true,paraSpaceBefore:3}});
-        s.addText(r,{x:cm(3.7),y:cm(y),w:cm(27.4),h:cm(2.25),fontFace:F,valign:'middle',margin:0});
       });
     }
   }
@@ -4690,7 +4900,11 @@ function impedPerguntar(sug,seguir){
 function gerarPDF(){
   collectText();
   const faltando=validarCamposObrigatorios();
-  if(faltando.length&&!confirm('Estas seções ainda estão vazias:\n\n• '+faltando.join('\n• ')+'\n\nGerar o PDF mesmo assim?'))return;
+  if(faltando.length&&!gerarPDF.sim){
+    perguntar({titulo:'Estas seções ainda estão vazias',texto:'• '+faltando.join('\n• '),sim:'Gerar o PDF mesmo assim',
+      aoSim:()=>{gerarPDF.sim=true;try{gerarPDF();}finally{gerarPDF.sim=false;}}});
+    return;
+  }
   try{
     /* usados: campos que o PDF já mostra; o que sobrar preenchido na tela entra no fim da seção (pdfCamposRestantes) */
     const usados=new Set();
@@ -4858,7 +5072,7 @@ function gerarPDF(){
     pdfAplicar(html,rodape,'visita');
   }catch(err){
     console.error('Erro ao gerar o relatório:',err);
-    alert('Erro ao gerar o relatório. Tente novamente.');
+    colabAviso('Não foi possível gerar o relatório. Tente de novo.');
   }
 }
 
@@ -4891,7 +5105,7 @@ function salvarPDF(){
     window.print();
   }catch(err){
     console.error('Erro ao salvar PDF:',err);
-    alert('Não foi possível abrir a opção de salvar. Erro: '+(err.message||err));
+    colabAviso('Não foi possível abrir a opção de salvar o PDF.');
   }finally{
     setTimeout(()=>togglePdfButtonsBusy(false),500);
   }
@@ -5012,7 +5226,16 @@ function erroHumano(err){
     return 'A nuvem está indisponível no momento (sem conexão ou banco em pausa). Seu trabalho continua salvo neste aparelho — tente de novo mais tarde.';
   return 'A nuvem respondeu com um erro. Tente novamente em instantes.';
 }
-function nomeDoEmail(email){return (email||'').split('@')[0].replace(/\./g,' ').toUpperCase();}
+/* nome da pessoa: o da lista da equipe; sem cadastro, o que vem antes do @ */
+try{window._equipe=JSON.parse(localStorage.getItem('dor360_equipe')||'null')||undefined;}catch(e){}
+function nomeDoEmail(email){
+  const e=String(email||'').trim().toLowerCase(),p=(window._equipe||[]).find(x=>x.email===e);
+  return p?String(p.nome).toUpperCase():e.split('@')[0].replace(/\./g,' ').toUpperCase();
+}
+function guardarEquipe(id,pessoas){
+  window._equipeId=id||window._equipeId;window._equipe=Array.isArray(pessoas)?pessoas:[];
+  try{localStorage.setItem('dor360_equipe',JSON.stringify(window._equipe));}catch(e){}
+}
 function toastApp(txt){
   const v=document.querySelector('.toast-app');if(v)v.remove();
   const d=document.createElement('div');d.className='toast-app';d.textContent=txt;
@@ -5047,9 +5270,10 @@ async function salvarRascunhoNuvem(){
       if(na&&na[0]){
         statusAtual=na[0].status==='concluido'?'concluido':'rascunho';
         const ref=localStorage.getItem(SYNC_KEY);
-        if(ref&&na[0].updated_at&&na[0].updated_at!==ref&&na[0].salvo_por&&(!sess||na[0].salvo_por!==sess.email)){
-          const quando=new Date(na[0].updated_at).toLocaleString('pt-BR');
-          nuvemMsg(nomeDoEmail(na[0].salvo_por)+' salvou este relatório em '+quando+'. Toque em salvar de novo para gravar a sua versão por cima.','alerta');
+        if(ref&&na[0].updated_at&&na[0].updated_at!==ref){
+          const quando=new Date(na[0].updated_at).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+          const mesmo=!!(sess&&na[0].salvo_por===sess.email);
+          nuvemMsg((mesmo?'Este relatório foi salvo em outro aparelho seu em '+quando:nomeDoEmail(na[0].salvo_por)+' salvou este relatório em '+quando)+'. O que está na nuvem é mais novo. Toque em salvar de novo para gravar a versão deste aparelho por cima.','alerta');
           salvarRascunhoNuvem._forcar=true;
           setTimeout(()=>{salvarRascunhoNuvem._forcar=false;},8000);
           btn.textContent=rotulo;btn.disabled=false;
@@ -5069,6 +5293,7 @@ async function salvarRascunhoNuvem(){
     if(res&&res[0]&&res[0].updated_at)localStorage.setItem(SYNC_KEY,res[0].updated_at);
     colabMarcarDono(localStorage.getItem(CLOUD_ID_KEY),estado);
     try{localStorage.setItem('dor360_local_mtime',String(Date.now()));}catch(e){}
+    _assinaturaSalva=assinaturaDe(estado);marcarEmDia(false);
     nuvemMsg('Relatório salvo na nuvem.');
     btn.textContent=rotulo;btn.disabled=false;
     if(typeof montarHome==='function')try{montarHome();}catch(e){}
@@ -5086,7 +5311,7 @@ async function carregarListaNuvem(){
   try{
     const todas=await sbReq('relatorios?select=id,updated_at,responsavel,nome_imovel,status,salvo_por,modo:estado->>modo,parte:estado->>parteDe,convidados:estado->convidados,tipo:estado->>tipo,pessoas:estado->pessoas&order=updated_at.desc');
     const eq=(todas||[]).find(r=>r.tipo==='equipe');
-    if(eq){window._equipeId=eq.id;window._equipe=Array.isArray(eq.pessoas)?eq.pessoas:[];}
+    if(eq)guardarEquipe(eq.id,eq.pessoas);
     const rows=(todas||[]).filter(r=>!r.parte&&r.tipo!=='equipe');
     _nuvemPartes={};
     (todas||[]).filter(r=>r.parte).forEach(r=>{(_nuvemPartes[r.parte]=_nuvemPartes[r.parte]||[]).push(r);});
@@ -5127,8 +5352,8 @@ function renderListaNuvem(){
         <div class="mnuv-meta">Por ${quem} · ${dt}</div>
         ${colabLinhaPartes(r)}
         ${ativo?'<div class="mnuv-tag">● '+(souParticipante()?'VOCÊ PREENCHE UMA PARTE DESTA VISITA':'ABERTO AGORA NESTE APARELHO')+'</div>':''}
-        <div class="mnuv-acoes">
-          ${colabBotoesCartao(r,ativo)}
+        <div class="mnuv-acoes">${colabBotoesCartao(r,ativo)}</div>
+        <div class="mnuv-acoes sec">
           <button class="mnuv-b" onclick="duplicarRelatorioNuvem(this,'${r.id}')">DUPLICAR</button>
           ${ativo&&souParticipante()?'':`<button class="mnuv-b" onclick="alternarConcluido('${r.id}','${r.status==='concluido'?'rascunho':'concluido'}')">${r.status==='concluido'?'REABRIR':'CONCLUIR'}</button>
           <button class="mnuv-b perigo" onclick="doisToques(this,'CONFIRMAR?',()=>enviarLixeira('${r.id}'))">LIXEIRA</button>`}
@@ -5169,7 +5394,8 @@ async function restaurarRelatorioNuvem(id){
 }
 async function alternarConcluido(id,novo){
   try{
-    await sbReq('relatorios?id=eq.'+id,{method:'PATCH',body:{status:novo,updated_at:new Date().toISOString()}});
+    const res=await sbReq('relatorios?id=eq.'+id,{method:'PATCH',body:{status:novo,updated_at:new Date().toISOString()}});
+    if(localStorage.getItem(CLOUD_ID_KEY)===id&&res&&res[0]&&res[0].updated_at)localStorage.setItem(SYNC_KEY,res[0].updated_at);
     nuvemMsg(novo==='concluido'?'Marcado como concluído.':'Relatório reaberto.');
     carregarListaNuvem();
   }catch(err){nuvemMsg(erroHumano(err),'erro');}
@@ -5219,7 +5445,8 @@ async function carregarRelatorioNuvem(id){
     const principal=rows&&rows[0];
     if(!principal)throw new Error('não encontrado');
     let partes=[];
-    try{partes=await colabBuscarPartes(id);}catch(e){}
+    const est0=principal.estado||{};
+    try{partes=await colabBuscarPartes(id,{apl:est0.partesAplicadas,sigs:new Set(colabSigs(est0.fotos)),aviso:colabMsg});}catch(e){}
     const r=colabJuntar({inicio:principal.estado,principal,partes,todos:true});
     colabResolver(r,esc=>{
       if(esc===false){carregarListaNuvem();return;}
@@ -5252,8 +5479,10 @@ function horaCurta(t){if(!t)return '';const d=new Date(t);return isNaN(d)?'':d.t
 function nomeImovelDe(est){const D0=(est&&est.D)||{};return (est&&est.modo==='rm'?D0['rm-nome']:D0['nome'])||D0['nome']||'SEM NOME';}
 
 /* retrato de um estado: cada campo e cada grupo de botões vira um texto */
+const COLAB_CARTOES={'intervencao':'Grau de intervenção','rm-criticidade':'Criticidade'};
 function colabSnap(est){
   const m={},g={};
+  Object.keys(COLAB_CARTOES).forEach(c=>{m['d:'+c]=String(((est&&est.D)||{})[c]||'');});   /* cartões de escolha (grau) */
   Object.entries((est&&est.camposTexto)||{}).forEach(([id,v])=>{m['c:'+id]=v==null?'':String(v);});
   ((est&&est.chipsSelecionados)||[]).forEach(s=>{(g[s.g]=g[s.g]||[]).push(s.texto);});
   Object.entries(g).forEach(([k,a])=>{m['g:'+k]=a.slice().sort().join('|');});
@@ -5267,6 +5496,7 @@ function colabD(est,k){return ((est&&est.D)||{})[k.slice(2)];}
 function colabElem(k){
   const id=k.slice(2);
   if(k[0]==='c')return document.getElementById(id);
+  if(k[0]==='d')return document.querySelector('.section [data-campo="'+id+'"]');
   const q=CSS.escape(id);
   return document.querySelector('.chip[data-g="'+q+'"],.mchip[data-g="'+q+'"]');
 }
@@ -5276,15 +5506,18 @@ function colabNomeSecao(id){
   return 'OUTROS';
 }
 function colabNomeCampo(k){
+  if(k[0]==='d')return COLAB_CARTOES[k.slice(2)]||k.slice(2);
   const el=colabElem(k),f=el&&el.closest('.field,.mrow'),l=f&&f.querySelector('label,.mrow-label');
-  return ((l&&l.textContent)||k.slice(2)).replace(/\s+/g,' ').trim();
+  return ((l&&l.textContent)||k.slice(2)).replace(/\s+/g,' ').trim()+(/-other-txt$/.test(k)?' · outro':'');
 }
-function colabMostra(k,v){if(!v)return '(em branco)';return k[0]==='g'?v.split('|').join(', '):v;}
+function colabOrdemSecao(nome){const i=LBLS.indexOf(nome),j=RM_LBLS.indexOf(nome);return i>=0?i:(j>=0?j:99);}
+function colabMostra(k,v){if(!v)return '(em branco)';if(k[0]==='d')return (typeof grauVisita==='function'&&grauVisita(v))||v;return k[0]==='g'?v.split('|').join(', '):v;}
 
 /* grava um valor dentro de um estado salvo */
 function colabAplicarChave(est,k,v,d){
   const id=k.slice(2);
   est.D=est.D||{};
+  if(k[0]==='d'){est.D[id]=v;return;}
   if(k[0]==='c'){
     est.camposTexto=est.camposTexto||{};
     est.camposTexto[id]=v;
@@ -5296,8 +5529,29 @@ function colabAplicarChave(est,k,v,d){
   }
 }
 
-async function colabBuscarPartes(id){
-  return (await sbReq('relatorios?select=id,updated_at,salvo_por,estado&estado->>parteDe=eq.'+id))||[];
+/* Partes da visita na nuvem. Cada foto de quem preenche uma parte fica num registro próprio
+   (estado.fotoSig), para subir e descer uma vez só. Primeiro vem a lista leve; o conteúdo
+   só é baixado do que ainda não está neste aparelho.
+   o.apl: partes já juntadas (id → hora) · o.sigs: fotos que este aparelho já tem
+   o.fora: registros que não interessam (os da própria pessoa) · o.aviso: texto de andamento */
+async function colabListarPartes(id){
+  return (await sbReq('relatorios?select=id,updated_at,salvo_por,autor:estado->>autor,sig:estado->>fotoSig,ft:estado->>t,em:estado->>salvoEm&estado->>parteDe=eq.'+id))||[];
+}
+function colabFotoDispensada(r,o){
+  return !!r.sig&&(((r.ft||'')<=((o.apl||{})[r.id]||''))||!!(o.sigs&&o.sigs.has(r.sig)));
+}
+async function colabBuscarPartes(id,o){
+  o=o||{};
+  const leves=(await colabListarPartes(id)).filter(r=>!(o.fora&&o.fora(r)));
+  const pedir=leves.filter(r=>!colabFotoDispensada(r,o)).map(r=>r.id),cheias={};
+  for(let i=0;i<pedir.length;i+=6){
+    if(o.aviso&&pedir.length>6)o.aviso('Baixando o que chegou: '+Math.min(i+6,pedir.length)+' de '+pedir.length+'...');
+    const lote=await sbReq('relatorios?select=id,updated_at,salvo_por,estado&id=in.('+pedir.slice(i,i+6).join(',')+')');
+    (lote||[]).forEach(x=>{cheias[x.id]=x;});
+  }
+  /* o que não precisou baixar entra só para ficar marcado como já juntado */
+  return leves.map(r=>cheias[r.id]||{id:r.id,updated_at:r.updated_at,salvo_por:r.salvo_por,
+    estado:{autor:r.autor,salvoEm:r.ft||r.em||r.updated_at,fotoSig:r.sig,campos:{},fotos:[]}});
 }
 
 /* Junta tudo a partir de "inicio" (a visita principal, ou o que está neste aparelho).
@@ -5361,7 +5615,7 @@ function colabJuntar(o){
 
   // fotos: entram somadas, sem repetir
   // fotos desta pessoa que a visita principal ainda não tem continuam pendentes de envio
-  const sigs=new Set(ini.fotos.map(aprSig)),excl=[],naVisita=new Set(colabSigs(princ&&princ.fotos));
+  const sigs=new Set(ini.fotos.map(aprSig)),excl=[],naVisita=new Set(colabSigs(princ&&princ.fotos)),fotosDe={};
   if(o.base){const fb=new Set(o.fotosBase||[]);ini.fotos.forEach(f=>{const s=aprSig(f);if(!fb.has(s)&&!naVisita.has(s))excl.push(s);});}
   if(o.base&&princ){
     const fm=new Set(o.fotosMain||o.fotosBase||[]),pf=princ.fotos||[],ps=new Set(pf.map(aprSig));
@@ -5370,19 +5624,35 @@ function colabJuntar(o){
   }
   (o.partes||[]).forEach(p=>{
     const e=p.estado||{},ap=apl[p.id]||'',q=nomeDoEmail(e.autor||p.salvo_por)||'PARTICIPANTE';
-    (e.fotos||[]).forEach(f=>{const s=aprSig(f);if((f.t||'')>ap&&!sigs.has(s)){ini.fotos.push({label:f.label,dataUrl:f.dataUrl});sigs.add(s);marca(q,f.t);}});
+    (e.fotos||[]).forEach(f=>{const s=aprSig(f);if((f.t||'')>ap&&!sigs.has(s)){ini.fotos.push({label:f.label,dataUrl:f.dataUrl});sigs.add(s);marca(q,f.t);fotosDe[q]=(fotosDe[q]||0)+1;}});
   });
   (o.minhasFotos||[]).forEach(f=>{const s=aprSig(f);if(!naVisita.has(s))excl.push(s);if(!sigs.has(s)){ini.fotos.push({label:f.label,dataUrl:f.dataUrl});sigs.add(s);}});
 
   Object.assign(apl,usadas);
-  return {ini,base,final,conflitos,vencidos,apl,autores,marca,excl,baseMain:princ?colabSnap(princ):(o.baseMain||base),fotosMain:princ?colabSigs(princ.fotos):(o.fotosMain||[])};
+  return {ini,base,final,conflitos,vencidos,apl,autores,marca,excl,fotosDe,baseMain:princ?colabSnap(princ):(o.baseMain||base),fotosMain:princ?colabSigs(princ.fotos):(o.fotosMain||[])};
 }
 
-/* aplica as escolhas; devolve o estado final e o que esta pessoa ainda precisa enviar */
+/* um comentário (campo de texto longo) aceita ficar com as versões de todos */
+function colabJuntavel(k){const el=k[0]==='c'&&colabElem(k);return !!el&&el.tagName==='TEXTAREA';}
+/* todas as versões, uma embaixo da outra, com o nome de quem escreveu */
+function colabTodas(f){
+  const eu=nomeDoEmail(meuEmail())||'ARQUITETURA';
+  return f.ops.filter(x=>(x.v||'').trim()).map(x=>{const v=x.v.trim();return (x.meu?eu:x.quem)+(v.includes('\n')?':\n':': ')+v;}).join('\n');
+}
+/* aplica as escolhas; devolve o estado final, o que esta pessoa ainda precisa enviar e o que chegou dos outros */
 function colabConcluir(r,escolhas){
-  const est=r.ini,over={},logMud={},agora=new Date().toISOString();
+  const est=r.ini,over={},logMud={},agora=new Date().toISOString(),antes=colabSnap(est),chegou=[];
   Object.entries(r.final).forEach(([k,f])=>{
-    const i=escolhas&&escolhas[k]!=null?escolhas[k]:f.padrao,x=f.ops[i];
+    const e=escolhas&&escolhas[k]!=null?escolhas[k]:f.padrao;
+    if(e==='todas'){
+      const v=colabTodas(f);
+      colabAplicarChave(est,k,v);
+      over[k]=f.remota?f.remota.v:(r.base[k]||'');
+      logMud[k]={v,d:v.toUpperCase(),t:agora};
+      f.ops.forEach(x=>{if(!x.meu&&(x.v||'').trim()){r.marca(x.quem,x.t);chegou.push({quem:x.quem,k,v:x.v});}});
+      return;
+    }
+    const x=f.ops[e];
     if(x.meu){
       if(x.extra)colabAplicarChave(est,k,x.v,x.d);
       over[k]=f.remota?f.remota.v:(r.base[k]||'');
@@ -5390,33 +5660,47 @@ function colabConcluir(r,escolhas){
     }else{
       colabAplicarChave(est,k,x.v,x.d);
       r.marca(x.quem,x.t);
+      if((antes[k]||'')!==(x.v||''))chegou.push({quem:x.quem,k,v:x.v});
       if(f.ops.some(y=>y.meu))logMud[k]=null;   // ficou a versão de outra pessoa: não conta mais como alteração desta
     }
   });
   est.partesAplicadas=r.apl;
-  return {est,over,logMud};
+  return {est,over,logMud,chegou};
 }
 
 /* grava o resultado neste aparelho e recarrega a tela com tudo junto */
-function colabFinalizar(r,escolhas,o){
-  const {est,over,logMud}=colabConcluir(r,escolhas);
+async function colabFinalizar(r,escolhas,o){
+  const {est,over,logMud,chegou}=colabConcluir(r,escolhas);
+  /* o que chegou, por pessoa: campos (com seção e valor) e quantidade de fotos */
+  const resumo={};
+  chegou.forEach(i=>{(resumo[i.quem]=resumo[i.quem]||{itens:[],fotos:0}).itens.push({s:colabNomeSecao(colabSecao(i.k)),c:colabNomeCampo(i.k),v:String(colabMostra(i.k,i.v)).slice(0,220)});});
+  Object.entries(r.fotosDe||{}).forEach(([q,n])=>{(resumo[q]=resumo[q]||{itens:[],fotos:0}).fotos=n;});
   const c={rel:o.id,papel:o.papel,secoes:o.secoes||[],parteId:o.parteId||null,
-    log:Object.fromEntries(Object.entries(Object.assign({},o.log||{},logMud)).filter(([,x])=>x)),hist:o.hist||{},fotosT:o.fotosT||{},enviadoEm:o.enviadoEm||null,
+    log:Object.fromEntries(Object.entries(Object.assign({},o.log||{},logMud)).filter(([,x])=>x)),hist:o.hist||{},fotosT:o.fotosT||{},fotosId:o.fotosId||{},rotulos:o.rotulos||{},enviadoEm:o.enviadoEm||null,
     baseMain:r.baseMain,fotosMain:r.fotosMain,dono:o.dono||'',participantes:o.participantes||[],
     juntadoSemSalvar:o.papel==='dono'&&(r.autores.size>0||!!o.juntadoSemSalvar)};
   const nomes=[...r.autores].filter(([q])=>q!=='VOCÊ').map(([q,t])=>q+(t?' ('+horaCurta(t)+')':''));
   let msg=o.msgVazia||'Relatório carregado. Continue de onde parou.';
   if(nomes.length)msg='Juntei o que chegou de: '+nomes.join(', ')+'.'+(o.papel==='dono'?' Salve na nuvem para guardar no relatório.':'');
   if((r.vencidos||[]).length)msg+=' '+(o.dono||'O arquiteto')+' ficou com outra versão em: '+r.vencidos.map(colabNomeCampo).join(', ')+'.';
+  /* para onde a tela volta: quem entra numa parte vai para a primeira seção dela; quem só juntou continua onde estava */
+  const S=est.modo==='rm'?RM_SECS:SECS;
+  let volta=o.entrada?Math.max(0,S.findIndex(id=>(o.secoes||[]).includes(id))):(o.manterSecao&&(est.modo||'visita')===MODO?cur:0);
+  _restaurando=true;   /* nada mais grava por cima até a tela recarregar */
+  try{await fotosGravar((est.fotos||[]).filter(f=>f.dataUrl&&!_fotosNoBanco.has(aprSig(f))));}catch(e){}   /* sem o banco, as fotos seguem junto do rascunho */
   try{
-    localStorage.setItem(STORAGE_KEY,JSON.stringify(est));
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(estadoParaGuardar(est,true)));
     localStorage.setItem(CLOUD_ID_KEY,o.id);
     if(o.sync)localStorage.setItem(SYNC_KEY,o.sync);
     localStorage.setItem('dor360_local_mtime',String(Date.now()));
+    marcarEmDia(c.juntadoSemSalvar);
     colabGravar(c);
-    sessionStorage.setItem(COLAB_POS,JSON.stringify({over,excl:r.excl,msg}));
+    sessionStorage.setItem(COLAB_POS,JSON.stringify({over,excl:r.excl,msg,resumo,papel:o.papel,
+      vencidos:(r.vencidos||[]).length?(o.dono||'O arquiteto')+' ficou com outra versão em: '+r.vencidos.map(colabNomeCampo).join(', ')+'.':''}));
     sessionStorage.setItem('dor360_novo_modo',est.modo||'visita');
+    sessionStorage.setItem('dor360_volta',String(volta));
   }catch(e){
+    _restaurando=false;
     colabMsg('Não coube no armazenamento deste aparelho. Apague fotos que não usa mais e tente de novo.','erro');
     return;
   }
@@ -5435,8 +5719,26 @@ function colabPosRecarga(){
     c.fotosBase=colabSigs(est.fotos).filter(s=>!ex.has(s));
     colabGravar(c);
   }
-  if(pos&&pos.msg)colabAviso(pos.msg);
+  if(pos&&pos.resumo&&Object.keys(pos.resumo).length)colabMostrarChegou(pos);
+  else if(pos&&pos.msg)colabAviso(pos.msg);
   colabFaixa();
+  colabVigiar();
+}
+/* depois de juntar: o que veio de cada pessoa */
+function colabMostrarChegou(pos){
+  const dono=pos.papel==='dono';
+  const html='<div class="mnuv-titulo">O que chegou</div>'+
+    '<div class="colab-intro">'+(dono?'Já está no relatório deste aparelho. Salve na nuvem para guardar.':'Já está na sua tela.')+(pos.vencidos?' '+colabEsc(pos.vencidos):'')+'</div>'+
+    Object.entries(pos.resumo).map(([q,x])=>{
+      const secs=[...new Set(x.itens.map(i=>i.s))].sort((a,b)=>colabOrdemSecao(a)-colabOrdemSecao(b));
+      return '<div class="colab-conf"><div class="cc-sec">'+colabEsc(q)+'</div>'+
+        '<div class="cc-campo">'+[x.itens.length?x.itens.length+(x.itens.length>1?' respostas':' resposta'):'',x.fotos?x.fotos+(x.fotos>1?' fotos':' foto'):''].filter(Boolean).join(' e ')+'</div>'+
+        secs.map(sn=>'<div class="chegou-sec">'+colabEsc(sn)+'</div>'+x.itens.filter(i=>i.s===sn).map(i=>'<div class="chegou-item"><b>'+colabEsc(i.c)+'</b>'+colabEsc(i.v)+'</div>').join('')).join('')+
+        '</div>';
+    }).join('')+
+    (dono?'<button class="mnuv-btn-salvar" onclick="concluirModalColab();colabSalvarDono()">Salvar na nuvem</button><button class="colab-link" onclick="fecharModalColab()">CONFERIR ANTES DE SALVAR</button>'
+         :'<button class="mnuv-btn-salvar" onclick="fecharModalColab()">Continuar</button>');
+  abrirModalColab(html,null);
 }
 
 /* quem salva a visita principal passa a ser a referência deste aparelho */
@@ -5460,6 +5762,12 @@ function fecharModalColab(){
   const cb=fecharModalColab.cancelar;fecharModalColab.cancelar=null;
   if(cb)cb();
 }
+/* toque fora da janela: com texto digitado, só fecha no ✕ */
+function fecharModalColabFora(){
+  const b=document.getElementById('modal-colab-box');
+  if([...b.querySelectorAll('textarea,input[type="text"],input[type="email"]')].some(e=>e.value.trim()))return;
+  fecharModalColab();
+}
 function concluirModalColab(){fecharModalColab.cancelar=null;document.getElementById('modal-colab').style.display='none';}
 function colabAviso(txt){
   const v=document.querySelector('.toast-app');if(v)v.remove();
@@ -5472,22 +5780,23 @@ function colabMsg(txt,tipo){
   if(m&&m.style.display==='block')nuvemMsg(txt,tipo);else colabAviso(txt);
 }
 
-/* campos com versões diferentes: a pessoa escolhe qual fica */
+/* campos com versões diferentes: a pessoa escolhe qual fica; em comentário, pode ficar com todas */
 function colabResolver(r,cb){
   if(!r.conflitos.length){cb(null);return;}
   const html='<div class="mnuv-titulo">Versões diferentes</div>'+
-    '<div class="colab-intro">O resto já foi juntado. Nestes campos, duas pessoas escreveram coisas diferentes. Escolha qual versão fica.</div>'+
+    '<div class="colab-intro">O resto já foi juntado. Nestes campos, mais de uma pessoa escreveu. Escolha o que fica.</div>'+
     r.conflitos.map((k,i)=>{
-      const f=r.final[k];
+      const f=r.final[k],junta=colabJuntavel(k)&&f.ops.filter(x=>(x.v||'').trim()).length>1;
       return '<div class="colab-conf"><div class="cc-sec">'+colabEsc(colabNomeSecao(colabSecao(k)))+'</div><div class="cc-campo">'+colabEsc(colabNomeCampo(k))+'</div>'+
-        f.ops.map((x,j)=>'<label class="colab-op"><input type="radio" name="cf'+i+'" value="'+j+'"'+(j===f.padrao?' checked':'')+'><span><b>'+colabEsc(x.meu?'VOCÊ, NESTE APARELHO':x.quem+' · '+horaCurta(x.t))+'</b>'+colabEsc(colabMostra(k,x.v))+'</span></label>').join('')+
+        (junta?'<label class="colab-op todas"><input type="radio" name="cf'+i+'" value="todas" checked><span><b>FICAR COM TODAS</b>'+colabEsc(colabTodas(f))+'</span></label>':'')+
+        f.ops.map((x,j)=>'<label class="colab-op"><input type="radio" name="cf'+i+'" value="'+j+'"'+(!junta&&j===f.padrao?' checked':'')+'><span><b>'+colabEsc(x.meu?'VOCÊ, NESTE APARELHO':'SÓ '+x.quem+' · '+horaCurta(x.t))+'</b>'+colabEsc(colabMostra(k,x.v))+'</span></label>').join('')+
         '</div>';
     }).join('')+
     '<button class="mnuv-btn-salvar" id="colab-ok">Juntar com essas escolhas</button>';
   abrirModalColab(html,()=>cb(false));
   document.getElementById('colab-ok').onclick=()=>{
     const box=document.getElementById('modal-colab-box'),esc={};
-    r.conflitos.forEach((k,i)=>{const s=box.querySelector('input[name="cf'+i+'"]:checked');esc[k]=s?+s.value:r.final[k].padrao;});
+    r.conflitos.forEach((k,i)=>{const m=box.querySelector('input[name="cf'+i+'"]:checked');esc[k]=m?(m.value==='todas'?'todas':+m.value):r.final[k].padrao;});
     concluirModalColab();
     cb(esc);
   };
@@ -5522,21 +5831,27 @@ async function colabParticipar(id){
     if(!principal)throw new Error('não encontrado');
     const eu=meuEmail();
     if(principal.salvo_por&&principal.salvo_por===eu){carregarRelatorioNuvem(id);return;}   // a visita é sua: abre normalmente
-    const partes=await colabBuscarPartes(id);
-    const minha=partes.find(p=>eu&&p.salvo_por===eu)||null,me=(minha&&minha.estado)||{};
+    const est0=principal.estado||{},apl0=est0.partesAplicadas||{};
+    const partes=await colabBuscarPartes(id,{apl:apl0,sigs:new Set(colabSigs(est0.fotos)),aviso:colabMsg});
+    /* o que esta pessoa já tinha enviado: a parte (respostas) e uma linha por foto */
+    const minhasTodas=partes.filter(x=>eu&&x.salvo_por===eu);
+    const minha=minhasTodas.find(x=>!(x.estado&&x.estado.fotoSig))||null,me=(minha&&minha.estado)||{};
+    const minhasFotos=(me.fotos||[]).concat(...minhasTodas.filter(x=>x!==minha).map(x=>(x.estado&&x.estado.fotos)||[]));
+    const fotosT={},fotosId={},rotulos={},hist={};
+    (me.fotos||[]).forEach(f=>{fotosT[aprSig(f)]=f.t;});
+    minhasTodas.forEach(x=>{const e=x.estado||{};if(e.fotoSig){fotosT[e.fotoSig]=e.salvoEm||e.t||x.updated_at;fotosId[e.fotoSig]=x.id;if(e.rotulo!==undefined)rotulos[e.fotoSig]=e.rotulo;}});
+    Object.entries(me.campos||{}).forEach(([k,x])=>{hist[k]=[x.v||''];});
     const cloudId=localStorage.getItem(CLOUD_ID_KEY);
     const nomeLocal=((MODO==='rm'?(document.getElementById('rm-nome')||{}).value:(document.getElementById('nome')||{}).value)||'').trim();
     const info={nome:(principal.nome_imovel||'SEM NOME').toUpperCase(),dono:nomeDoEmail(principal.salvo_por),trocar:(nomeLocal&&cloudId!==id)?nomeLocal.toUpperCase():''};
     colabEscolherSecoes((principal.estado&&principal.estado.modo)||'visita',me.secoes,info,secoes=>{
       if(secoes===null){carregarListaNuvem();return;}
-      const outras=partes.filter(p=>p!==minha);
-      const minhaAp=minha&&((principal.estado||{}).partesAplicadas||{})[minha.id];
-      const r=colabJuntar({inicio:principal.estado,principal,partes:outras,minhas:me.campos,minhasFotos:me.fotos,minhaAp});
-      const fotosT={},hist={};(me.fotos||[]).forEach(f=>{fotosT[aprSig(f)]=f.t;});
-      Object.entries(me.campos||{}).forEach(([k,x])=>{hist[k]=[x.v||''];});
+      const outras=partes.filter(x=>!(eu&&x.salvo_por===eu));
+      const minhaAp=minha&&apl0[minha.id];
+      const r=colabJuntar({inicio:principal.estado,principal,partes:outras,minhas:me.campos,minhasFotos,minhaAp});
       colabResolver(r,esc=>{
         if(esc===false){carregarListaNuvem();return;}
-        colabFinalizar(r,esc,{id,papel:'parte',secoes,parteId:minha&&minha.id,log:me.campos,hist,fotosT,enviadoEm:me.salvoEm,sync:principal.updated_at,
+        colabFinalizar(r,esc,{id,papel:'parte',entrada:true,secoes,parteId:minha&&minha.id,log:me.campos,hist,fotosT,fotosId,rotulos,enviadoEm:me.salvoEm,sync:principal.updated_at,
           dono:info.dono,participantes:colabNomes(outras),
           msgVazia:'Pronto. Preencha a sua parte. O topo da tela mostra o que ainda falta enviar.'});
       });
@@ -5548,58 +5863,111 @@ async function colabParticipar(id){
 async function colabAtualizar(){
   const id=localStorage.getItem(CLOUD_ID_KEY),c=colabAtual();
   if(!id)return;
+  if(c&&c.papel==='parte'&&!c.base){colabParticipar(id);return;}   /* referência perdida: entra de novo na parte */
   if(!c||!c.base){carregarRelatorioNuvem(id);return;}
+  if(colabAtualizar.ocupado)return;colabAtualizar.ocupado=true;
   colabMsg('Buscando o que chegou...');
   try{
     const est=capturarEstadoCompleto();
-    const rows=await sbReq('relatorios?id=eq.'+id+'&select=*');
-    const principal=rows&&rows[0];
+    /* a visita principal só é baixada de novo se mudou desde a última vez */
+    const leve=await sbReq('relatorios?id=eq.'+id+'&select=id,updated_at,salvo_por');
+    let principal=leve&&leve[0];
     if(!principal)throw new Error('não encontrado');
-    const eu=meuEmail();
-    const partes=(await colabBuscarPartes(id)).filter(p=>p.id!==c.parteId&&!(c.papel==='parte'&&p.salvo_por===eu));
+    if(!(c.baseMain&&principal.updated_at&&principal.updated_at===localStorage.getItem(SYNC_KEY))){
+      const rows=await sbReq('relatorios?id=eq.'+id+'&select=*');
+      principal=rows&&rows[0];
+      if(!principal)throw new Error('não encontrado');
+    }
+    const eu=meuEmail(),pe=principal.estado;
+    const apl=Object.assign({},(pe&&pe.partesAplicadas)||{});
+    Object.entries(est.partesAplicadas||{}).forEach(([x,t])=>{if(!apl[x]||t>apl[x])apl[x]=t;});
+    const partes=await colabBuscarPartes(id,{apl,sigs:new Set(colabSigs(est.fotos)),aviso:colabMsg,
+      fora:x=>x.id===c.parteId||(c.papel==='parte'&&x.salvo_por===eu)});
     const r=colabJuntar({inicio:est,base:c.base,fotosBase:c.fotosBase,baseMain:c.baseMain,fotosMain:c.fotosMain,log:c.log,hist:c.hist,principal,partes,todos:c.papel!=='parte'});
+    colabAtualizar.ocupado=false;
     colabResolver(r,esc=>{
       if(esc===false)return;
-      colabFinalizar(r,esc,{id,papel:c.papel,secoes:c.secoes,parteId:c.parteId,log:c.log,hist:c.hist,fotosT:c.fotosT,enviadoEm:c.enviadoEm,sync:principal.updated_at,
-        dono:c.papel==='parte'?nomeDoEmail(principal.salvo_por):'',participantes:colabNomes(partes),juntadoSemSalvar:c.juntadoSemSalvar,
+      colabFinalizar(r,esc,{id,papel:c.papel,manterSecao:true,secoes:c.secoes,parteId:c.parteId,log:c.log,hist:c.hist,fotosT:c.fotosT,fotosId:c.fotosId,rotulos:c.rotulos,enviadoEm:c.enviadoEm,sync:principal.updated_at,
+        dono:c.papel==='parte'?nomeDoEmail(principal.salvo_por):'',participantes:[...new Set([...(c.participantes||[]),...colabNomes(partes)])],juntadoSemSalvar:c.juntadoSemSalvar,
         msgVazia:'Tudo em dia. Ninguém enviou nada novo.'});
     });
   }catch(err){console.error(err);colabMsg(erroHumano(err),'erro');}
+  colabAtualizar.ocupado=false;
 }
 
 /* envia só o que esta pessoa mudou, com as fotos que ela tirou */
 async function salvarParteNuvem(){
   const c=colabAtual();if(!c)return;
+  if(!c.base){colabAviso('Toque em JUNTAR O QUE CHEGOU antes de enviar a sua parte.');return;}
+  if(salvarParteNuvem.ocupado)return;salvarParteNuvem.ocupado=true;
   const btn=document.getElementById('btn-salvar-nuvem');
   if(btn){btn.disabled=true;btn.textContent='Enviando...';}
+  let nf=0;
   try{
-    const est=capturarEstadoCompleto(),agora=new Date().toISOString(),eu=meuEmail();
+    const est=capturarEstadoCompleto(),agora=new Date().toISOString(),eu=meuEmail(),nomeV=nomeImovelDe(est);
     const dif=colabDif(colabSnap(est),c.base||{}),log=c.log||{},campos={};
     Object.entries(dif).forEach(([k,v])=>{
       const s=colabSecao(k);if(!s)return;
       const p=log[k];
       campos[k]={v,d:colabD(est,k),t:(p&&p.v===v&&p.t)?p.t:agora,s};
     });
-    const fb=new Set(c.fotosBase||[]),ft=c.fotosT||{},nft={},fotosP=[];
-    (est.fotos||[]).forEach(f=>{const s=aprSig(f);if(fb.has(s))return;nft[s]=ft[s]||agora;fotosP.push({label:f.label,dataUrl:f.dataUrl,t:nft[s]});});
-    const estado={versao:1,parteDe:c.rel,modo:est.modo,autor:eu,salvoEm:agora,secoes:c.secoes||[],campos,fotos:fotosP};
-    const payload={responsavel:nomeDoEmail(eu)||'PARTICIPANTE',nome_imovel:'PARTE · '+nomeImovelDe(est),status:'rascunho',updated_at:agora,estado,salvo_por:eu||null};
+    const fb=new Set(c.fotosBase||[]),ft=c.fotosT=c.fotosT||{},fid=c.fotosId=c.fotosId||{},rot=c.rotulos=c.rotulos||{};
+    const minhas=(est.fotos||[]).filter(f=>!fb.has(aprSig(f))),novas=minhas.filter(f=>!fid[aprSig(f)]);
+    Object.keys(ft).forEach(s=>{if(!fid[s])delete ft[s];});   /* foto enviada pelo formato antigo: sobe de novo, no registro dela */
+    /* 1. respostas: um registro só por pessoa, leve */
+    const estado={versao:1,parteDe:c.rel,modo:est.modo,autor:eu,salvoEm:agora,secoes:c.secoes||[],campos,fotos:[]};
+    const corpo={responsavel:nomeDoEmail(eu)||'PARTICIPANTE',nome_imovel:'PARTE · '+nomeV,status:'rascunho',updated_at:agora,estado,salvo_por:eu||null};
     let id=c.parteId;
-    if(!id&&eu){const ex=await sbReq('relatorios?select=id&estado->>parteDe=eq.'+c.rel+'&salvo_por=eq.'+encodeURIComponent(eu));if(ex&&ex[0])id=ex[0].id;}
-    if(id)await sbReq('relatorios?id=eq.'+id,{method:'PATCH',body:payload});
-    else{const res=await sbReq('relatorios',{method:'POST',body:payload});id=res&&res[0]&&res[0].id;}
-    c.parteId=id||null;c.log=campos;c.fotosT=nft;c.enviadoEm=agora;
+    if(!id&&eu){
+      const ex=await sbReq('relatorios?select=id,sig:estado->>fotoSig&estado->>parteDe=eq.'+c.rel+'&salvo_por=eq.'+encodeURIComponent(eu));
+      const meu=(ex||[]).find(x=>!x.sig);if(meu)id=meu.id;
+    }
+    if(id)await sbReq('relatorios?id=eq.'+id,{method:'PATCH',body:corpo});
+    else{const res=await sbReq('relatorios',{method:'POST',body:corpo});id=res&&res[0]&&res[0].id;}
+    c.parteId=id||null;c.log=campos;c.enviadoEm=agora;
     c.hist=c.hist||{};
     Object.entries(campos).forEach(([k,x])=>{const h=c.hist[k]||[];if(!h.includes(x.v))h.push(x.v);c.hist[k]=h.slice(-6);});
     colabGravar(c);
-    const n=Object.keys(campos).length,nf=fotosP.length;
-    const itens=colabContaTxt({campos:n,fotos:nf});
+    /* 2. fotos: cada uma no seu registro; só sobe a que ainda não subiu. Se a conexão cair no meio, o que já subiu fica */
+    const linhaFoto=(f,s,t)=>({responsavel:nomeDoEmail(eu)||'PARTICIPANTE',nome_imovel:'FOTO · '+nomeV,status:'rascunho',updated_at:agora,salvo_por:eu||null,
+      estado:{versao:1,parteDe:c.rel,modo:est.modo,autor:eu,fotoSig:s,t,salvoEm:t,rotulo:f.label||'',campos:{},fotos:[{label:f.label,dataUrl:f.dataUrl,t}]}});
+    for(const f of novas){
+      const s=aprSig(f),t=agora;
+      if(btn)btn.textContent='Enviando foto '+(nf+1)+' de '+novas.length+'...';
+      colabAndamento('Enviando foto '+(nf+1)+' de '+novas.length+'...');
+      const res=await sbReq('relatorios',{method:'POST',body:linhaFoto(f,s,t)});
+      fid[s]=(res&&res[0]&&res[0].id)||'';ft[s]=t;rot[s]=f.label||'';nf++;
+      colabGravar(c);
+    }
+    /* legenda trocada depois do envio */
+    for(const f of minhas){
+      const s=aprSig(f);
+      if(fid[s]&&rot[s]!==undefined&&rot[s]!==(f.label||'')){
+        await sbReq('relatorios?id=eq.'+fid[s],{method:'PATCH',body:linhaFoto(f,s,ft[s]||agora)});
+        rot[s]=f.label||'';colabGravar(c);
+      }
+    }
+    /* foto que saiu deste aparelho, ou que já entrou no relatório: o registro dela não é mais necessário */
+    const tenho=new Set(minhas.map(aprSig));
+    for(const s of Object.keys(fid)){
+      if(tenho.has(s))continue;
+      if(fid[s])await sbReq('relatorios?id=eq.'+fid[s],{method:'DELETE',prefer:'return=minimal'}).catch(()=>{});
+      delete fid[s];delete ft[s];delete rot[s];
+    }
+    colabGravar(c);
+    const itens=colabContaTxt({campos:Object.keys(campos).length,fotos:nf});
     colabMsg(itens?'Sua parte foi enviada ('+itens+').'+(c.dono?' '+c.dono+' vai juntar no relatório.':''):'Sua parte está em dia. Nada novo para enviar.');
-    colabFaixa();
     if(document.getElementById('modal-nuvem').style.display==='block')carregarListaNuvem();
-  }catch(err){console.error(err);colabMsg(erroHumano(err),'erro');}
+  }catch(err){
+    console.error(err);
+    colabMsg((nf?nf+(nf>1?' fotos foram enviadas':' foto foi enviada')+'; o resto fica para a próxima tentativa. ':'')+erroHumano(err),'erro');
+  }
+  salvarParteNuvem.ocupado=false;
+  colabFaixa();
   if(btn){btn.disabled=false;colabRotuloSalvar();}
 }
+/* texto de andamento no próprio botão da faixa, sem cobrir a tela */
+function colabAndamento(txt){const b=document.getElementById('cf-b1');if(b&&souParticipante())b.textContent=txt.toUpperCase();}
 
 /* ── o que aparece na tela ── */
 function colabRotuloSalvar(){
@@ -5613,6 +5981,8 @@ function colabFaixa(){
   const parte=!!(c&&c.papel==='parte');
   const dono=!!(c&&c.papel==='dono'&&((c.participantes||[]).length||(window._convidados||[]).length||c.juntadoSemSalvar));
   f.hidden=!(parte||dono);
+  const be=document.getElementById('btn-equipe');
+  if(be){be.hidden=parte;be.textContent=dono?'EQUIPE DA VISITA':'VISITA EM EQUIPE';}
   document.querySelectorAll('.section.minha-parte').forEach(s=>s.classList.remove('minha-parte'));
   if(!(parte||dono))return;
   const tit=document.getElementById('cf-tit'),sub=document.getElementById('cf-sub'),b1=document.getElementById('cf-b1'),b2=document.getElementById('cf-b2');
@@ -5623,17 +5993,58 @@ function colabFaixa(){
     const n=colabPendentes(c);
     if(n.total){sub.textContent=colabContaTxt(n)+' ainda não '+(n.total>1?'enviadas':'enviada');sub.className='alerta';}
     else sub.textContent=c.enviadoEm?'Tudo enviado · '+horaCurta(c.enviadoEm):'Nada preenchido ainda';
-    b1.textContent='ENVIAR MINHA PARTE';b2.textContent='JUNTAR O QUE CHEGOU';
-    b1.classList.toggle('forte',n.total>0);b2.classList.remove('forte');
+    if(_colabChegou)sub.textContent+=' · visita atualizada por '+Object.keys(_colabChegou).join(', ');
+    if(!salvarParteNuvem.ocupado)b1.textContent='ENVIAR MINHA PARTE';
+    b2.textContent='JUNTAR O QUE CHEGOU';
+    b1.classList.toggle('forte',n.total>0);b2.classList.toggle('forte',!!_colabChegou&&!n.total);
   }else{
     tit.textContent='VISITA EM EQUIPE';
-    const nomes=[...new Set([...(c.participantes||[]),...(window._convidados||[]).map(colabNomePessoa)])];
-    if(c.juntadoSemSalvar){sub.textContent='Partes juntadas · falta salvar na nuvem';sub.className='alerta';}
+    const nomes=[...new Set([...(c.participantes||[]),...(window._convidados||[])].map(x=>String(x).includes('@')?nomeDoEmail(x):x))];
+    if(_colabChegou){sub.textContent='Chegou parte de '+colabChegouTxt()+' · toque em juntar';sub.className='alerta';}
+    else if(c.juntadoSemSalvar){sub.textContent='Partes juntadas · falta salvar na nuvem';sub.className='alerta';}
     else sub.textContent=nomes.length?'Com '+nomes.join(', '):'Toque em juntar para trazer o que chegou';
     b1.textContent='JUNTAR O QUE CHEGOU';b2.textContent='SALVAR NA NUVEM';
-    b1.classList.remove('forte');b2.classList.toggle('forte',!!c.juntadoSemSalvar);
+    b1.classList.toggle('forte',!!_colabChegou);b2.classList.toggle('forte',!_colabChegou&&!!c.juntadoSemSalvar);
   }
 }
+/* ── avisos: o app confere sozinho se chegou convite ou parte (ao voltar para o app e a cada minuto) ── */
+var _colabChegou=null,_vigiaOcupada=false;
+function colabChegouTxt(){
+  return Object.entries(_colabChegou||{}).map(([q,x])=>q+(x.f?' ('+x.f+(x.f>1?' fotos':' foto')+')':'')).join(', ');
+}
+async function colabVigiar(){
+  if(_vigiaOcupada||document.hidden||navigator.onLine===false||!meuEmail()||_restaurando)return;
+  _vigiaOcupada=true;
+  try{
+    const home=document.getElementById('modo-home');
+    if(home&&home.style.display==='flex')await colabConvitesHome();else await colabConvitesAviso();
+    const c=colabAtual(),id=localStorage.getItem(CLOUD_ID_KEY);
+    if(c&&id&&c.base){
+      let novo=null;
+      if(c.papel==='dono'&&((c.participantes||[]).length||(window._convidados||[]).length)){
+        const apl=window._partesAplicadas||{},sigs=new Set(fotos.map(aprSig)),por={};
+        (await colabListarPartes(id)).forEach(r=>{
+          const q=nomeDoEmail(r.autor||r.salvo_por);
+          if(r.sig){if(!colabFotoDispensada(r,{apl,sigs}))(por[q]=por[q]||{f:0}).f++;}
+          else if((r.em||r.updated_at||'')>(apl[r.id]||''))por[q]=por[q]||{f:0};
+        });
+        if(Object.keys(por).length)novo=por;
+      }else if(c.papel==='parte'){
+        const leve=await sbReq('relatorios?id=eq.'+id+'&select=updated_at,salvo_por');
+        if(leve&&leve[0]&&leve[0].updated_at&&leve[0].updated_at!==localStorage.getItem(SYNC_KEY))novo={[nomeDoEmail(leve[0].salvo_por)]:{f:0}};
+      }
+      const mudou=JSON.stringify(_colabChegou)!==JSON.stringify(novo);
+      _colabChegou=novo;
+      colabFaixa();
+      if(mudou&&home&&home.style.display==='flex')try{montarHome();}catch(e){}
+    }
+  }catch(e){}
+  _vigiaOcupada=false;
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)colabVigiar();});
+window.addEventListener('pageshow',colabVigiar);
+window.addEventListener('online',colabVigiar);
+setInterval(colabVigiar,60000);
 function colabBotao(n){
   const parte=souParticipante();
   if(n===1)return parte?salvarParteNuvem():colabAtualizar();
@@ -5674,11 +6085,9 @@ function colabAvisoPerda(){
 var _colabT=null;
 function colabAgendarFaixa(){if(!colabLer())return;clearTimeout(_colabT);_colabT=setTimeout(colabFaixa,800);}
 ['input','change','click'].forEach(ev=>document.addEventListener(ev,colabAgendarFaixa,true));
-function colabNomes(partes){return [...new Set((partes||[]).map(p=>colabNomePessoa((p.estado&&p.estado.autor)||p.salvo_por)).filter(Boolean))];}
-function colabNomePessoa(email){
-  const p=(window._equipe||[]).find(x=>x.email===String(email||'').toLowerCase());
-  return p?p.nome.toUpperCase():nomeDoEmail(email);
-}
+/* quem já enviou parte: guarda o e-mail; o nome sai da lista da equipe na hora de mostrar */
+function colabNomes(partes){return [...new Set((partes||[]).map(p=>String((p.estado&&p.estado.autor)||p.salvo_por||'').toLowerCase()).filter(Boolean))];}
+function colabNomePessoa(email){return nomeDoEmail(email);}
 function colabMarcarMapa(){
   const c=colabAtual();if(!c||c.papel!=='parte')return;
   const S=secsAtual();
@@ -5691,7 +6100,7 @@ function colabMarcarMapa(){
 /* cartão da visita: quem foi chamado e quem já enviou */
 function colabLinhaPartes(r){
   const ps=_nuvemPartes[r.id]||[],conv=Array.isArray(r.convidados)?r.convidados:[];
-  const pessoas=[...new Set([...conv,...ps.map(p=>p.salvo_por).filter(Boolean)])];
+  const pessoas=[...new Set([...conv,...ps.map(p=>p.salvo_por).filter(Boolean)].map(e=>String(e).toLowerCase()))];
   if(!pessoas.length)return '';
   return '<div class="mnuv-partes">EQUIPE: '+pessoas.map(e=>{
     const p=ps.find(x=>x.salvo_por===e);
@@ -5700,95 +6109,195 @@ function colabLinhaPartes(r){
 }
 function colabBotoesCartao(r,ativo){
   const eu=meuEmail(),meu=!r.salvo_por||r.salvo_por===eu,part=ativo&&souParticipante();
-  if(ativo)return '<button class="mnuv-b principal" onclick="colabAtualizar()">JUNTAR O QUE CHEGOU</button>'+
-    (part?'':'<button class="mnuv-b principal" onclick="colabAbrirChamar()">CHAMAR PARA PREENCHER</button>');
+  const equipe=part||(Array.isArray(r.convidados)&&r.convidados.length)||(_nuvemPartes[r.id]||[]).length;
+  if(ativo)return (equipe?'<button class="mnuv-b principal" onclick="colabAtualizar()">JUNTAR O QUE CHEGOU</button>':'')+
+    (part?'':'<button class="mnuv-b principal" onclick="fecharModalNuvem();colabAbrirChamar()">'+(equipe?'EQUIPE DA VISITA':'VISITA EM EQUIPE')+'</button>');
   if(meu)return `<button class="mnuv-b principal" onclick="abrirRelatorioNuvem(this,'${r.id}')">ABRIR</button>`;
   return `<button class="mnuv-b principal" onclick="colabParticipar('${r.id}')">PREENCHER MINHA PARTE</button><button class="mnuv-b" onclick="abrirRelatorioNuvem(this,'${r.id}')">ABRIR</button>`;
 }
 
-/* ── chamar pessoas: a visita aparece na tela inicial do app delas ── */
+/* ── visita em equipe: quem preenche junto. A visita aparece na tela inicial do app de cada pessoa ── */
 function colabRecentes(){try{return JSON.parse(localStorage.getItem('dor360_chamados')||'[]');}catch(e){return [];}}
-/* chamar: a equipe cadastrada aparece por grupo; quem não está nela entra pelo e-mail */
+const GRUPOS_EQUIPE=['ENGENHEIROS','ARQUITETOS'];
+function grupoDe(p){return /arquit/i.test(p.grupo||'')?'ARQUITETOS':'ENGENHEIROS';}
+function equipeOrdenada(){return (window._equipe||[]).slice().sort((a,b)=>String(a.nome).localeCompare(String(b.nome),'pt-BR'));}
+function emailValido(e){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);}
+var _chamarSel=null;   /* quem está marcado na janela, antes de salvar */
 async function colabAbrirChamar(){
+  if(souParticipante()){colabAviso('Quem monta a equipe é quem abriu a visita.');return;}
   if(!window._equipe){try{await colabCarregarEquipe();}catch(e){}}
-  const lista=window._convidados||[],eq=window._equipe||[];
-  const grupos=[...new Set(eq.map(p=>p.grupo))];
-  const botao=e=>lista.includes(e)
-    ?'<button type="button" class="sel" onclick="colabDesconvidar(\''+colabEsc(e)+'\')">✓ '+colabEsc(colabNomePessoa(e))+'</button>'
-    :'<button type="button" onclick="colabConvidar(\''+colabEsc(e)+'\')">+ '+colabEsc(colabNomePessoa(e))+'</button>';
-  const naEquipe=e=>eq.some(p=>p.email===e);
-  const fora=[...new Set([...lista,...colabRecentes()])].filter(e=>!naEquipe(e));
-  const html='<div class="mnuv-titulo">Chamar para preencher</div>'+
-    '<div class="colab-intro">Toque no nome. A visita aparece na tela inicial do app da pessoa, com o botão PREENCHER MINHA PARTE. Toque de novo para tirar.</div>'+
-    (eq.length?grupos.map(g=>'<div class="colab-rot">'+colabEsc(g)+'</div><div class="colab-sec">'+eq.filter(p=>p.grupo===g).map(p=>botao(p.email)).join('')+'</div>').join('')
-      :'<div class="colab-aviso">A equipe de engenharia ainda não foi cadastrada. Toque em CADASTRAR EQUIPE abaixo.</div>')+
+  _chamarSel=(window._convidados||[]).slice();
+  colabDesenharChamar();
+}
+function colabDesenharChamar(){
+  if(!_chamarSel)_chamarSel=(window._convidados||[]).slice();
+  const eu=meuEmail(),eq=equipeOrdenada().filter(p=>p.email!==eu),sel=_chamarSel;
+  const botao=e=>'<button type="button" class="'+(sel.includes(e)?'sel':'')+'" data-e="'+colabEsc(e)+'" onclick="colabMarcarChamado(this)">'+colabEsc(nomeDoEmail(e))+'</button>';
+  const fora=[...new Set([...sel,...colabRecentes()])].filter(e=>e!==eu&&!eq.some(p=>p.email===e));
+  const html='<div class="mnuv-titulo">Visita em equipe</div>'+
+    '<div class="colab-intro">Marque quem vai preencher junto e salve. A visita aparece na tela inicial do app de cada pessoa, com o botão PREENCHER MINHA PARTE.</div>'+
+    (eq.length?GRUPOS_EQUIPE.map(g=>{const l=eq.filter(p=>grupoDe(p)===g);return l.length?'<div class="colab-rot">'+g+'</div><div class="colab-sec">'+l.map(p=>botao(p.email)).join('')+'</div>':'';}).join('')
+      :'<div class="colab-aviso">A lista de pessoas ainda não foi cadastrada. Toque em EDITAR LISTA DE PESSOAS.</div>')+
     (fora.length?'<div class="colab-rot">OUTRAS PESSOAS</div><div class="colab-sec">'+fora.map(botao).join('')+'</div>':'')+
-    '<div class="colab-rot">OUTRA PESSOA (E-MAIL)</div>'+
-    '<input class="mnuv-busca colab-email" id="colab-email" type="email" inputmode="email" autocomplete="off" placeholder="nome.sobrenome@rededor.com.br">'+
-    '<button class="mnuv-btn-salvar" onclick="colabConvidar(document.getElementById(\'colab-email\').value)">Chamar</button>'+
-    '<button class="colab-link" onclick="colabEditarEquipe()">'+(eq.length?'EDITAR EQUIPE':'CADASTRAR EQUIPE')+'</button>';
+    '<button class="mnuv-btn-salvar" id="colab-chamar-ok" onclick="colabConfirmarChamados()"></button>'+
+    '<details class="colab-mais"><summary>CHAMAR ALGUÉM FORA DA LISTA</summary>'+
+      '<input class="mnuv-busca colab-email" id="colab-email" type="email" inputmode="email" autocomplete="off" autocapitalize="off" placeholder="nome.sobrenome@rededor.com.br">'+
+      '<button type="button" class="mnuv-b principal" onclick="colabIncluirEmail()">INCLUIR NA VISITA</button></details>'+
+    '<button class="colab-link" onclick="colabEditarEquipe()">EDITAR LISTA DE PESSOAS</button>';
   abrirModalColab(html,null);
+  colabRotuloChamar();
 }
-async function colabConvidar(email){
-  email=String(email||'').trim().toLowerCase();
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){colabAviso('Digite o e-mail completo da pessoa.');return;}
-  const l=window._convidados=(window._convidados||[]);
-  if(!l.includes(email))l.push(email);
+function colabMarcarChamado(b){
+  const e=b.dataset.e,i=_chamarSel.indexOf(e);
+  if(i>=0)_chamarSel.splice(i,1);else _chamarSel.push(e);
+  b.classList.toggle('sel',i<0);
+  colabRotuloChamar();
+}
+function colabMudouChamados(){return (window._convidados||[]).slice().sort().join(',')!==(_chamarSel||[]).slice().sort().join(',');}
+function colabRotuloChamar(){
+  const b=document.getElementById('colab-chamar-ok');if(!b)return;
+  const n=(_chamarSel||[]).length,pes=n+(n>1?' pessoas':' pessoa'),mudou=colabMudouChamados();
+  b.textContent=mudou?(n?'Salvar equipe da visita · '+pes:'Salvar visita sem equipe'):(n?'Equipe salva · '+pes:'Marque quem vai preencher');
+  b.disabled=!mudou;
+}
+function colabIncluirEmail(){
+  const email=String(document.getElementById('colab-email').value||'').trim().toLowerCase();
+  if(!emailValido(email)){colabAviso('Digite o e-mail completo da pessoa.');return;}
+  if(!_chamarSel.includes(email))_chamarSel.push(email);
   try{localStorage.setItem('dor360_chamados',JSON.stringify([email,...colabRecentes().filter(e=>e!==email)].slice(0,8)));}catch(e){}
-  await colabSalvarConvites('Pronto. A visita já aparece na tela inicial do app de '+colabNomePessoa(email)+'.');
+  colabDesenharChamar();
 }
-async function colabDesconvidar(email){
-  window._convidados=(window._convidados||[]).filter(e=>e!==email);
-  await colabSalvarConvites(colabNomePessoa(email)+' não vê mais esta visita na tela inicial.');
-}
-async function colabSalvarConvites(ok){
-  salvarRascunhoAutomatico();
+/* salva a equipe da visita de uma vez só (a visita vai para a nuvem junto) */
+async function colabConfirmarChamados(){
+  const b=document.getElementById('colab-chamar-ok');if(b){b.disabled=true;b.textContent='Salvando...';}
+  const antes=(window._convidados||[]).slice();
+  window._convidados=_chamarSel.slice();
   await salvarRascunhoNuvem();
   const t=(document.getElementById('nuvem-aviso')||{}).textContent||'';
-  colabAviso(/salvo na nuvem/i.test(t)?ok:t);
-  colabAbrirChamar();
+  if(/salvo na nuvem/i.test(t)){
+    salvarRascunhoAutomatico();
+    concluirModalColab();_chamarSel=null;
+    colabAviso(window._convidados.length?'Pronto. A visita aparece na tela inicial de: '+window._convidados.map(nomeDoEmail).join(', ')+'.':'A visita ficou sem equipe.');
+  }else{
+    window._convidados=antes;   /* não salvou: vale o que está na nuvem; a marcação fica na janela para tentar de novo */
+    colabAviso(t||'Não foi possível salvar agora. Tente de novo.');
+    colabRotuloChamar();
+  }
   colabFaixa();
 }
 
-/* equipe de engenharia: fica na nuvem (só quem tem login vê), num registro próprio */
+/* lista de pessoas do app: fica na nuvem (só quem tem login vê), num registro próprio */
 async function colabCarregarEquipe(){
   const r=await sbReq('relatorios?select=id,pessoas:estado->pessoas&estado->>tipo=eq.equipe');
-  if(r&&r[0]){window._equipeId=r[0].id;window._equipe=Array.isArray(r[0].pessoas)?r[0].pessoas:[];}
-  else window._equipe=[];
+  if(r&&r[0])guardarEquipe(r[0].id,r[0].pessoas);else guardarEquipe(null,[]);
 }
+async function colabGravarEquipe(pessoas){
+  pessoas=pessoas.map(x=>({grupo:grupoDe(x),nome:String(x.nome).toUpperCase(),email:x.email})).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+  const eu=meuEmail(),agora=new Date().toISOString();
+  const corpo={responsavel:nomeDoEmail(eu)||'EQUIPE',nome_imovel:'EQUIPE DO APP',status:'rascunho',updated_at:agora,estado:{tipo:'equipe',pessoas},salvo_por:eu||null};
+  if(!window._equipeId){const ex=await sbReq('relatorios?select=id&estado->>tipo=eq.equipe');if(ex&&ex[0])window._equipeId=ex[0].id;}
+  const res=window._equipeId?await sbReq('relatorios?id=eq.'+window._equipeId,{method:'PATCH',body:corpo}):await sbReq('relatorios',{method:'POST',body:corpo});
+  if(!res||!res[0])throw new Error('lista não gravada');
+  guardarEquipe(res[0].id,pessoas);
+}
+/* o que está sendo digitado no cadastro fica guardado até salvar */
+function colabRascLer(){try{return JSON.parse(localStorage.getItem('dor360_equipe_rasc')||'{}')||{};}catch(e){return {};}}
+function colabRascEquipe(limpar){
+  const r=colabRascLer();
+  ['nome','email','lista'].forEach(c=>{const el=document.getElementById('eq-'+c);if(el)r[c]=el.value;});
+  (limpar||[]).forEach(c=>{r[c]='';});
+  try{localStorage.setItem('dor360_equipe_rasc',JSON.stringify(r));}catch(e){}
+}
+var _equipeGrupo='ENGENHEIROS';
 function colabEditarEquipe(){
-  const txt=(window._equipe||[]).map(p=>p.grupo+': '+p.nome+' <'+p.email+'>').join('\n');
-  const html='<div class="mnuv-titulo">Equipe de engenharia</div>'+
-    '<div class="colab-intro">Uma pessoa por linha, no formato <b>GRUPO: Nome &lt;e-mail&gt;</b>. Vale para todas as arquitetas e só quem tem login no app vê.</div>'+
-    '<textarea class="colab-equipe" id="colab-equipe" spellcheck="false" placeholder="INSTALAÇÕES: Nome Sobrenome <nome.sobrenome@rededor.com.br>">'+colabEsc(txt)+'</textarea>'+
-    '<button class="mnuv-btn-salvar" onclick="colabSalvarEquipe()">Salvar equipe</button>'+
-    '<button class="colab-link" onclick="colabAbrirChamar()">VOLTAR</button>';
+  const eq=equipeOrdenada(),r=colabRascLer();
+  const linha=x=>'<div class="eq-linha"><span><b>'+colabEsc(String(x.nome).toUpperCase())+'</b><small>'+colabEsc(x.email)+'</small></span>'+
+    '<button type="button" class="mnuv-b perigo" data-e="'+colabEsc(x.email)+'" onclick="doisToques(this,\'TIRAR?\',()=>colabTirarPessoa(this.dataset.e))">TIRAR</button></div>';
+  const html='<div class="mnuv-titulo">Pessoas da equipe</div>'+
+    '<div class="colab-intro">Esta lista vale para todos que usam o app. Só quem tem login vê.</div>'+
+    GRUPOS_EQUIPE.map(g=>{const l=eq.filter(x=>grupoDe(x)===g);return '<div class="colab-rot">'+g+' · '+l.length+'</div>'+(l.length?l.map(linha).join(''):'<div class="eq-vazio">Ninguém cadastrado.</div>');}).join('')+
+    '<div class="colab-rot eq-novo">ADICIONAR PESSOA</div>'+
+    '<div class="colab-sec">'+GRUPOS_EQUIPE.map(g=>'<button type="button" class="'+(g===_equipeGrupo?'sel':'')+'" data-g="'+g+'" onclick="colabGrupoNovo(this)">'+(g==='ENGENHEIROS'?'ENGENHEIRO(A)':'ARQUITETO(A)')+'</button>').join('')+'</div>'+
+    '<input class="mnuv-busca colab-email eq-campo" id="eq-nome" type="text" autocomplete="off" placeholder="Nome e sobrenome" value="'+colabEsc(r.nome||'')+'" oninput="colabRascEquipe()">'+
+    '<input class="mnuv-busca colab-email eq-campo" id="eq-email" type="email" inputmode="email" autocomplete="off" autocapitalize="off" placeholder="nome.sobrenome@rededor.com.br" value="'+colabEsc(r.email||'')+'" oninput="colabRascEquipe()">'+
+    '<button class="mnuv-btn-salvar" onclick="colabAdicionarPessoa(this)">Adicionar à lista</button>'+
+    '<button class="colab-link" onclick="colabColarLista()">COLAR UMA LISTA DE NOMES</button>'+
+    '<button class="colab-link" onclick="colabDesenharChamar()">VOLTAR</button>';
   abrirModalColab(html,null);
 }
-async function colabSalvarEquipe(){
-  const linhas=document.getElementById('colab-equipe').value.split('\n').map(l=>l.trim()).filter(Boolean);
-  const pessoas=[],ruins=[];
-  linhas.forEach(l=>{
-    const m=/^([^:<>]+):\s*([^<>]+?)\s*<\s*([^<>\s]+@[^<>\s]+\.[^<>\s]+)\s*>$/.exec(l);
-    if(m)pessoas.push({grupo:m[1].trim().toUpperCase(),nome:m[2].trim(),email:m[3].trim().toLowerCase()});else ruins.push(l);
-  });
-  if(ruins.length){colabAviso('Não entendi esta linha: '+ruins[0]+'. Use GRUPO: Nome <e-mail>.');return;}
-  const eu=meuEmail(),agora=new Date().toISOString();
-  const corpo={responsavel:nomeDoEmail(eu)||'EQUIPE',nome_imovel:'EQUIPE DE ENGENHARIA',status:'rascunho',updated_at:agora,estado:{tipo:'equipe',pessoas},salvo_por:eu||null};
+function colabGrupoNovo(b){_equipeGrupo=b.dataset.g;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));}
+async function colabAdicionarPessoa(btn){
+  const nome=(document.getElementById('eq-nome').value||'').trim().replace(/\s+/g,' '),email=(document.getElementById('eq-email').value||'').trim().toLowerCase();
+  if(nome.length<3){colabAviso('Digite o nome da pessoa.');return;}
+  if(!emailValido(email)){colabAviso('Digite o e-mail completo da pessoa.');return;}
+  btn.disabled=true;
   try{
-    if(!window._equipeId){const ex=await sbReq('relatorios?select=id&estado->>tipo=eq.equipe');if(ex&&ex[0])window._equipeId=ex[0].id;}
-    if(window._equipeId)await sbReq('relatorios?id=eq.'+window._equipeId,{method:'PATCH',body:corpo});
-    else{const r=await sbReq('relatorios',{method:'POST',body:corpo});window._equipeId=r&&r[0]&&r[0].id;}
-    window._equipe=pessoas;
-    colabAviso('Equipe salva: '+pessoas.length+' pessoa'+(pessoas.length===1?'':'s')+'.');
-    colabAbrirChamar();
+    await colabCarregarEquipe();   /* parte da lista mais recente, para não apagar o que outra pessoa cadastrou */
+    await colabGravarEquipe((window._equipe||[]).filter(x=>x.email!==email).concat([{grupo:_equipeGrupo,nome,email}]));
+    colabRascEquipe(['nome','email']);
+    colabAviso(nome.toUpperCase()+' entrou na lista.');
+    colabEditarEquipe();
+  }catch(err){btn.disabled=false;colabAviso(erroHumano(err));}
+}
+async function colabTirarPessoa(email){
+  try{
+    await colabCarregarEquipe();
+    await colabGravarEquipe((window._equipe||[]).filter(x=>x.email!==email));
+    colabEditarEquipe();
   }catch(err){colabAviso(erroHumano(err));}
+}
+/* várias pessoas de uma vez: NOME - e-mail, com o nome do grupo numa linha antes */
+function colabColarLista(){
+  const r=colabRascLer();
+  const html='<div class="mnuv-titulo">Colar lista de nomes</div>'+
+    '<div class="colab-intro">Uma pessoa por linha: <b>NOME - e-mail</b>. Antes de cada grupo, uma linha só com <b>ARQUITETOS</b> ou <b>ENGENHEIROS</b>. Quem já está na lista é atualizado. Ninguém é tirado.</div>'+
+    '<textarea class="colab-equipe" id="eq-lista" spellcheck="false" autocapitalize="off" placeholder="ENGENHEIROS&#10;NOME SOBRENOME - nome.sobrenome@rededor.com.br" oninput="colabRascEquipe()">'+colabEsc(r.lista||'')+'</textarea>'+
+    '<button class="mnuv-btn-salvar" onclick="colabSalvarLista(this)">Salvar lista</button>'+
+    '<button class="colab-link" onclick="colabEditarEquipe()">VOLTAR</button>';
+  abrirModalColab(html,null);
+}
+function colabLerLista(txt){
+  const pessoas=[],ruins=[];let grupo='';
+  String(txt||'').split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{
+    const m=/[^\s<>;,()]+@[^\s<>;,()]+\.[^\s<>;,()]+/.exec(l);
+    if(!m){
+      if(/arquit/i.test(l)){grupo='ARQUITETOS';return;}
+      if(/engenh|instala|obra/i.test(l)){grupo='ENGENHEIROS';return;}
+      ruins.push(l);return;
+    }
+    let resto=l.replace(m[0],' '),g=grupo;
+    const pre=/^([^:]{3,30}):/.exec(resto);   /* formato antigo: GRUPO: Nome <e-mail> */
+    if(pre&&/arquit|engenh|instala|obra/i.test(pre[1])){g=/arquit/i.test(pre[1])?'ARQUITETOS':'ENGENHEIROS';resto=resto.slice(pre[0].length);}
+    const nome=resto.replace(/[<>;:,()\[\]|]/g,' ').replace(/\s[-\u2013\u2014]+\s|^\s*[-\u2013\u2014]+|[-\u2013\u2014]+\s*$/g,' ').replace(/\s+/g,' ').trim();
+    if(!nome||!g){ruins.push(l);return;}
+    pessoas.push({grupo:g,nome:nome.toUpperCase(),email:m[0].toLowerCase()});
+  });
+  return {pessoas,ruins};
+}
+async function colabSalvarLista(btn){
+  const {pessoas,ruins}=colabLerLista(document.getElementById('eq-lista').value);
+  if(ruins.length){colabAviso('Não entendi esta linha: '+ruins[0]+'. Use NOME - e-mail, com ARQUITETOS ou ENGENHEIROS numa linha antes.');return;}
+  if(!pessoas.length){colabAviso('Cole a lista antes de salvar.');return;}
+  btn.disabled=true;
+  try{
+    await colabCarregarEquipe();
+    const mapa=new Map((window._equipe||[]).map(x=>[x.email,x]));
+    pessoas.forEach(x=>mapa.set(x.email,x));
+    await colabGravarEquipe([...mapa.values()]);
+    colabRascEquipe(['lista']);
+    colabAviso('Lista salva: '+pessoas.length+(pessoas.length>1?' pessoas.':' pessoa.'));
+    colabEditarEquipe();
+  }catch(err){btn.disabled=false;colabAviso(erroHumano(err));}
 }
 
 /* ── tela inicial ── */
 function colabHome(ficha,tem){
-  colabConvitesHome();
+  if(!_vigiaOcupada)colabConvitesHome();
   const c=colabAtual();
+  if(tem&&c&&c.papel==='dono'&&_colabChegou){
+    const s=ficha.querySelector('.fi-sync');
+    if(s){s.textContent='CHEGOU PARTE DE '+colabChegouTxt().toUpperCase();s.className='fi-sync pendente';}
+  }
   if(!tem||!c||c.papel!=='parte')return;
   document.getElementById('fi-top').innerHTML='<span class="vivo">●</span> SUA PARTE NA VISITA'+(c.dono?' DE '+colabEsc(c.dono):'');
   const selo=ficha.querySelector('.fi-sync');if(!selo)return;
@@ -5797,37 +6306,35 @@ function colabHome(ficha,tem){
   else{selo.textContent=c.enviadoEm?'TUDO ENVIADO · '+horaCurta(c.enviadoEm):'NADA PREENCHIDO AINDA';selo.className='fi-sync';}
 }
 /* visitas em que alguém chamou esta pessoa para preencher */
+async function colabConvites(){
+  const eu=meuEmail();if(!eu)return [];
+  const rows=await sbReq('relatorios?select=id,updated_at,salvo_por,nome_imovel,status,modo:estado->>modo&estado->convidados=cs.'+encodeURIComponent(JSON.stringify([eu])));
+  const c=colabAtual();
+  return (rows||[]).filter(r=>r.status!=='lixeira'&&r.status!=='concluido'&&!(c&&c.rel===r.id));
+}
+function colabConvitesVistos(lista){try{sessionStorage.setItem('dor360_conv_vistos',JSON.stringify(lista.map(r=>r.id)));}catch(e){}}
 async function colabConvitesHome(){
   const box=document.getElementById('home-convites');if(!box)return;
-  const eu=meuEmail();
-  if(!eu){box.innerHTML='';return;}
+  if(!meuEmail()){box.innerHTML='';return;}
   try{
-    const rows=await sbReq('relatorios?select=id,updated_at,salvo_por,nome_imovel,status,modo:estado->>modo&estado->convidados=cs.'+encodeURIComponent(JSON.stringify([eu])));
-    const c=colabAtual();
-    const lista=(rows||[]).filter(r=>r.status!=='lixeira'&&r.status!=='concluido'&&!(c&&c.rel===r.id));
+    const lista=await colabConvites();
     box.innerHTML=lista.map(r=>'<button class="ficha convite" onclick="colabParticipar(\''+r.id+'\')">'+
       '<span class="fi-top"><span class="vivo">●</span> '+colabEsc(nomeDoEmail(r.salvo_por)||'A EQUIPE')+' CHAMOU VOCÊ</span>'+
       '<span class="fi-corpo"><span class="fi-nome">'+colabEsc((r.nome_imovel||'SEM NOME').toUpperCase())+'</span>'+
       '<span class="fi-meta">'+(r.modo==='rm'?'VIABILIDADE DE RM':'VISITA TÉCNICA')+' · '+horaCurta(r.updated_at)+'</span></span>'+
       '<span class="fi-cta">PREENCHER MINHA PARTE <em>→</em></span></button>').join('');
+    colabConvitesVistos(lista);
   }catch(e){}
 }
-
-/* ── Verificação de rascunho salvo ao iniciar ── */
-// Só oferece restaurar o rascunho DEPOIS do login (nada de dados antes da autenticação)
-let _rascunhoJaChecado=false;
-function checarRascunhoNaAbertura(){
-  if(_rascunhoJaChecado)return;
-  _rascunhoJaChecado=true;
-  const salvo=carregarRascunhoSalvo();
-  if(salvo&&salvo.D&&(salvo.D['nome']||salvo.D['rm-nome']||Object.keys(salvo.camposTexto||{}).length>0)){
-    const nomeProjeto=salvo.D['nome']||salvo.D['rm-nome']||'PROJETO SEM NOME';
-    const dataSalvo=salvo.salvoEm?new Date(salvo.salvoEm).toLocaleString('pt-BR'):'';
-    const continuar=confirm(`Encontramos um rascunho salvo neste navegador:\n\n"${nomeProjeto}"\nSalvo em: ${dataSalvo}\n\nDeseja continuar de onde parou? (Cancelar começa um formulário novo, sem apagar o rascunho salvo)`);
-    if(continuar){
-      aplicarEstadoCompleto(salvo);
-    }
-  }
+/* fora da tela inicial: avisa uma vez quando chega um convite novo */
+async function colabConvitesAviso(){
+  try{
+    const lista=await colabConvites();
+    let vistos=[];try{vistos=JSON.parse(sessionStorage.getItem('dor360_conv_vistos')||'[]');}catch(e){}
+    const novo=lista.find(r=>!vistos.includes(r.id));
+    if(novo)colabAviso(nomeDoEmail(novo.salvo_por)+' chamou você para a visita '+(novo.nome_imovel||'SEM NOME').toUpperCase()+'. Ela está na tela inicial.');
+    colabConvitesVistos(lista);
+  }catch(e){}
 }
 
 // ── Spellcheck, autocomplete e autocorrect em PT-BR ──
@@ -6051,9 +6558,15 @@ function entrarNoApp(){
   if(u)u.textContent=s&&s.email?('Conectado(a) como '+s.email):'';
   document.getElementById('modo-home').style.display='flex';
   setTimeout(checarRascunhoNaAbertura,250);
+  colabCarregarEquipe().then(()=>{try{colabFaixa();}catch(e){}}).catch(()=>{});
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}   /* pede ao aparelho para não descartar o rascunho */
 }
 function sairDoApp(){
-  if(!confirm('Sair do aplicativo neste aparelho?\n\nO rascunho local permanece salvo.'))return;
+  if(!sairDoApp.sim){
+    perguntar({titulo:'Sair do aplicativo neste aparelho?',texto:'O rascunho continua guardado neste aparelho.',sim:'Sair',
+      aoSim:()=>{sairDoApp.sim=true;try{sairDoApp();}finally{sairDoApp.sim=false;}}});
+    return;
+  }
   encerrarSessao();
   document.getElementById('modo-home').style.display='none';
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
@@ -6089,7 +6602,11 @@ function abrirHome(){
 /* Limpa todo o formulário (visita e RM): apaga o rascunho local e recarrega o app.
    O relatório já salvo na nuvem não é afetado — e a sessão de login permanece. */
 function limparFormulario(){
-  if(!confirm(colabAvisoPerda()+'Limpar TODO o formulário (Visita Técnica e Viabilidade de RM)?\n\nApaga o rascunho deste aparelho, incluindo as fotos. O que já foi salvo na nuvem NÃO é apagado.'))return;
+  if(!limparFormulario.sim){
+    perguntar({titulo:'Limpar o formulário deste aparelho?',texto:colabAvisoPerda()+'Apaga o rascunho deste aparelho, com as fotos, da Visita Técnica e da Viabilidade de RM. O que já foi salvo na nuvem continua lá.',sim:'Limpar tudo',perigo:true,
+      aoSim:()=>{limparFormulario.sim=true;try{limparFormulario();}finally{limparFormulario.sim=false;}}});
+    return;
+  }
   try{
     localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem(CLOUD_ID_KEY);
@@ -6994,7 +7511,11 @@ function gerarPDFRM(){
   try{
     collectText();
     const vazias=secoesVaziasRM();
-    if(vazias.length&&!confirm('Estas seções ainda estão vazias:\n\n• '+vazias.join('\n• ')+'\n\nGerar o PDF mesmo assim?'))return;
+    if(vazias.length&&!gerarPDFRM.sim){
+      perguntar({titulo:'Estas seções ainda estão vazias',texto:'• '+vazias.join('\n• '),sim:'Gerar o PDF mesmo assim',
+        aoSim:()=>{gerarPDFRM.sim=true;try{gerarPDFRM();}finally{gerarPDFRM.sim=false;}}});
+      return;
+    }
     const R=D;
     const dataCurta=R['rm-data']?new Date(R['rm-data']+'T12:00:00').toLocaleDateString('pt-BR'):'';
     const ver=R['rm-veredito']||'';
@@ -7064,7 +7585,7 @@ function gerarPDFRM(){
     pdfAplicar(html,rodape,'rm');
   }catch(err){
     console.error('Erro ao gerar o relatório de RM:',err);
-    alert('Erro ao gerar o relatório. Tente novamente.');
+    colabAviso('Não foi possível gerar o relatório. Tente de novo.');
   }
 }
 
@@ -7270,6 +7791,7 @@ function irParaSecao(i){
   updateNav();fecharMapa();
   document.getElementById('modo-home').style.display='none';
   window.scrollTo(0,0);vibra(8);
+  setTimeout(autoResizeAllTextareas,0);
 }
 
 /* ── BLOCOS RECOLHÍVEIS: envolve cada card com cabeçalho clicável + contador ── */
@@ -7377,6 +7899,17 @@ document.addEventListener('click',e=>{if(e.target.closest('.chip,.mchip,.int-car
 document.addEventListener('input',e=>{if(e.target.closest('.section .card'))atualizarContadores();});
 
 /* ── RÉGUA DE NAVEGAÇÃO NOMEADA ── */
+/* pergunta de confirmação do próprio app. o: {titulo, texto, sim, perigo, aoSim} */
+function perguntar(o){
+  const m=document.getElementById('pergunta'),b=document.getElementById('pg-sim');
+  document.getElementById('pg-tit').textContent=o.titulo;
+  document.getElementById('pg-txt').textContent=o.texto||'';
+  b.textContent=o.sim||'Continuar';b.classList.toggle('perigo',!!o.perigo);
+  b.onclick=()=>{m.hidden=true;o.aoSim();};
+  m.hidden=false;
+}
+function abrirMais(){document.getElementById('mais-menu').hidden=false;}
+function fecharMais(){document.getElementById('mais-menu').hidden=true;}
 function abrirGerar(){document.getElementById('ger-menu').hidden=false;}
 function fecharGerar(){document.getElementById('ger-menu').hidden=true;}
 function gerarEscolhido(k){
@@ -7440,12 +7973,11 @@ function montarHome(){
     animarAneis(ficha);
     // selo de sincronização: este rascunho está na nuvem?
     let selo=ficha.querySelector('.fi-sync');
-    if(!selo){selo=document.createElement('div');selo.className='fi-sync';ficha.appendChild(selo);}
+    if(!selo){selo=document.createElement('span');selo.className='fi-sync';ficha.insertBefore(selo,ficha.querySelector('.fi-cta'));}
     const cid=localStorage.getItem(CLOUD_ID_KEY);
     const sync=localStorage.getItem('dor360_cloud_sync');
-    const mtime=parseInt(localStorage.getItem('dor360_local_mtime')||'0',10);
     if(!cid){selo.textContent='SOMENTE NESTE APARELHO — SALVE NA NUVEM QUANDO PUDER';selo.className='fi-sync pendente';}
-    else if(sync&&mtime>Date.parse(sync)+3000){selo.textContent='NUVEM · HÁ ALTERAÇÕES AINDA NÃO SALVAS';selo.className='fi-sync pendente';}
+    else if(temMudancaLocal()){selo.textContent='NUVEM · HÁ ALTERAÇÕES AINDA NÃO SALVAS';selo.className='fi-sync pendente';}
     else{selo.textContent='NUVEM · SINCRONIZADO'+(sync?(' · '+new Date(sync).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})):'');selo.className='fi-sync';}
   }
   colabHome(ficha,temRascunho);
@@ -7455,7 +7987,11 @@ function continuarRelatorio(){fecharMapa();document.getElementById('modo-home').
 function novoRelatorio(modo){
   const g=progressoGeral();
   const tem=g.pct>0||(typeof fotos!=='undefined'&&fotos.length>0);
-  if(tem&&!confirm(colabAvisoPerda()+'Iniciar um novo relatório?\n\nO rascunho atual deste aparelho será apagado. O que já foi salvo na nuvem permanece.'))return;
+  if(tem&&!novoRelatorio.sim){
+    perguntar({titulo:'Iniciar um novo relatório?',texto:colabAvisoPerda()+'O rascunho que está neste aparelho será apagado. O que já foi salvo na nuvem continua lá.',sim:'Iniciar novo relatório',perigo:true,
+      aoSim:()=>{novoRelatorio.sim=true;try{novoRelatorio(modo);}finally{novoRelatorio.sim=false;}}});
+    return;
+  }
   try{
     localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(CLOUD_ID_KEY);
     sessionStorage.setItem('dor360_novo_modo',modo); // o modo escolhido reabre após o reload
@@ -7477,18 +8013,33 @@ async function contagemNuvem(){
    declaração de função, vence a versão anterior em QUALQUER chamada, inclusive
    no auto-login do carregamento. */
 function checarRascunhoNaAbertura(){
-  try{
-    const est=carregarRascunhoSalvo();
-    const home=document.getElementById('modo-home'),naHome=home&&home.style.display==='flex';
-    if(est&&!window._rascunhoAplicado){window._rascunhoAplicado=true;aplicarEstadoCompleto(est);}
-    /* restaurar o rascunho não pode tirar a pessoa da tela inicial: depois do login ela escolhe por onde seguir */
-    if(naHome){home.style.display='flex';window.scrollTo(0,0);}
-  }catch(e){}
-  setTimeout(()=>{montarBlocos();montarHome();},500);
-  setTimeout(colabPosRecarga,1500);
+  const depois=()=>{
+    setTimeout(()=>{montarBlocos();montarHome();},500);
+    setTimeout(colabPosRecarga,900);
+  };
+  let est=null;
+  try{est=carregarRascunhoSalvo();}catch(e){}
+  if(window._rascunhoAplicado){depois();return;}
+  window._rascunhoAplicado=true;
+  if(!est){fotosDoBanco(null);window._aberturaFeita=true;depois();return;}   /* sem rascunho: o banco de fotos é esvaziado */
+  _restaurando=true;
+  fotosDoBanco(est).then(()=>{
+    try{
+      const home=document.getElementById('modo-home'),naHome=home&&home.style.display==='flex';
+      aplicarEstadoCompleto(est);
+      /* restaurar o rascunho não pode tirar a pessoa da tela inicial: depois do login ela escolhe por onde seguir */
+      if(naHome){home.style.display='flex';window.scrollTo(0,0);}
+    }catch(e){}
+    /* os textos voltam para a tela 150 ms depois; só então o salvamento automático é liberado */
+    setTimeout(()=>{
+      _restaurando=false;window._aberturaFeita=true;
+      try{_assinaturaSalva=assinaturaDe(capturarEstadoCompleto());}catch(e){}
+      if(_fotosOrfas.length)colabAviso(_fotosOrfas.length+(_fotosOrfas.length>1?' fotos não puderam ser lidas':' foto não pôde ser lida')+' neste aparelho. Feche o app e abra de novo.');
+      salvarRascunhoAutomatico();   /* rascunho antigo: as fotos passam para o banco já na primeira abertura */
+    },450);
+    depois();
+  });
 }
-const _salvarAutoBase=salvarRascunhoAutomatico;
-salvarRascunhoAutomatico=function(){_salvarAutoBase();try{localStorage.setItem('dor360_local_mtime',String(Date.now()));}catch(e){}};
 const _escolherModoBase=escolherModo;
 escolherModo=function(m,silencioso){fecharMapa();_escolherModoBase(m,silencioso);montarIconesSecoes();montarBotoesFotoSecao();atualizarContadores();};
 const _abrirHomeBase=abrirHome;
@@ -7499,8 +8050,15 @@ abrirHome=function(){collectText();salvarRascunhoAutomatico();fecharMapa();monta
   try{
     const m=sessionStorage.getItem('dor360_novo_modo');
     if(m){sessionStorage.removeItem('dor360_novo_modo');
-      const tenta=setInterval(()=>{if(sessaoAtual()&&document.getElementById('modo-home').style.display==='flex'){clearInterval(tenta);escolherModo(m,true);}},300);
-      setTimeout(()=>clearInterval(tenta),8000);
+      const tenta=setInterval(()=>{
+        if(!(sessaoAtual()&&window._aberturaFeita))return;
+        clearInterval(tenta);
+        if(document.getElementById('modo-home').style.display==='flex')escolherModo(m,true);
+        /* volta para a seção em que a pessoa estava (ou para a primeira da parte dela) */
+        let v=null;try{v=sessionStorage.getItem('dor360_volta');sessionStorage.removeItem('dor360_volta');}catch(e){}
+        if(v!==null&&+v>0&&+v<secsAtual().length)irParaSecao(+v);
+      },300);
+      setTimeout(()=>clearInterval(tenta),12000);
     }
   }catch(e){}
 })();
