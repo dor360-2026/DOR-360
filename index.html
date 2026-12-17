@@ -3696,7 +3696,7 @@ async function aprMontarSlides(pptx,A,M){
     ['ok','conf'].forEach(k=>{sitI[k]=sitI[k].filter(n=>!/zoneamento/i.test(n));});
     const aConfI=sitI.conf.length?'A confirmar: '+sitI.conf.join(', ')+'.':'';
     for(let i=0;i<impT.length;i+=4){
-      s=novo(A.padrao);titulo(s,(impT.length>1?`IMPEDIMENTOS POTENCIAIS (${impT.length})`:'IMPEDIMENTO POTENCIAL')+(i?' · CONTINUAÇÃO':''));
+      s=novo(A.padrao);titulo(s,(impT.length>1?'IMPEDIMENTOS POTENCIAIS':'IMPEDIMENTO POTENCIAL')+(i?' · CONTINUAÇÃO':''));
       const yi=(aConfI&&!i)?YI+0.9:YI;
       if(aConfI&&!i)s.addText(aConfI,{x:cm(3.0),y:cm(YI),w:cm(28.6),h:cm(0.6),fontFace:F,fontSize:11,bold:true,color:'B26B00',valign:'top',margin:0});
       impT.slice(i,i+4).forEach((x,k)=>{
